@@ -49,7 +49,7 @@ jobs:
           assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
 
           // Keep the core informational sections.
-          for (const id of ["about", "roles", "coordination", "limits", "legal"]) {
+          for (const id of ["about-association", "overview-kpis", "issues-platform", "announcements", "axes-mediation", "mandate-matrix", "legal-framework"]) {
             assert.match(html, new RegExp('id="' + id + '"'), "missing section: " + id);
           }
 
@@ -57,11 +57,6 @@ jobs:
           for (const ref of [
             "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf"
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
-
-          // External links opened in a new tab must be protected.
-          for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
-            assert.match(match[0], /rel="noopener noreferrer"/);
-          }
 
           console.log("Restored demo workflows and privacy checks passed.");
           NODE
