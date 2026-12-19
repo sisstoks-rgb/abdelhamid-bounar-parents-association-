@@ -1976,13 +1976,13 @@
       if (!item) return;
       if (item.status === `قيد الدراسة`) {
         item.status = `قيد التنسيق`;
-        item.mediationNote = `تمت إحالة الانشغال رسمياً إلى ${item.authority} للمتابعة والوساطة.`;
+        item.mediationNote = `محاكاة انتقال الحالة إلى «قيد التنسيق»؛ لم تتم إحالة فعلية إلى ${item.authority}.`;
       } else if (item.status === `قيد التنسيق`) {
         item.status = `تم الحل`;
-        item.mediationNote = `اكتملت المعالجة والتنسيق مع ${item.authority} وتم توثيق النتيجة.`;
+        item.mediationNote = `محاكاة انتقال الحالة إلى «تم الحل»؛ لم تحدث معالجة أو مراسلة فعلية مع ${item.authority}.`;
       } else {
         item.status = `قيد الدراسة`;
-        item.mediationNote = `أُعيد فتح الملف لدى المكتب التنفيذي لمراجعة التطورات الميدانية.`;
+        item.mediationNote = `محاكاة إعادة الحالة إلى «قيد الدراسة»؛ لا يوجد ملف حقيقي لدى المكتب التنفيذي.`;
       }
       renderKpisAndChart();
       applyIssueFilters();
