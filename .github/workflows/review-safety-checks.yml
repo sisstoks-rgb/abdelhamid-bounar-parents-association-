@@ -37,6 +37,14 @@ jobs:
           assert.match(html, /toggleAnnouncementComposer\(\)/);
           assert.match(html, /<form\b/i);
           assert.match(html, /<textarea\b/i);
+          // Demo data must start empty; interactions are in-memory only.
+          assert.match(html, /const DEFAULT_ISSUES = \\[\\];/);
+          assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \\[\\];/);
+          assert.match(html, /function persistState\\(\\) \\{\\s*return;\\s*\\}/);
+          assert.match(html, /async function handleAnnouncementSubmit\\(event\\)/);
+          assert.match(html, /تمت محاكاة الإيداع داخل هذه الصفحة فقط/);
+          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
+          assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
 
           // All interactions are local to the current page session only.
           assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
