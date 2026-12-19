@@ -1581,8 +1581,9 @@
       <div class="footer-actions">
         <button type="button" class="btn btn-secondary" onclick="exportIssuesCsv()">
           <i data-lucide="download" aria-hidden="true"></i>
-          <span>تصدير سجل القضايا (CSV)</span>
+          <span>تصدير بيانات العرض التجريبي فقط (CSV)</span>
         </button>
+        <p class="footer-text" id="export-demo-note" role="status" aria-live="polite">يُصدّر هذا الزر بيانات العرض التجريبي المؤقتة في الصفحة الحالية فقط، ولا يحتوي على سجلات حقيقية.</p>
         <button type="button" class="btn btn-subtle" id="reset-state-btn" onclick="resetPortalState(this)">
           <i data-lucide="rotate-ccw" aria-hidden="true"></i>
           <span>إعادة ضبط العرض التجريبي</span>
@@ -2303,18 +2304,29 @@
 
     // --- CSV Export & Safe Two-Step Reset ---
     function exportIssuesCsv() {
+      // Export only temporary in-memory demo entries from this page session.
       const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`, `عدد التأييدات`];
-      const csvContent = `\uFEFF` + header.join(`,`);
-
+      const escapeCsv = function(value) {
+        return `"${String(value ?? ``).replace(/"/g, `""`)}"`;
+      };
+      const rows = appState.issues.map(function(issue) {
+        return [
+          issue.id, issue.axisLabel, issue.title, issue.scope,
+          issue.authority, issue.status, issue.date, issue.votes
+        ].map(escapeCsv).join(`,`);
+      });
+      const csvContent = `\uFEFF` + [header.map(escapeCsv).join(`,`), ...rows].join(`\r\n`);
       const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
       const url = URL.createObjectURL(blob);
       const link = document.createElement(`a`);
       link.href = url;
-      link.download = `abdelhamid-bounar-empty-template.csv`;
+      link.download = `abdelhamid-bounar-demo-session.csv`;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
+      const note = document.getElementById(`export-demo-note`);
+      if (note) note.textContent = `تم تصدير عناصر العرض التجريبي الموجودة في هذه الجلسة فقط؛ لا يتضمن الملف سجلات حقيقية ولا يُرسل إلى الجمعية.`;
     }
 
     async function resetPortalState(btn) {
