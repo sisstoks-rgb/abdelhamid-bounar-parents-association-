@@ -1270,24 +1270,24 @@
                   <option value="المدرسة كلها">المدرسة كلها</option>
                   <option value="محيط المدرسة">محيط المدرسة والمدخل</option>
                   <option value="فوج أو قسم معين">فوج أو قسم معين</option>
-                  <option value="حالة تلميذ فردية">حالة تلميذ فردية</option>
+                  <option value="ملاحظة عامة دون تحديد تلميذ">ملاحظة عامة دون تحديد تلميذ</option>
                 </select>
               </div>
               <div class="field-group">
                 <label class="field-label" for="issue-sender">صفة المرسل (اختياري)</label>
-                <input type="text" id="issue-sender" class="field-input" placeholder="ولي تلميذ — السنة الرابعة">
+                <input type="text" id="issue-sender" class="field-input" placeholder="صفة عامة فقط — للتجربة">
               </div>
             </div>
 
             <div class="field-group">
               <label class="field-label" for="issue-title">عنوان الشكوى أو الاحتياج</label>
-              <input type="text" id="issue-title" class="field-input" placeholder="مثال: تسرب مياه في دورات المياه الجناح الشرقي" oninput="updateMandateRouter()">
+              <input type="text" id="issue-title" class="field-input" placeholder="مثال افتراضي: صيانة مرفق مدرسي" oninput="updateMandateRouter()">
             </div>
 
             <div class="field-group">
               <label class="field-label" for="issue-details">تفاصيل المشكل أو الاحتياج المقترح</label>
               <span class="field-hint">تجنّب ذكر أسماء التلاميذ أو التشهير بالأساتذة في الحالات العلنية.</span>
-              <textarea id="issue-details" class="field-textarea" placeholder="اشرح الوضعية بدقة وموقعها داخل المدرسة أو محيطها…" oninput="updateMandateRouter()"></textarea>
+              <textarea id="issue-details" class="field-textarea" placeholder="اكتب مثالاً افتراضياً فقط، دون أسماء أو وقائع حقيقية…" oninput="updateMandateRouter()"></textarea>
             </div>
 
             <label class="checkbox-row" for="issue-confidential">
@@ -1342,16 +1342,16 @@
             </div>
             <div class="field-group">
               <label class="field-label" for="ann-date">التاريخ والموعد</label>
-              <input type="text" id="ann-date" class="field-input" placeholder="مثال: السبت 26 ديسمبر 2026 — 09:30 صباحاً">
+              <input type="text" id="ann-date" class="field-input" placeholder="موعد افتراضي للتجربة فقط">
             </div>
           </div>
           <div class="field-group">
             <label class="field-label" for="ann-title">عنوان الإعلان أو النشاط</label>
-            <input type="text" id="ann-title" class="field-input" placeholder="مثال: حملة تشجير وصيانة خفيفة لساحة المدرسة">
+            <input type="text" id="ann-title" class="field-input" placeholder="عنوان افتراضي لنشاط توضيحي">
           </div>
           <div class="field-group">
             <label class="field-label" for="ann-body">نص الإعلان أو تفاصيل المشاركة</label>
-            <textarea id="ann-body" class="field-textarea" placeholder="اذكر الأهداف، الفئة المستهدفة، وموافقة الإدارة…"></textarea>
+            <textarea id="ann-body" class="field-textarea" placeholder="اكتب وصفاً افتراضياً فقط؛ لا تنشر إعلاناً حقيقياً هنا."></textarea>
           </div>
           <div id="ann-feedback" class="form-feedback" role="status"></div>
           <div class="chip-group">
