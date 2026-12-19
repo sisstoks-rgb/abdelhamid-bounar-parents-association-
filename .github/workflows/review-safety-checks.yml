@@ -15,49 +15,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify demo safety and official references
+      - name: Verify simplified demo page and official references
         run: |
           node <<'NODE'
           const fs = require("node:fs");
           const assert = require("node:assert/strict");
           const html = fs.readFileSync("index.html", "utf8");
 
-          function bodyOf(name, nextMarker) {
-            const start = html.indexOf("function " + name);
-            assert.notEqual(start, -1, name + " exists");
-            const end = html.indexOf(nextMarker, start);
-            assert.notEqual(end, -1, "end marker for " + name);
-            return html.slice(start, end);
+          assert.match(html, /<html lang="ar" dir="rtl">/);
+          assert.match(html, /نسخة تجريبية تعريفية فقط/);
+          assert.match(html, /لا تستقبل هذه الصفحة شكاوى أو طلبات/);
+          assert.match(html, /<meta name="viewport"/);
+          assert.match(html, /@media\s*\(max-width:/);
+          assert.match(html, /prefers-reduced-motion/);
+
+          // The public demo must not expose inactive intake, publishing, or data controls.
+          assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b|<select\b|<button\b/i);
+          assert.doesNotMatch(html, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|indexedDB/i);
+          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري لحفظ كرامة الطفل/);
+          assert.doesNotMatch(html, /خداش فاتح|خباش الساسي/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
+          assert.doesNotMatch(html, /قضايا موثقة|قيد التنسيق|معالجات موثقة|تأييد من أولياء التلاميذ/);
+
+          // The simplified page must contain the core informational sections.
+          for (const id of ["about", "roles", "coordination", "limits", "legal"]) {
+            assert.match(html, new RegExp('id="' + id + '"'), "missing section: " + id);
           }
 
-          assert.match(html, /<html lang="ar" dir="rtl">/);
-          assert.match(html, /const DEFAULT_ISSUES = \[\];/);
-          assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \[\];/);
-          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|سري لحفظ كرامة الطفل/);
-
-          const issueSubmit = bodyOf("handleIssueSubmit", "// --- Announcements & Activities ---");
-          assert.match(issueSubmit, /event\.preventDefault\(\)/);
-          assert.match(issueSubmit, /لا يمكن إيداع الشكاوى أو تسجيلها أو إرسالها/);
-          assert.doesNotMatch(issueSubmit, /fetch\(|localStorage|appState\.issues\.push|persistState\(/);
-
-          const announcementSubmit = bodyOf("handleAnnouncementSubmit", "// --- 5 Axes Explorer ---");
-          assert.match(announcementSubmit, /event\.preventDefault\(\)/);
-          assert.match(announcementSubmit, /لا يمكن إنشاء إعلان أو اعتماده أو نشره أو حفظه/);
-          assert.doesNotMatch(announcementSubmit, /fetch\(|localStorage|appState\.announcements\.push|persistState\(/);
-
-          const persistence = bodyOf("persistState", "// --- KPI & Chart Rendering ---");
-          assert.match(persistence, /return;/);
-          assert.doesNotMatch(persistence, /localStorage|sessionStorage|fetch\(/);
-
-          const csv = bodyOf("exportIssuesCsv", "async function resetPortalState");
-          assert.match(csv, /header\.join/);
-          assert.match(csv, /abdelhamid-bounar-empty-template\.csv/);
-          assert.doesNotMatch(csv, /appState\.issues/);
-
+          // Verify that external legal references remain linked to official sources.
           for (const ref of [
-            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf",
-            "A2018002.pdf", "A2010001.pdf"
+            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf"
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
 
-          console.log("Demo safety and official-reference checks passed.");
+          // External links opened in a new tab must be protected from opener access.
+          for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
+            assert.match(match[0], /rel="noopener noreferrer"/);
+          }
+
+          console.log("Simplified demo safety and reference checks passed.");
           NODE
