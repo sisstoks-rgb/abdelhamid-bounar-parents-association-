@@ -1,0 +1,63 @@
+name: Review safety checks
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["review/phase-1-legal-demo-safety"]
+
+permissions:
+  contents: read
+
+jobs:
+  demo-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify demo safety and official references
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("index.html", "utf8");
+
+          function bodyOf(name, nextMarker) {
+            const start = html.indexOf("function " + name);
+            assert.notEqual(start, -1, name + " exists");
+            const end = html.indexOf(nextMarker, start);
+            assert.notEqual(end, -1, "end marker for " + name);
+            return html.slice(start, end);
+          }
+
+          assert.match(html, /<html lang="ar" dir="rtl">/);
+          assert.match(html, /const DEFAULT_ISSUES = \[\];/);
+          assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \[\];/);
+          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|سري لحفظ كرامة الطفل/);
+
+          const issueSubmit = bodyOf("handleIssueSubmit", "// --- Announcements & Activities ---");
+          assert.match(issueSubmit, /event\.preventDefault\(\)/);
+          assert.match(issueSubmit, /لا يمكن إيداع الشكاوى أو تسجيلها أو إرسالها/);
+          assert.doesNotMatch(issueSubmit, /fetch\(|localStorage|appState\.issues\.push|persistState\(/);
+
+          const announcementSubmit = bodyOf("handleAnnouncementSubmit", "// --- 5 Axes Explorer ---");
+          assert.match(announcementSubmit, /event\.preventDefault\(\)/);
+          assert.match(announcementSubmit, /لا يمكن إنشاء إعلان أو اعتماده أو نشره أو حفظه/);
+          assert.doesNotMatch(announcementSubmit, /fetch\(|localStorage|appState\.announcements\.push|persistState\(/);
+
+          const persistence = bodyOf("persistState", "// --- KPI & Chart Rendering ---");
+          assert.match(persistence, /return;/);
+          assert.doesNotMatch(persistence, /localStorage|sessionStorage|fetch\(/);
+
+          const csv = bodyOf("exportIssuesCsv", "async function resetPortalState");
+          assert.match(csv, /header\.join/);
+          assert.match(csv, /abdelhamid-bounar-empty-template\.csv/);
+          assert.doesNotMatch(csv, /appState\.issues/);
+
+          for (const ref of [
+            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf",
+            "A2018002.pdf", "A2010001.pdf"
+          ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
+
+          console.log("Demo safety and official-reference checks passed.");
+          NODE
