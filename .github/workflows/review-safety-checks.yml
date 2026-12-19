@@ -50,6 +50,9 @@ jobs:
           assert.match(html, /function exportIssuesCsv\(\)[\s\S]*?appState\.issues\.map/);
           assert.match(html, /abdelhamid-bounar-demo-session\.csv/);
           assert.match(html, /لا يتضمن الملف سجلات حقيقية ولا يُرسل إلى الجمعية/);
+          assert.ok(html.includes("neutralizeCsvFormula"), "CSV formula neutralizer must exist");
+          assert.match(html, /لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية/);
+          assert.match(html, /Google Fonts وأيقونات من unpkg/);
           // Announcement submission remains a local simulation with explicit non-publication notice.
           assert.match(html, /async function handleAnnouncementSubmit\(event\)[\s\S]*?appState\.announcements\.unshift/);
           assert.match(html, /أُضيف الإعلان إلى المعاينة الحالية فقط/);
@@ -96,6 +99,16 @@ jobs:
 
           // Compile every inline JavaScript block to catch syntax errors without executing browser code.
           const vm = require("node:vm");
+          const neutralizerMatch = html.match(/const neutralizeCsvFormula = function\\(value\\) \\{[\\s\\S]*?\\n      \\};/);
+          assert.ok(neutralizerMatch, "CSV formula neutralizer must exist");
+          const neutralizeCsvFormula = vm.runInNewContext("(" + neutralizerMatch[0].replace(/^const neutralizeCsvFormula = /, "").replace(/;$/, "") + ")");
+          for (const [input, expected] of [
+            ["=1+1", "'=1+1"],
+            [" +SUM(1,2)", "' +SUM(1,2)"],
+            ["\\t@SUM(1)", "'\\t@SUM(1)"],
+            ["-2+3", "'-2+3"],
+            ["ordinary text", "ordinary text"]
+          ]) assert.equal(neutralizeCsvFormula(input), expected, "CSV formula neutralization mismatch");
           const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
             .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
           assert.ok(inlineScripts.length > 0, "expected at least one inline JavaScript block");
