@@ -46,7 +46,15 @@ jobs:
           // Do not imply that sensitive reports have a secret channel.
           assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري|سرية/);
           assert.doesNotMatch(html, /خداش فاتح|خباش الساسي/);
-          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);\n\n          // Prevent demo actions from implying real receipt, referral, or resolution.\n          assert.doesNotMatch(html, /تمت إحالة الانشغال رسمياً|اكتملت المعالجة والتنسيق مع/);\n          assert.match(html, /لم تستلمه الجمعية ولم تتم إحالته/);\n\n          // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.\n          assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);\n          assert.match(html, /المرسوم التنفيذي 18-03[\\s\\S]*?المادة 30/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
+
+          // Prevent demo actions from implying real receipt, referral, or resolution.
+          assert.doesNotMatch(html, /تمت إحالة الانشغال رسمياً|اكتملت المعالجة والتنسيق مع/);
+          assert.match(html, /لم تستلمه الجمعية ولم تتم إحالته/);
+
+          // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.
+          assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);
+          assert.match(html, /المرسوم التنفيذي 18-03[\s\S]*?المادة 30/);
 
           // Keep the core informational sections.
           for (const id of ["about-association", "overview-kpis", "issues-platform", "announcements", "axes-mediation", "mandate-matrix", "legal-framework"]) {
