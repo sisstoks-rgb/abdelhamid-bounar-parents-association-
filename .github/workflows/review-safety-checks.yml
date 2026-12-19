@@ -81,7 +81,7 @@ jobs:
 
           // Verify official legal references.
           for (const ref of [
-            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf"
+            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf", "A2022068.pdf"
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
 
           console.log("Restored demo workflows and privacy checks passed.");
