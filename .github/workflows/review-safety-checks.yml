@@ -45,6 +45,14 @@ jobs:
           assert.match(html, /تمت محاكاة الإيداع داخل هذه الصفحة فقط/);
           assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
           assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
+          // CSV export is explicitly limited to temporary in-memory demo entries.
+          assert.match(html, /تصدير بيانات العرض التجريبي فقط \(CSV\)/);
+          assert.match(html, /function exportIssuesCsv\(\)[\s\S]*?appState\.issues\.map/);
+          assert.match(html, /abdelhamid-bounar-demo-session\.csv/);
+          assert.match(html, /لا يتضمن الملف سجلات حقيقية ولا يُرسل إلى الجمعية/);
+          // Announcement submission remains a local simulation with explicit non-publication notice.
+          assert.match(html, /async function handleAnnouncementSubmit\(event\)[\s\S]*?appState\.announcements\.unshift/);
+          assert.match(html, /أُضيف الإعلان إلى المعاينة الحالية فقط/);
 
           // All interactions are local to the current page session only.
           assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
