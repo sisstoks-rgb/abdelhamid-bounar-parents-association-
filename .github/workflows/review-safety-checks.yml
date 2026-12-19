@@ -54,6 +54,8 @@ jobs:
 
           // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.
           assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);
+          assert.match(html, /لا يعني ذلك تأكيد عدم صدور تعديلات لاحقة/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
           assert.match(html, /المرسوم التنفيذي 18-03[\s\S]*?المادة 30/);
 
           // Keep the core informational sections.
