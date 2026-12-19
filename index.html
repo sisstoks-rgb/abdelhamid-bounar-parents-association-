@@ -1191,9 +1191,9 @@
 
         <!-- Right (End in RTL): Parent Complaint / Need Submission Form with Mandate Router -->
         <aside class="panel-card" id="submit-issue" aria-labelledby="submit-heading">
-          <h3 class="panel-title" id="submit-heading">إرسال شكوى أو احتياج أو مشكل مدرسي</h3>
+          <h3 class="panel-title" id="submit-heading">محاكاة إيداع شكوى أو احتياج أو مشكل مدرسي</h3>
           <p class="panel-subtitle">
-            يُفحص الطلب تلقائياً وفق القانون الأساسي وضوابط الصلاحيات لتوجيهه إلى المسار الصحيح دون تجاوز لاختصاص الإدارة أو الأساتذة.
+            تجربة توضيحية لفحص التصنيف والصلاحيات فقط. لا يُرسل أي طلب إلى الجمعية ولا يُنشأ سجل حقيقي.
           </p>
 
           <form class="form-grid" onsubmit="handleIssueSubmit(event)" novalidate>
@@ -1256,8 +1256,8 @@
             <label class="checkbox-row" for="issue-confidential">
               <input type="checkbox" id="issue-confidential">
               <span>
-                <strong>معالجة سرية لحفظ كرامة الطفل والأسرة</strong><br>
-                <span class="field-hint">تُحجب التفاصيل الحساسة في السجل العام وتُعالج بالتنسيق السري اللائق مع إدارة المدرسة (خاصة للحالات الاجتماعية أو طلبات الوساطة).</span>
+                <strong>طلب ذو طابع حساس (محاكاة عرض فقط)</strong><br>
+                <span class="field-hint">يُعرض نص عام في بطاقة تجريبية فقط. لا توجد قناة سرية أو معالجة فعلية؛ لا تُدخل معلومات شخصية أو تفاصيل تخص تلميذاً.</span>
               </span>
             </label>
 
@@ -1265,7 +1265,7 @@
 
             <button type="submit" id="submit-issue-btn" class="btn btn-primary">
               <i data-lucide="send" aria-hidden="true"></i>
-              <span>إيداع الطلب في منصة الجمعية</span>
+              <span>تجربة إيداع الطلب (دون إرسال)</span>
             </button>
           </form>
         </aside>
@@ -1290,7 +1290,7 @@
 
       <!-- Collapsible Composer for Bureau Announcements -->
       <div class="composer-drawer" id="announcement-composer">
-        <h3 class="panel-title">نشر إعلان أو نشاط جديد للجمعية</h3>
+        <h3 class="panel-title">محاكاة إضافة إعلان أو نشاط</h3>
         <p class="panel-subtitle">وفق المادة 96 من القرار الوزاري 65، تُنشر برامج أنشطة الجمعية بالتنسيق والموافقة المسبقة لإدارة المدرسة.</p>
         <form class="form-grid" onsubmit="handleAnnouncementSubmit(event)" novalidate>
           <div class="form-row-2">
@@ -1320,7 +1320,7 @@
           <div class="chip-group">
             <button type="submit" class="btn btn-primary">
               <i data-lucide="check" aria-hidden="true"></i>
-              <span>نشر في لوحة الإعلانات</span>
+              <span>تجربة إضافة إعلان (دون نشر فعلي)</span>
             </button>
             <button type="button" class="btn btn-subtle" onclick="toggleAnnouncementComposer()">إلغاء</button>
           </div>
@@ -2232,7 +2232,7 @@
       if (confEl) confEl.checked = false;
 
       feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `تم إيداع الطلب بنجاح تحت الرقم ${newId} وتوجيهه إلى مسار التنسيق مع ${meta.authority}.`;
+      feedbackEl.textContent = `تمت محاكاة الإيداع داخل هذه الصفحة فقط بالرقم ${newId}. لم يُرسل الطلب إلى الجمعية ولن يُحفظ بعد مغادرة الصفحة.`;
 
       updateMandateRouter();
       renderKpisAndChart();
@@ -2358,7 +2358,7 @@
       dateEl.value = ``;
 
       feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `تم نشر الإعلان في لوحة الجمعية بنجاح.`;
+      feedbackEl.textContent = `تمت إضافة الإعلان إلى العرض المحلي لهذه الجلسة فقط. لم يُنشر على موقع الجمعية ولن يُحفظ بعد مغادرة الصفحة.`;
 
       renderKpisAndChart();
       setAnnouncementFilter(`all`);
