@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Verify simplified demo page and official references
+      - name: Verify restored demo workflows, privacy safeguards, and official references
         run: |
           node <<'NODE'
           const fs = require("node:fs");
@@ -23,34 +23,45 @@ jobs:
           const html = fs.readFileSync("index.html", "utf8");
 
           assert.match(html, /<html lang="ar" dir="rtl">/);
-          assert.match(html, /نسخة تجريبية تعريفية فقط/);
-          assert.match(html, /لا تستقبل هذه الصفحة شكاوى أو طلبات/);
           assert.match(html, /<meta name="viewport"/);
           assert.match(html, /@media\s*\(max-width:/);
           assert.match(html, /prefers-reduced-motion/);
 
-          // The public demo must not expose inactive intake, publishing, or data controls.
-          assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b|<select\b|<button\b/i);
-          assert.doesNotMatch(html, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|indexedDB/i);
+          // Restore the core complaint and announcement workflows.
+          assert.match(html, /id="issues-platform"/);
+          assert.match(html, /handleIssueSubmit\(event\)/);
+          assert.match(html, /applyIssueFilters\(\)/);
+          assert.match(html, /cycleIssueStatus\(/);
+          assert.match(html, /id="announcements"/);
+          assert.match(html, /handleAnnouncementSubmit\(event\)/);
+          assert.match(html, /toggleAnnouncementComposer\(\)/);
+          assert.match(html, /<form\b/i);
+          assert.match(html, /<textarea\b/i);
+
+          // All interactions are local to the current page session only.
+          assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
+          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة|لا تُحفظ بعد مغادرة الصفحة/);
+          assert.doesNotMatch(html, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|indexedDB|sendBeacon/i);
+
+          // Do not imply that sensitive reports have a secret channel.
           assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري لحفظ كرامة الطفل/);
           assert.doesNotMatch(html, /خداش فاتح|خباش الساسي/);
           assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
-          assert.doesNotMatch(html, /قضايا موثقة|قيد التنسيق|معالجات موثقة|تأييد من أولياء التلاميذ/);
 
-          // The simplified page must contain the core informational sections.
+          // Keep the core informational sections.
           for (const id of ["about", "roles", "coordination", "limits", "legal"]) {
             assert.match(html, new RegExp('id="' + id + '"'), "missing section: " + id);
           }
 
-          // Verify that external legal references remain linked to official sources.
+          // Verify official legal references.
           for (const ref of [
             "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf"
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
 
-          // External links opened in a new tab must be protected from opener access.
+          // External links opened in a new tab must be protected.
           for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/gi)) {
             assert.match(match[0], /rel="noopener noreferrer"/);
           }
 
-          console.log("Simplified demo safety and reference checks passed.");
+          console.log("Restored demo workflows and privacy checks passed.");
           NODE
