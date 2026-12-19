@@ -1113,11 +1113,11 @@
         <div class="kpi-grid">
           <article class="figure-card">
             <div class="figure-label">رئيس الجمعية</div>
-            <div class="panel-title">خداش فاتح</div>
+            <div class="panel-title">يُدرج الاسم بعد موافقة صاحبه على النشر</div>
           </article>
           <article class="figure-card">
             <div class="figure-label">نائب رئيس الجمعية</div>
-            <div class="panel-title">خباش الساسي</div>
+            <div class="panel-title">يُدرج الاسم بعد موافقة صاحبه على النشر</div>
           </article>
         </div>
       </div>
@@ -1289,14 +1289,6 @@
               <span class="field-hint">تجنّب ذكر أسماء التلاميذ أو التشهير بالأساتذة في الحالات العلنية.</span>
               <textarea id="issue-details" class="field-textarea" placeholder="اكتب مثالاً افتراضياً فقط، دون أسماء أو وقائع حقيقية…" oninput="updateMandateRouter()"></textarea>
             </div>
-
-            <label class="checkbox-row" for="issue-confidential">
-              <input type="checkbox" id="issue-confidential">
-              <span>
-                <strong>طلب ذو طابع حساس (محاكاة عرض فقط)</strong><br>
-                <span class="field-hint">يُعرض نص عام في بطاقة تجريبية فقط. لا توجد قناة سرية أو معالجة فعلية؛ لا تُدخل معلومات شخصية أو تفاصيل تخص تلميذاً.</span>
-              </span>
-            </label>
 
             <div id="issue-form-feedback" class="form-feedback" role="status"></div>
 
@@ -1575,9 +1567,9 @@
           </p>
         </div>
         <div class="figure-card">
-          <div class="figure-label">تحديث تشريعي (ديسمبر 2026)</div>
+          <div class="figure-label">ملاحظة حول التحديث التشريعي</div>
           <p class="issue-body" style="margin-top: var(--space-xs);">
-            يبقى القانون <bdi dir="ltr">12-06</bdi> المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026، مع متابعة المشاورات البرلمانية الجارية حول مشروع قانون الجمعيات الجديد في الجريدة الرسمية <bdi dir="ltr">(JORADP)</bdi>.
+            يُرجى الرجوع إلى النصوص المنشورة في الجريدة الرسمية والتحقق من آخر تعديل نافذ قبل اعتماد أي معلومة قانونية. هذا العرض توعوي ولا يُعدّ استشارة قانونية.
           </p>
         </div>
       </div>
@@ -2078,71 +2070,10 @@
 
     async function handleIssueSubmit(event) {
       event.preventDefault();
-      const catEl = document.getElementById(`issue-category`);
-      const scopeEl = document.getElementById(`issue-scope`);
-      const senderEl = document.getElementById(`issue-sender`);
-      const titleEl = document.getElementById(`issue-title`);
-      const detailsEl = document.getElementById(`issue-details`);
-      const confEl = document.getElementById(`issue-confidential`);
       const feedbackEl = document.getElementById(`issue-form-feedback`);
-
-      if (!catEl || !titleEl || !detailsEl || !feedbackEl) return;
-
-      const meta = CATEGORY_META[catEl.value];
-      const titleVal = titleEl.value.trim();
-      const detailsVal = detailsEl.value.trim();
-      const textHit = evaluateKeywordBoundary(`${titleVal} ${detailsVal}`);
-
-      if (!meta || !meta.allowed || textHit) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `تعذّر الإيداع: المضمون المختار يخرج عن اختصاص الجمعية. يرجى مراجعة ضوابط الصلاحيات أعلاه.`;
-        return;
-      }
-
-      if (titleVal.length < 6 || detailsVal.length < 12) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `يرجى كتابة عنوان واضح (6 أحرف على الأقل) وتفاصيل كافية للشكوى أو الاحتياج (12 حرفاً على الأقل).`;
-        return;
-      }
-
-      const isConf = confEl ? confEl.checked : false;
-      const senderText = senderEl && senderEl.value.trim() ? senderEl.value.trim() : `ولي تلميذ`;
-      const newId = `ISS-${101 + appState.issues.length}`;
-      const todayStr = `2026-12-19`;
-
-      const displayDetails = isConf
-        ? `تم تسجيل هذا الطلب بصفة سرية (${senderText}) لحفظ كرامة الطفل والأسرة، وستتولى خلية التضامن أو الوساطة معالجته مباشرة مع إدارة المدرسة.`
-        : `${detailsVal} (المرسل: ${senderText})`;
-
-      const newIssue = {
-        id: newId,
-        axis: meta.axis,
-        axisLabel: meta.axisLabel,
-        title: titleVal,
-        details: displayDetails,
-        scope: scopeEl ? scopeEl.value : `المدرسة كلها`,
-        authority: meta.authority,
-        status: `قيد الدراسة`,
-        mediationNote: `تم استلام الطلب إلكترونياً (${todayStr}) وبانتظار إحالته من المكتب التنفيذي إلى ${meta.authority}.`,
-        date: todayStr,
-        votes: 1,
-        votedByUser: true,
-        confidential: isConf
-      };
-
-      appState.issues.unshift(newIssue);
-      titleEl.value = ``;
-      detailsEl.value = ``;
-      if (senderEl) senderEl.value = ``;
-      if (confEl) confEl.checked = false;
-
-      feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `تمت محاكاة الإيداع داخل هذه الصفحة فقط بالرقم ${newId}. لم يُرسل الطلب إلى الجمعية ولن يُحفظ بعد مغادرة الصفحة.`;
-
-      updateMandateRouter();
-      renderKpisAndChart();
-      clearIssueFilters();
-      await persistState();
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `هذه واجهة تجريبية فقط: لا يمكن إيداع الشكاوى أو تسجيلها أو إرسالها. لا تُدخل أي معلومات حقيقية أو شخصية.`;
     }
 
     // --- Announcements & Activities ---
@@ -2228,46 +2159,10 @@
 
     async function handleAnnouncementSubmit(event) {
       event.preventDefault();
-      const typeEl = document.getElementById(`ann-type`);
-      const dateEl = document.getElementById(`ann-date`);
-      const titleEl = document.getElementById(`ann-title`);
-      const bodyEl = document.getElementById(`ann-body`);
       const feedbackEl = document.getElementById(`ann-feedback`);
-
-      if (!typeEl || !dateEl || !titleEl || !bodyEl || !feedbackEl) return;
-
-      const titleVal = titleEl.value.trim();
-      const bodyVal = bodyEl.value.trim();
-      const dateVal = dateEl.value.trim() || `يُحدّد بالتنسيق مع الإدارة`;
-
-      if (titleVal.length < 5 || bodyVal.length < 12) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `يرجى كتابة عنوان واضح وتفاصيل كافية للإعلان أو النشاط.`;
-        return;
-      }
-
-      const newAnn = {
-        id: `ANN-${201 + appState.announcements.length}`,
-        type: typeEl.value,
-        title: titleVal,
-        body: bodyVal,
-        date: dateVal,
-        location: `مدرسة عبد الحميد بونار الابتدائية`,
-        volunteers: 1,
-        joinedByUser: true
-      };
-
-      appState.announcements.unshift(newAnn);
-      titleEl.value = ``;
-      bodyEl.value = ``;
-      dateEl.value = ``;
-
-      feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `تمت إضافة الإعلان إلى العرض المحلي لهذه الجلسة فقط. لم يُنشر على موقع الجمعية ولن يُحفظ بعد مغادرة الصفحة.`;
-
-      renderKpisAndChart();
-      setAnnouncementFilter(`all`);
-      await persistState();
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `هذه واجهة تجريبية فقط: لا يمكن إنشاء إعلان أو اعتماده أو نشره أو حفظه.`;
     }
 
     // --- 5 Axes Explorer ---
@@ -2338,30 +2233,13 @@
 
     // --- CSV Export & Safe Two-Step Reset ---
     function exportIssuesCsv() {
-      const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`, `عدد التأييدات`, `سري`];
-      const rows = appState.issues.map(function(i) {
-        return [
-          i.id,
-          i.axisLabel,
-          i.title,
-          i.scope,
-          i.authority,
-          i.status,
-          i.date,
-          String(i.votes || 0),
-          i.confidential ? `نعم` : `لا`
-        ].map(function(cell) {
-          return `"${String(cell).replace(/"/g, `""`)}"`;
-        }).join(`,`);
-      });
-
-      const csvContent = `\uFEFF` + [header.join(`,`)].concat(rows).join(`\n`);
-
+      const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`];
+      const csvContent = `\\uFEFF` + header.join(`,`) + `\\n`;
       const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
       const url = URL.createObjectURL(blob);
       const link = document.createElement(`a`);
       link.href = url;
-      link.download = `abdelhamid-bounar-issues.csv`;
+      link.download = `abdelhamid-bounar-empty-template.csv`;
       document.body.appendChild(link);
       link.click();
       link.remove();
