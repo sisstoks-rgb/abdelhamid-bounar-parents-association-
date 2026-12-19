@@ -40,13 +40,13 @@ jobs:
 
           // All interactions are local to the current page session only.
           assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
-          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة|لا تُحفظ بعد مغادرة الصفحة/);
+          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة|لا تُحفظ بعد مغادرة الصفحة|لا تُخزّن بعد مغادرة الصفحة/);
           assert.doesNotMatch(html, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|indexedDB|sendBeacon/i);
 
           // Do not imply that sensitive reports have a secret channel.
-          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري لحفظ كرامة الطفل/);
+          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري|سرية/);
           assert.doesNotMatch(html, /خداش فاتح|خباش الساسي/);
-          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);\n\n          // Prevent demo actions from implying real receipt, referral, or resolution.\n          assert.doesNotMatch(html, /تمت إحالة الانشغال رسمياً|اكتملت المعالجة والتنسيق مع/);\n          assert.match(html, /لم تستلمه الجمعية ولم تتم إحالته/);\n\n          // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.\n          assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);\n          assert.match(html, /المرسوم التنفيذي 18-03[\\s\\S]*?المادة 30/);
 
           // Keep the core informational sections.
           for (const id of ["about-association", "overview-kpis", "issues-platform", "announcements", "axes-mediation", "mandate-matrix", "legal-framework"]) {
