@@ -85,19 +85,19 @@ jobs:
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
 
           // Check real form wiring and reject accidental browser navigation/submission.
-          const forms = [...html.matchAll(/<form\\b([^>]*)>/gi)];
+          const forms = [...html.matchAll(/<form\b([^>]*)>/gi)];
           assert.equal(forms.length, 2, "expected exactly the complaint and announcement demo forms");
-          assert.match(forms[0][1], /onsubmit=["']handleIssueSubmit\\(event\\)["']/i);
-          assert.match(forms[1][1], /onsubmit=["']handleAnnouncementSubmit\\(event\\)["']/i);
+          assert.match(forms[0][1], /onsubmit=["']handleIssueSubmit\(event\)["']/i);
+          assert.match(forms[1][1], /onsubmit=["']handleAnnouncementSubmit\(event\)["']/i);
           for (const [, attrs] of forms) {
-            assert.doesNotMatch(attrs, /\\baction\\s*=/i, "demo forms must not submit to a remote endpoint");
-            assert.doesNotMatch(attrs, /\\bmethod\\s*=/i, "demo forms must not declare a network submission method");
+            assert.doesNotMatch(attrs, /\baction\s*=/i, "demo forms must not submit to a remote endpoint");
+            assert.doesNotMatch(attrs, /\bmethod\s*=/i, "demo forms must not declare a network submission method");
           }
 
           // Compile every inline JavaScript block to catch syntax errors without executing browser code.
           const vm = require("node:vm");
-          const inlineScripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-            .filter(([, attrs, source]) => !/\\bsrc\\s*=|\\btype\\s*=\\s*["']application\\/(?:ld\\+)?json["']/i.test(attrs) && source.trim());
+          const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+            .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
           assert.ok(inlineScripts.length > 0, "expected at least one inline JavaScript block");
           inlineScripts.forEach(([, attrs, source], index) => {
             new vm.Script(source, { filename: `index.html:inline-script-${index + 1}` });
