@@ -109,6 +109,14 @@ jobs:
             ["-2+3", "'-2+3"],
             ["ordinary text", "ordinary text"]
           ]) assert.equal(neutralizeCsvFormula(input), expected, "CSV formula neutralization mismatch");
+          // Keep temporary dashboard values explicitly labeled as demo-only.
+          assert.match(html, /عناصر تجريبية/);
+          assert.match(html, /افتراضي في المحاكاة التجريبية/);
+          assert.match(html, /تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي/);
+          assert.match(html, /if \\(!meta \\|\\| !meta\\.allowed\\) \\{/);
+          assert.doesNotMatch(html, /const todayStr = `2026-12-19`/);
+          assert.match(html, /normalizeArabic\\(text\\)/);
+
           const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
             .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
           assert.ok(inlineScripts.length > 0, "expected at least one inline JavaScript block");
