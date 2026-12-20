@@ -1137,22 +1137,22 @@
       </div>
       <div class="kpi-grid">
         <div class="figure-card">
-          <div class="figure-label">قضايا موثقة</div>
+          <div class="figure-label">عناصر تجريبية</div>
           <div class="figure-value" id="kpi-total">0</div>
           <div class="figure-delta" id="kpi-votes-sub">لا توجد سجلات فعلية</div>
         </div>
         <div class="figure-card">
-          <div class="figure-label">قيد التنسيق</div>
+          <div class="figure-label">عناصر قيد التنسيق — تجريبي</div>
           <div class="figure-value" id="kpi-coordinating">0</div>
           <div class="figure-delta">مؤشر تجريبي</div>
         </div>
         <div class="figure-card">
-          <div class="figure-label">معالجات موثقة</div>
+          <div class="figure-label">معالجات افتراضية — تجريبي</div>
           <div class="figure-value" id="kpi-resolved">0</div>
           <div class="figure-delta is-positive" id="kpi-rate-sub">لا توجد بيانات معالجة</div>
         </div>
         <div class="figure-card">
-          <div class="figure-label">إعلانات معتمدة</div>
+          <div class="figure-label">إعلانات معاينة — تجريبي</div>
           <div class="figure-value" id="kpi-activities">0</div>
           <div class="figure-delta is-positive" id="kpi-volunteers-sub">لا توجد مشاركات فعلية</div>
         </div>
@@ -1818,12 +1818,12 @@
       if (elCoord) elCoord.textContent = String(coordinating);
       if (elResolved) elResolved.textContent = String(resolved);
       if (elAct) elAct.textContent = String(appState.announcements.length);
-      if (elVotesSub) elVotesSub.textContent = `${totalVotes} تأييد من أولياء التلاميذ`;
+      if (elVotesSub) elVotesSub.textContent = `${totalVotes} تأييد افتراضي في المحاكاة التجريبية`;
       if (elRateSub) {
         const pct = total > 0 ? Math.round((resolved / total) * 100) : 0;
-        elRateSub.textContent = `${pct}% نسبة المعالجة المكتملة`;
+        elRateSub.textContent = `${pct}% معالجة افتراضية في المحاكاة التجريبية`;
       }
-      if (elVolSub) elVolSub.textContent = `${totalVolunteers} مشاركة وتطوع مسجّل`;
+      if (elVolSub) elVolSub.textContent = `${totalVolunteers} مشاركة افتراضية في المحاكاة التجريبية`;
 
       // Render Axis Distribution Chart
       const chartEl = document.getElementById(`axes-chart`);
@@ -2002,7 +2002,7 @@
       if (!t) return null;
       const forbiddenGroups = [
         {
-          keywords: [`منهج`, `مناهج`, `علامة`, `علامات`, `نقطة`, `نقاط`, `تنقيط`, `امتحان`, `تقويم`, `طريقة التدريس`],
+          keywords: [`التدخل في المناهج`, `تغيير المنهاج`, `فرض منهج`, `تغيير طريقة التدريس`, `تقييم التلاميذ`, `تحديد العلامات`],
           reason: `يبدو أن النص يتضمن تدخلاً في الشأن البيداغوجي (المناهج أو التقييم أو طرق التدريس)، وهو أمر يخرج عن اختصاص الجمعية.`,
           channel: `يُنصح بحصر الطلب في متابعة التحصيل والمرافقة التحفيزية أو طلب لقاء ودي مع الإدارة.`
         },
@@ -2012,7 +2012,7 @@
           channel: `يرجى توجيه الطلبات الإدارية الفردية مباشرة إلى إدارة المدرسة، أو حصر المطلب في معالجة الاكتظاظ العام.`
         },
         {
-          keywords: [`حزب`, `سياسي`, `سياسة`, `انتخابي`, `تجاري`, `بيع`],
+          keywords: [`نشاط حزبي`, `حملة حزبية`, `دعاية سياسية`, `حملة انتخابية`, `نشاط تجاري`, `بيع وشراء`],
           reason: `تمنع المادة 16 من القانون 08-04 النشاط السياسي أو الحزبي داخل مؤسسات التعليم العمومية والخاصة.`,
           channel: `يُشترط أن يخدم الطلب المصلحة التربوية والاجتماعية للتلميذ حصراً.`
         }
@@ -2048,11 +2048,11 @@
         legalEl.textContent = `التوجيه البديل: ${meta.channel}`;
         if (submitBtn) submitBtn.disabled = true;
       } else if (textHit) {
-        box.className = `router-box is-blocked`;
-        verdictEl.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>تحذير مضمون: قد يتجاوز حدود الصلاحيات</span>`;
+        box.className = `router-box`;
+        verdictEl.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><span>تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي</span>`;
         authEl.textContent = textHit.reason;
-        legalEl.textContent = `التوجيه البديل: ${textHit.channel}`;
-        if (submitBtn) submitBtn.disabled = true;
+        legalEl.textContent = `ملاحظة: ${textHit.channel}`;
+        if (submitBtn) submitBtn.disabled = false;
       } else if (meta) {
         box.className = `router-box is-allowed`;
         verdictEl.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>ضمن صلاحيات الجمعية — قابل للمتابعة والتنسيق</span>`;
@@ -2077,7 +2077,7 @@
       const detailsVal = detailsEl.value.trim();
       const textHit = evaluateKeywordBoundary(`${titleVal} ${detailsVal}`);
 
-      if (!meta || !meta.allowed || textHit) {
+      if (!meta || !meta.allowed) {
         feedbackEl.className = `form-feedback is-visible is-error`;
         feedbackEl.textContent = `تعذّر الإيداع: المضمون المختار يخرج عن اختصاص الجمعية. يرجى مراجعة ضوابط الصلاحيات أعلاه.`;
         return;
@@ -2088,7 +2088,8 @@
         feedbackEl.textContent = `يرجى كتابة عنوان واضح (6 أحرف على الأقل) وتفاصيل كافية للشكوى أو الاحتياج (12 حرفاً على الأقل).`;
         return;
       }const newId = `ISS-${101 + appState.issues.length}`;
-      const todayStr = `2026-12-19`;
+      const now = new Date();
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)}`;
 
       const displayDetails = detailsVal;
 
