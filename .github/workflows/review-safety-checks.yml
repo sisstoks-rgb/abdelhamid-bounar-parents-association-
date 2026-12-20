@@ -113,9 +113,9 @@ jobs:
           assert.match(html, /عناصر تجريبية/);
           assert.match(html, /افتراضي في المحاكاة التجريبية/);
           assert.match(html, /تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي/);
-          assert.match(html, /if \\(!meta \\|\\| !meta\\.allowed\\) \\{/);
+          assert.match(html, /if \(!meta \|\| !meta\.allowed\) \{/);
           assert.doesNotMatch(html, /const todayStr = `2026-12-19`/);
-          assert.match(html, /normalizeArabic\\(text\\)/);
+          assert.match(html, /normalizeArabic\(text\)/);
           assert.match(html, /تنبيه بشأن التحقق/);
           assert.match(html, /تحتاج إلى مطابقة النص الرسمي/);
 
