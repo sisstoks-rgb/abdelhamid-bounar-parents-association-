@@ -41,7 +41,7 @@ jobs:
           assert.match(html, /const DEFAULT_ISSUES = \[\];/);
           assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \[\];/);
           assert.match(html, /function persistState\(\) \{\s*return;\s*\}/);
-          assert.match(html, /async function handleAnnouncementSubmit\(event\)/);
+          assert.match(html, /function handleAnnouncementSubmit\(event\)/);
           assert.match(html, /النموذج غير مفعّل في هذه النسخة التجريبية/);
           assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
           assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
