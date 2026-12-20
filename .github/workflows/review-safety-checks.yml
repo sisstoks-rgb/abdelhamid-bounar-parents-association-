@@ -117,8 +117,8 @@ jobs:
             new vm.Script(source, { filename: `index.html:inline-script-${index + 1}` });
           });
 
-          // Ensure the safety notice is present in both public workflows.
+          // Keep the current public notice clear that real cases require an approved channel.
+          assert.match(html, /ستظهر القضايا الحقيقية هنا فقط بعد إنشاء قناة رسمية وآمنة واعتماد إجراءات المراجعة والنشر/);
           assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
-          assert.match(html, /النشر الفعلي يتطلب مراجعة وموافقة إدارة المدرسة/);
           console.log("Restored demo workflows and privacy checks passed.");
           NODE
