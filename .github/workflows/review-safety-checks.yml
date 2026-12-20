@@ -99,13 +99,13 @@ jobs:
 
           // Compile every inline JavaScript block to catch syntax errors without executing browser code.
           const vm = require("node:vm");
-          const neutralizerMatch = html.match(/const neutralizeCsvFormula = function\\(value\\) \\{[\\s\\S]*?\\n      \\};/);
+          const neutralizerMatch = html.match(/const neutralizeCsvFormula = function\(value\) \{[\s\S]*?\n      \};/);
           assert.ok(neutralizerMatch, "CSV formula neutralizer must exist");
           const neutralizeCsvFormula = vm.runInNewContext("(" + neutralizerMatch[0].replace(/^const neutralizeCsvFormula = /, "").replace(/;$/, "") + ")");
           for (const [input, expected] of [
             ["=1+1", "'=1+1"],
             [" +SUM(1,2)", "' +SUM(1,2)"],
-            ["\\t@SUM(1)", "'\\t@SUM(1)"],
+            ["\t@SUM(1)", "'\t@SUM(1)"],
             ["-2+3", "'-2+3"],
             ["ordinary text", "ordinary text"]
           ]) assert.equal(neutralizeCsvFormula(input), expected, "CSV formula neutralization mismatch");
