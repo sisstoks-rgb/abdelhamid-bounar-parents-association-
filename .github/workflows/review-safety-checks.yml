@@ -42,7 +42,7 @@ jobs:
           assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \[\];/);
           assert.match(html, /function persistState\(\) \{\s*return;\s*\}/);
           assert.match(html, /async function handleAnnouncementSubmit\(event\)/);
-          assert.match(html, /تمت محاكاة الإيداع داخل هذه الصفحة فقط/);
+          assert.match(html, /النموذج غير مفعّل في هذه النسخة التجريبية/);
           assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
           assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
           // CSV export must be a header-only empty template, never session data.
@@ -53,9 +53,11 @@ jobs:
           assert.match(html, /قالب CSV فارغ بعناوين أعمدة فقط/);
           assert.match(html, /لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية/);
           assert.match(html, /Google Fonts وأيقونات من unpkg/);
-          // Announcement submission remains a local simulation with explicit non-publication notice.
-          assert.match(html, /async function handleAnnouncementSubmit\(event\)[\s\S]*?appState\.announcements\.unshift/);
-          assert.match(html, /أُضيف الإعلان إلى المعاينة الحالية فقط/);
+          // Both forms must be inert: no issue or announcement records may be created.
+          assert.match(html, /function handleIssueSubmit\\(event\\)[\\s\\S]*?النموذج غير مفعّل/);
+          assert.doesNotMatch(html, /function handleIssueSubmit\\(event\\)[\\s\\S]*?appState\\.issues\\.unshift/);
+          assert.match(html, /function handleAnnouncementSubmit\\(event\\)[\\s\\S]*?نموذج الإعلانات غير مفعّل/);
+          assert.doesNotMatch(html, /function handleAnnouncementSubmit\\(event\\)[\\s\\S]*?appState\\.announcements\\.unshift/);
 
           // All interactions are local to the current page session only.
           assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
