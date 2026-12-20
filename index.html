@@ -2215,7 +2215,7 @@
 
       btnsEl.innerHTML = SCENARIOS.map(function(sc) {
         return `
-          <button type="button" class="scenario-btn ${sc.id === scenarioId ? `is-active` : ``}" onclick="selectScenario('${escapeHtml(sc.id)}')">
+          <button type="button" class="scenario-btn ${sc.id === scenarioId ? `is-active` : ``}" data-scenario-id="${escapeHtml(sc.id)}">
             ${escapeHtml(sc.label)}
           </button>
         `;
@@ -2349,6 +2349,11 @@
         const activityButton = target.closest("[data-activity-action][data-activity-id]");
         if (activityButton && activityButton.dataset.activityAction === "toggle") {
           toggleActivityJoin(activityButton.dataset.activityId);
+          return;
+        }
+        const scenarioButton = target.closest("[data-scenario-id]");
+        if (scenarioButton) {
+          selectScenario(scenarioButton.dataset.scenarioId);
         }
       });
     }
