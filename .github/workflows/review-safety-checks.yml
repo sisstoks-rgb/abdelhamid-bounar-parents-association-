@@ -46,18 +46,18 @@ jobs:
           assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
           assert.match(html, /لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
           // CSV export must be a header-only empty template, never session data.
-          assert.match(html, /تنزيل قالب CSV فارغ \\(تجريبي\\)/);
-          assert.match(html, /function exportIssuesCsv\\(\\)[\\s\\S]*?header\\.map\\(escapeCsv\\)/);
-          assert.doesNotMatch(html, /function exportIssuesCsv\\(\\)[\\s\\S]*?appState\\.issues/);
-          assert.match(html, /abdelhamid-bounar-empty-demo-template\\.csv/);
+          assert.match(html, /تنزيل قالب CSV فارغ \(تجريبي\)/);
+          assert.match(html, /function exportIssuesCsv\(\)[\s\S]*?header\.map\(escapeCsv\)/);
+          assert.doesNotMatch(html, /function exportIssuesCsv\(\)[\s\S]*?appState\.issues/);
+          assert.match(html, /abdelhamid-bounar-empty-demo-template\.csv/);
           assert.match(html, /قالب CSV فارغ بعناوين أعمدة فقط/);
           assert.match(html, /لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية/);
           assert.match(html, /Google Fonts وأيقونات من unpkg/);
           // Both forms must be inert: no issue or announcement records may be created.
-          assert.match(html, /function handleIssueSubmit\\(event\\)[\\s\\S]*?النموذج غير مفعّل/);
-          assert.doesNotMatch(html, /function handleIssueSubmit\\(event\\)[\\s\\S]*?appState\\.issues\\.unshift/);
-          assert.match(html, /function handleAnnouncementSubmit\\(event\\)[\\s\\S]*?نموذج الإعلانات غير مفعّل/);
-          assert.doesNotMatch(html, /function handleAnnouncementSubmit\\(event\\)[\\s\\S]*?appState\\.announcements\\.unshift/);
+          assert.match(html, /function handleIssueSubmit\(event\)[\s\S]*?النموذج غير مفعّل/);
+          assert.doesNotMatch(html, /function handleIssueSubmit\(event\)[\s\S]*?appState\.issues\.unshift/);
+          assert.match(html, /function handleAnnouncementSubmit\(event\)[\s\S]*?نموذج الإعلانات غير مفعّل/);
+          assert.doesNotMatch(html, /function handleAnnouncementSubmit\(event\)[\s\S]*?appState\.announcements\.unshift/);
 
           // All interactions are local to the current page session only.
           assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
