@@ -71,7 +71,7 @@ jobs:
 
           // Prevent demo actions from implying real receipt, referral, or resolution.
           assert.doesNotMatch(html, /تمت إحالة الانشغال رسمياً|اكتملت المعالجة والتنسيق مع/);
-          assert.match(html, /لم تستلمه الجمعية ولم تتم إحالته/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
 
           // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.
           assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);
@@ -119,7 +119,7 @@ jobs:
           });
 
           // Ensure the safety notice is present in both public workflows.
-          assert.match(html, /لم تستلمه الجمعية ولم تتم إحالته/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
           assert.match(html, /النشر الفعلي يتطلب مراجعة وموافقة إدارة المدرسة/);
           console.log("Restored demo workflows and privacy checks passed.");
           NODE
