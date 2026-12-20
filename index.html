@@ -2316,7 +2316,7 @@
         const text = String(value ?? ``);
         // Spreadsheet programs may evaluate cells beginning with formula markers,
         // including when preceded by whitespace or control characters.
-        return /^[\\s\\u0000-\\u001F]*[=+\\-@]/.test(text) ? `'${text}` : text;
+        return /^[\s\u0000-\u001F]*[=+\-@]/.test(text) ? `'\${text}` : text;
       };
       const escapeCsv = function(value) {
         return `"${neutralizeCsvFormula(value).replace(/"/g, `""`)}"`;
