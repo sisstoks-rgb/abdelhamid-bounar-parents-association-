@@ -1000,6 +1000,8 @@
       color: var(--on-surface-variant);
     }
 
+    .page-grid > section[hidden] { display: none !important; }
+
     @media (max-width: 920px) {
       .title-band-inner,
       .workspace-split,
@@ -1060,11 +1062,11 @@
         </p>
       </div>
       <div class="band-actions">
-        <a href="#submit-issue" class="btn btn-on-dark">
+        <a href="?page=issues#submit-issue" class="btn btn-on-dark">
           <i data-lucide="file-plus-2" aria-hidden="true"></i>
           <span>طرح شكوى أو احتياج</span>
         </a>
-        <a href="#mandate-matrix" class="btn btn-on-dark-outline">
+        <a href="?page=legal#mandate-matrix" class="btn btn-on-dark-outline">
           <i data-lucide="scale" aria-hidden="true"></i>
           <span>حدود الصلاحيات</span>
         </a>
@@ -1072,12 +1074,12 @@
     </div>
     <div class="band-meta-row">
       <nav class="nav-strip" aria-label="أقسام البوابة">
-        <a href="#overview-kpis" class="nav-link is-active">لوحة المتابعة</a>
-        <a href="#about-association" class="nav-link">عن الجمعية</a>
-        <a href="#issues-platform" class="nav-link">منصة الشكاوى ومشاكل المدرسة</a>
-        <a href="#announcements" class="nav-link">الإعلانات والنشاطات</a>
-        <a href="#axes-mediation" class="nav-link">المهام والوساطة</a>
-        <a href="#mandate-matrix" class="nav-link">الضوابط والإطار القانوني</a>
+        <a href="?page=home" class="nav-link" data-page-link="home">الرئيسية</a>
+        <a href="?page=about" class="nav-link" data-page-link="about">عن الجمعية</a>
+        <a href="?page=issues" class="nav-link" data-page-link="issues">الشكاوى والاحتياجات</a>
+        <a href="?page=announcements" class="nav-link" data-page-link="announcements">الإعلانات والنشاطات</a>
+        <a href="?page=mediation" class="nav-link" data-page-link="mediation">المهام والوساطة</a>
+        <a href="?page=legal" class="nav-link" data-page-link="legal">الضوابط والإطار القانوني</a>
       </nav>
       <div class="band-status" id="persistence-status">
         <i data-lucide="shield-check" aria-hidden="true"></i>
@@ -2189,7 +2191,7 @@
         <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
         <ul class="axis-detail-list">${listHtml}</ul>
         <div class="chip-group">
-          <a href="#issues-platform" class="btn btn-secondary" onclick="filterByAxisFromGuide('${escapeHtml(axisKey)}')">
+          <a href="?page=issues#issues-platform" class="btn btn-secondary" onclick="filterByAxisFromGuide('${escapeHtml(axisKey)}')">
             <i data-lucide="filter" aria-hidden="true"></i>
             <span>عرض القضايا المسجّلة في هذا المحور</span>
           </a>
@@ -2296,8 +2298,42 @@
     }
 
     // --- Initialization & State Restoration ---
+    function applyPageRouting() {
+      const pageSections = {
+        home: ["overview-kpis"],
+        about: ["about-association"],
+        issues: ["issues-platform"],
+        announcements: ["announcements"],
+        mediation: ["axes-mediation"],
+        legal: ["mandate-matrix", "legal-framework"]
+      };
+      const pageTitles = {
+        home: "الرئيسية",
+        about: "عن الجمعية",
+        issues: "الشكاوى والاحتياجات",
+        announcements: "الإعلانات والنشاطات",
+        mediation: "المهام والوساطة",
+        legal: "الضوابط والإطار القانوني"
+      };
+      const requestedPage = new URLSearchParams(window.location.search).get("page") || "home";
+      const activePage = Object.prototype.hasOwnProperty.call(pageSections, requestedPage) ? requestedPage : "home";
+      const visibleSections = new Set(pageSections[activePage]);
+
+      document.querySelectorAll(".page-grid > section").forEach(function(section) {
+        section.hidden = !visibleSections.has(section.id);
+      });
+      document.querySelectorAll("[data-page-link]").forEach(function(link) {
+        const active = link.dataset.pageLink === activePage;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = pageTitles[activePage] + " | جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار";
+    }
+
     async function initPortal() {
-      // Public static demo: initialize only the illustrative in-memory data.
+      // Static demonstration only: select a separate page route, then render in-memory UI.
+      applyPageRouting();
       renderAll();
     }
 
