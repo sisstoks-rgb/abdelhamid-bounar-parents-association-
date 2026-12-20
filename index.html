@@ -1583,9 +1583,9 @@
       <div class="footer-actions">
         <button type="button" class="btn btn-secondary" onclick="exportIssuesCsv()">
           <i data-lucide="download" aria-hidden="true"></i>
-          <span>تصدير بيانات العرض التجريبي فقط (CSV)</span>
+          <span>تنزيل قالب CSV فارغ (تجريبي)</span>
         </button>
-        <p class="footer-text" id="export-demo-note" role="status" aria-live="polite">يُصدّر هذا الزر بيانات العرض التجريبي المؤقتة في الصفحة الحالية فقط، ولا يحتوي على سجلات حقيقية.</p>
+        <p class="footer-text" id="export-demo-note" role="status" aria-live="polite">ينزّل هذا الزر قالب CSV فارغاً بعناوين أعمدة فقط؛ لا يتضمن سجلات أو بيانات تجريبية أو حقيقية.</p>
         <button type="button" class="btn btn-subtle" id="reset-state-btn" onclick="resetPortalState(this)">
           <i data-lucide="rotate-ccw" aria-hidden="true"></i>
           <span>إعادة ضبط العرض التجريبي</span>
@@ -2316,37 +2316,25 @@
       `;
     }
 
-    // --- CSV Export & Safe Two-Step Reset ---
+    // --- Empty CSV Template Export & Safe Two-Step Reset ---
     function exportIssuesCsv() {
-      // Export only temporary in-memory demo entries from this page session.
+      // Export a header-only template: never include in-memory demo entries.
       const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`, `عدد التأييدات`];
-      const neutralizeCsvFormula = function(value) {
-        const text = String(value ?? ``);
-        // Spreadsheet programs may evaluate cells beginning with formula markers,
-        // including when preceded by whitespace or control characters.
-        return /^[\s\u0000-\u001F]*[=+\-@]/.test(text) ? `'${text}` : text;
-      };
       const escapeCsv = function(value) {
-        return `"${neutralizeCsvFormula(value).replace(/"/g, `""`)}"`;
+        return `"${String(value ?? ``).replace(/"/g, `""`)}"`;
       };
-      const rows = appState.issues.map(function(issue) {
-        return [
-          issue.id, issue.axisLabel, issue.title, issue.scope,
-          issue.authority, issue.status, issue.date, issue.votes
-        ].map(escapeCsv).join(`,`);
-      });
-      const csvContent = `\uFEFF` + [header.map(escapeCsv).join(`,`), ...rows].join(`\r\n`);
+      const csvContent = `\\uFEFF` + header.map(escapeCsv).join(`,`);
       const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
       const url = URL.createObjectURL(blob);
       const link = document.createElement(`a`);
       link.href = url;
-      link.download = `abdelhamid-bounar-demo-session.csv`;
+      link.download = `abdelhamid-bounar-empty-demo-template.csv`;
       document.body.appendChild(link);
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
       const note = document.getElementById(`export-demo-note`);
-      if (note) note.textContent = `تم تصدير عناصر العرض التجريبي الموجودة في هذه الجلسة فقط؛ لا يتضمن الملف سجلات حقيقية ولا يُرسل إلى الجمعية.`;
+      if (note) note.textContent = `تم تنزيل قالب CSV فارغ بعناوين أعمدة فقط؛ لا يحتوي على أي سجلات أو بيانات.`;
     }
 
     async function resetPortalState(btn) {
