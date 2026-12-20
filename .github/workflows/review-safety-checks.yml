@@ -43,8 +43,8 @@ jobs:
           assert.match(html, /function persistState\(\) \{\s*return;\s*\}/);
           assert.match(html, /function handleAnnouncementSubmit\(event\)/);
           assert.match(html, /النموذج غير مفعّل في هذه النسخة التجريبية/);
-          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
-          assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
+          assert.match(html, /لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
           // CSV export must be a header-only empty template, never session data.
           assert.match(html, /تنزيل قالب CSV فارغ \\(تجريبي\\)/);
           assert.match(html, /function exportIssuesCsv\\(\\)[\\s\\S]*?header\\.map\\(escapeCsv\\)/);
