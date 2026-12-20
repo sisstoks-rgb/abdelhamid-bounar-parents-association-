@@ -74,8 +74,9 @@ jobs:
           assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
 
           // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.
-          assert.match(html, /المادة 30 فتخص التمويل الأجنبي/);
-          assert.match(html, /لا يعني ذلك تأكيد عدم صدور تعديلات لاحقة/);
+          assert.match(html, /المادة 30:<\\/strong> التمويل الأجنبي/);
+          assert.match(html, /القانون <bdi dir="ltr">12-06<\\/bdi> باعتباره الإطار المطبق حالياً/);
+          assert.match(html, /المادة 53/);
           assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
           assert.match(html, /المرسوم التنفيذي 18-03[\s\S]*?المادة 30/);
 
@@ -86,7 +87,7 @@ jobs:
 
           // Verify official legal references.
           for (const ref of [
-            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf", "A2022068.pdf"
+            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf", "A2022068.pdf", "a2011037.pdf", "A2010001.pdf"
           ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
 
           // Check real form wiring and reject accidental browser navigation/submission.
@@ -108,7 +109,10 @@ jobs:
           assert.doesNotMatch(html, /const todayStr = `2026-12-19`/);
           assert.match(html, /normalizeArabic\(text\)/);
           assert.match(html, /تنبيه بشأن التحقق/);
-          assert.match(html, /لم تكتمل في هذه النسخة مطابقة/);
+          assert.match(html, /تمت مطابقة الإحالات الواردة أدناه/);
+          assert.match(html, /قرار وزارة التربية رقم <bdi dir="ltr">65<\\/bdi>/);
+          assert.match(html, /منع التحصيل النقدي أو العيني داخل المؤسسة/);
+          assert.match(html, /تأشيرة المدير/);
 
           const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
             .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
