@@ -1180,16 +1180,17 @@
       <div class="workspace-split">
         <!-- Left (Start in RTL): Filterable Issues Explorer & Distribution -->
         <div class="panel-card">
-          <div class="chart-panel">
+          <div class="chart-panel" role="group" aria-labelledby="axes-chart-title" aria-describedby="axes-chart-description">
             <div class="chart-header">
-              <h3 class="chart-title">عرض توضيحي لتوزيع القضايا حسب محاور مهام الجمعية</h3>
+              <h3 class="chart-title" id="axes-chart-title">عرض توضيحي لتوزيع القضايا حسب محاور مهام الجمعية</h3>
               <div class="chart-legend">
                 <span class="legend-item"><span class="legend-swatch swatch-resolved"></span> مُعالَجة</span>
                 <span class="legend-item"><span class="legend-swatch swatch-coord"></span> قيد التنسيق</span>
                 <span class="legend-item"><span class="legend-swatch swatch-total"></span> قيد الدراسة</span>
               </div>
             </div>
-            <div class="bar-rows" id="axes-chart"></div>
+            <p id="axes-chart-description" class="field-hint">رسم توضيحي لعدد القضايا الافتراضية في كل محور؛ لا يعرض بيانات حقيقية.</p>
+            <div class="bar-rows" id="axes-chart" aria-live="polite"></div>
           </div>
 
           <div class="filter-bar">
@@ -1790,7 +1791,8 @@
         .replace(/&/g, `&amp;`)
         .replace(/</g, `&lt;`)
         .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`);
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
     }
 
     // Demo mode: changes remain in memory for this page session only.
@@ -1864,7 +1866,7 @@
         return `
           <div class="bar-row">
             <div class="bar-label" title="${escapeHtml(ax.label)}">${escapeHtml(ax.label)}</div>
-            <div class="bar-track" aria-label="${escapeHtml(ax.label)}: ${count}">
+            <div class="bar-track" aria-hidden="true">
               <div class="bar-seg-resolved" style="width: ${wResolved}%;"></div>
               <div class="bar-seg-coord" style="width: ${wCoord}%;"></div>
               <div class="bar-seg-review" style="width: ${wReview}%;"></div>
@@ -1939,11 +1941,11 @@
                   <strong>مسار الوساطة والتنسيق (${escapeHtml(item.scope)}):</strong> ${escapeHtml(item.mediationNote)}
                 </div>
                 <div class="issue-actions">
-                  <button type="button" class="vote-btn ${item.votedByUser ? `is-voted` : ``}" onclick="toggleIssueVote('${escapeHtml(item.id)}')">
+                  <button type="button" class="vote-btn ${item.votedByUser ? `is-voted` : ``}" data-issue-action="vote" data-issue-id="${escapeHtml(item.id)}">
                     <i data-lucide="thumbs-up" aria-hidden="true" style="width:15px;height:15px;"></i>
                     <span>تأييد الأولياء (${item.votes || 0})</span>
                   </button>
-                  <button type="button" class="vote-btn" onclick="cycleIssueStatus('${escapeHtml(item.id)}')">
+                  <button type="button" class="vote-btn" data-issue-action="status" data-issue-id="${escapeHtml(item.id)}">
                     <i data-lucide="refresh-cw" aria-hidden="true" style="width:14px;height:14px;"></i>
                     <span>${nextStatusLabel}</span>
                   </button>
@@ -2138,7 +2140,7 @@
                 <div><strong>الموعد:</strong> ${escapeHtml(item.date)}</div>
                 <div><strong>المكان:</strong> ${escapeHtml(item.location)}</div>
               </div>
-              <button type="button" class="vote-btn ${item.joinedByUser ? `is-voted` : ``}" onclick="toggleActivityJoin('${escapeHtml(item.id)}')">
+              <button type="button" class="vote-btn ${item.joinedByUser ? `is-voted` : ``}" data-activity-action="toggle" data-activity-id="${escapeHtml(item.id)}">
                 <i data-lucide="${item.joinedByUser ? `user-check` : `user-plus`}" aria-hidden="true" style="width:15px;height:15px;"></i>
                 <span>${item.joinedByUser ? `تم تأكيد المشاركة` : `تأكيد حضور / تطوع`} (${item.volunteers || 0})</span>
               </button>
@@ -2195,21 +2197,13 @@
         <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
         <ul class="axis-detail-list">${listHtml}</ul>
         <div class="chip-group">
-          <a href="?page=issues#issues-platform" class="btn btn-secondary" onclick="filterByAxisFromGuide('${escapeHtml(axisKey)}')">
+          <a href="?page=issues&amp;axis=${encodeURIComponent(axisKey)}#issues-platform" class="btn btn-secondary">
             <i data-lucide="filter" aria-hidden="true"></i>
             <span>عرض القضايا المسجّلة في هذا المحور</span>
           </a>
         </div>
       `;
       refreshIcons();
-    }
-
-    function filterByAxisFromGuide(axisKey) {
-      const axisEl = document.getElementById(`filter-axis`);
-      if (axisEl) {
-        axisEl.value = axisKey;
-        applyIssueFilters();
-      }
     }
 
     // --- Scenario Mandate Tester ---
@@ -2322,6 +2316,12 @@
       const requestedPage = new URLSearchParams(window.location.search).get("page") || "home";
       const activePage = Object.prototype.hasOwnProperty.call(pageSections, requestedPage) ? requestedPage : "home";
       const visibleSections = new Set(pageSections[activePage]);
+      const requestedAxis = new URLSearchParams(window.location.search).get("axis");
+      const allowedAxes = new Set(["pedagogical", "social", "material", "health_safety", "mediation"]);
+      const axisFilter = document.getElementById("filter-axis");
+      if (activePage === "issues" && axisFilter && allowedAxes.has(requestedAxis)) {
+        axisFilter.value = requestedAxis;
+      }
 
       document.querySelectorAll(".page-grid > section").forEach(function(section) {
         section.hidden = !visibleSections.has(section.id);
@@ -2335,8 +2335,27 @@
       document.title = pageTitles[activePage] + " | جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار";
     }
 
+    function bindDynamicActionHandlers() {
+      document.addEventListener("click", function(event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const issueButton = target.closest("[data-issue-action][data-issue-id]");
+        if (issueButton) {
+          const id = issueButton.dataset.issueId;
+          if (issueButton.dataset.issueAction === "vote") toggleIssueVote(id);
+          else if (issueButton.dataset.issueAction === "status") cycleIssueStatus(id);
+          return;
+        }
+        const activityButton = target.closest("[data-activity-action][data-activity-id]");
+        if (activityButton && activityButton.dataset.activityAction === "toggle") {
+          toggleActivityJoin(activityButton.dataset.activityId);
+        }
+      });
+    }
+
     async function initPortal() {
       // Static demonstration only: select a separate page route, then render in-memory UI.
+      bindDynamicActionHandlers();
       applyPageRouting();
       renderAll();
     }
