@@ -1307,7 +1307,7 @@
         </div>
         <button type="button" class="btn btn-secondary" onclick="toggleAnnouncementComposer()">
           <i data-lucide="megaphone" aria-hidden="true"></i>
-          <span id="composer-toggle-label">إضافة إعلان أو نشاط</span>
+          <span id="composer-toggle-label">معاينة نموذج الإعلان (غير مفعّل)</span>
         </button>
       </div>
 
@@ -2072,57 +2072,10 @@
 
     async function handleIssueSubmit(event) {
       event.preventDefault();
-      const catEl = document.getElementById(`issue-category`);
-      const scopeEl = document.getElementById(`issue-scope`);
-      const titleEl = document.getElementById(`issue-title`);
-      const detailsEl = document.getElementById(`issue-details`);const feedbackEl = document.getElementById(`issue-form-feedback`);
-
-      if (!catEl || !titleEl || !detailsEl || !feedbackEl) return;
-
-      const meta = CATEGORY_META[catEl.value];
-      const titleVal = titleEl.value.trim();
-      const detailsVal = detailsEl.value.trim();
-      const textHit = evaluateKeywordBoundary(`${titleVal} ${detailsVal}`);
-
-      if (!meta || !meta.allowed) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `تعذّر الإيداع: المضمون المختار يخرج عن اختصاص الجمعية. يرجى مراجعة ضوابط الصلاحيات أعلاه.`;
-        return;
-      }
-
-      if (titleVal.length < 6 || detailsVal.length < 12) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `يرجى كتابة عنوان واضح (6 أحرف على الأقل) وتفاصيل كافية للشكوى أو الاحتياج (12 حرفاً على الأقل).`;
-        return;
-      }const newId = `ISS-${101 + appState.issues.length}`;
-      const now = new Date();
-      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)}`;
-
-      const displayDetails = detailsVal;
-
-      const newIssue = {
-        id: newId,
-        axis: meta.axis,
-        axisLabel: meta.axisLabel,
-        title: titleVal,
-        details: displayDetails,
-        scope: scopeEl ? scopeEl.value : `المدرسة كلها`,
-        authority: meta.authority,
-        status: `قيد الدراسة`,
-        mediationNote: `محاكاة عرض فقط: أُضيف العنصر إلى قائمة مؤقتة داخل الصفحة؛ لم تستلمه الجمعية ولم تتم إحالته إلى ${meta.authority}.`,
-        date: todayStr,
-        votes: 1,
-        votedByUser: true,};
-
-      appState.issues.unshift(newIssue);
-      titleEl.value = ``;
-      detailsEl.value = ``;feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `تمت محاكاة الإيداع داخل هذه الصفحة فقط بالرقم ${newId}. لم يُرسل الطلب إلى الجمعية ولن يُحفظ بعد مغادرة الصفحة.`;
-
-      updateMandateRouter();
-      renderKpisAndChart();
-      clearIssueFilters();
-      await persistState();
+      const feedbackEl = document.getElementById(`issue-form-feedback`);
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `النموذج غير مفعّل في هذه النسخة التجريبية؛ لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
     }
 
     // --- Announcements & Activities ---
@@ -2206,48 +2159,12 @@
       await persistState();
     }
 
-    async function handleAnnouncementSubmit(event) {
+    function handleAnnouncementSubmit(event) {
       event.preventDefault();
-      const typeEl = document.getElementById(`ann-type`);
-      const dateEl = document.getElementById(`ann-date`);
-      const titleEl = document.getElementById(`ann-title`);
-      const bodyEl = document.getElementById(`ann-body`);
       const feedbackEl = document.getElementById(`ann-feedback`);
-
-      if (!typeEl || !dateEl || !titleEl || !bodyEl || !feedbackEl) return;
-
-      const titleVal = titleEl.value.trim();
-      const bodyVal = bodyEl.value.trim();
-      const dateVal = dateEl.value.trim() || `يُحدّد بالتنسيق مع الإدارة`;
-
-      if (titleVal.length < 5 || bodyVal.length < 12) {
-        feedbackEl.className = `form-feedback is-visible is-error`;
-        feedbackEl.textContent = `يرجى كتابة عنوان واضح وتفاصيل كافية للإعلان أو النشاط.`;
-        return;
-      }
-
-      const newAnn = {
-        id: `ANN-${201 + appState.announcements.length}`,
-        type: typeEl.value,
-        title: titleVal,
-        body: bodyVal,
-        date: dateVal,
-        location: `مدرسة عبد الحميد بونار الابتدائية`,
-        volunteers: 1,
-        joinedByUser: true
-      };
-
-      appState.announcements.unshift(newAnn);
-      titleEl.value = ``;
-      bodyEl.value = ``;
-      dateEl.value = ``;
-
-      feedbackEl.className = `form-feedback is-visible is-success`;
-      feedbackEl.textContent = `أُضيف الإعلان إلى المعاينة الحالية فقط. لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة، والنشر الفعلي يتطلب مراجعة وموافقة إدارة المدرسة.`;
-
-      renderKpisAndChart();
-      setAnnouncementFilter(`all`);
-      await persistState();
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `نموذج الإعلانات غير مفعّل في هذه النسخة التجريبية؛ لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
     }
 
     // --- 5 Axes Explorer ---
