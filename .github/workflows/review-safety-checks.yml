@@ -117,7 +117,7 @@ jobs:
           assert.doesNotMatch(html, /const todayStr = `2026-12-19`/);
           assert.match(html, /normalizeArabic\(text\)/);
           assert.match(html, /تنبيه بشأن التحقق/);
-          assert.match(html, /تحتاج إلى مطابقة النص الرسمي/);
+          assert.match(html, /لم تكتمل في هذه النسخة مطابقة/);
 
           const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
             .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
