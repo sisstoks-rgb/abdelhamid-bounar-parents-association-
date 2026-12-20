@@ -45,12 +45,12 @@ jobs:
           assert.match(html, /تمت محاكاة الإيداع داخل هذه الصفحة فقط/);
           assert.match(html, /لن يُحفظ بعد مغادرة الصفحة/);
           assert.match(html, /لن يُنشر للعامة ولن يُحفظ بعد مغادرة الصفحة/);
-          // CSV export is explicitly limited to temporary in-memory demo entries.
-          assert.match(html, /تصدير بيانات العرض التجريبي فقط \(CSV\)/);
-          assert.match(html, /function exportIssuesCsv\(\)[\s\S]*?appState\.issues\.map/);
-          assert.match(html, /abdelhamid-bounar-demo-session\.csv/);
-          assert.match(html, /لا يتضمن الملف سجلات حقيقية ولا يُرسل إلى الجمعية/);
-          assert.ok(html.includes("neutralizeCsvFormula"), "CSV formula neutralizer must exist");
+          // CSV export must be a header-only empty template, never session data.
+          assert.match(html, /تنزيل قالب CSV فارغ \\(تجريبي\\)/);
+          assert.match(html, /function exportIssuesCsv\\(\\)[\\s\\S]*?header\\.map\\(escapeCsv\\)/);
+          assert.doesNotMatch(html, /function exportIssuesCsv\\(\\)[\\s\\S]*?appState\\.issues/);
+          assert.match(html, /abdelhamid-bounar-empty-demo-template\\.csv/);
+          assert.match(html, /قالب CSV فارغ بعناوين أعمدة فقط/);
           assert.match(html, /لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية/);
           assert.match(html, /Google Fonts وأيقونات من unpkg/);
           // Announcement submission remains a local simulation with explicit non-publication notice.
@@ -99,16 +99,6 @@ jobs:
 
           // Compile every inline JavaScript block to catch syntax errors without executing browser code.
           const vm = require("node:vm");
-          const neutralizerMatch = html.match(/const neutralizeCsvFormula = function\(value\) \{[\s\S]*?\n      \};/);
-          assert.ok(neutralizerMatch, "CSV formula neutralizer must exist");
-          const neutralizeCsvFormula = vm.runInNewContext("(" + neutralizerMatch[0].replace(/^const neutralizeCsvFormula = /, "").replace(/;$/, "") + ")");
-          for (const [input, expected] of [
-            ["=1+1", "'=1+1"],
-            [" +SUM(1,2)", "' +SUM(1,2)"],
-            ["\t@SUM(1)", "'\t@SUM(1)"],
-            ["-2+3", "'-2+3"],
-            ["ordinary text", "ordinary text"]
-          ]) assert.equal(neutralizeCsvFormula(input), expected, "CSV formula neutralization mismatch");
           // Keep temporary dashboard values explicitly labeled as demo-only.
           assert.match(html, /عناصر تجريبية/);
           assert.match(html, /افتراضي في المحاكاة التجريبية/);
