@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abdelhamid-bounar-parents-association-aehoqr8kz-sissto.vercel.app/sitemap.xml
+Sitemap: https://abdelhamid-bounar-parents-associati.vercel.app/sitemap.xml
