@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sisstoks-rgb.github.io/abdelhamid-bounar-parents-association-/sitemap.xml
+Sitemap: https://abdelhamid-bounar-parents-associati.vercel.app/sitemap.xml
