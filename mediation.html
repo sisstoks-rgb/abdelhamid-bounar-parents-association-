@@ -1995,9 +1995,11 @@
     }
 
     async function initPortal() {
-      // Public announcements are loaded from the read-only server endpoint.
+      // Bind and render the mission axes immediately; they must not depend on
+      // the announcements API response or its network timeout.
       bindDynamicActionHandlers();
       applyPageRouting();
+      selectAxis(appState.activeAxis || "pedagogical");
       await loadPublishedAnnouncements();
       renderAll();
     }
