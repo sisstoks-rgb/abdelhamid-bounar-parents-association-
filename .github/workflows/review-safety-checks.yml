@@ -1,0 +1,128 @@
+name: Review safety checks
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["review/phase-1-legal-demo-safety"]
+
+permissions:
+  contents: read
+
+jobs:
+  demo-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify restored demo workflows, privacy safeguards, and official references
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("index.html", "utf8");
+
+          assert.match(html, /<html lang="ar" dir="rtl">/);
+          assert.match(html, /<meta name="viewport"/);
+          assert.match(html, /@media\s*\(max-width:/);
+          assert.match(html, /prefers-reduced-motion/);
+
+          // Restore the core complaint and announcement workflows.
+          assert.match(html, /id="issues-platform"/);
+          assert.match(html, /handleIssueSubmit\(event\)/);
+          assert.match(html, /applyIssueFilters\(\)/);
+          assert.match(html, /cycleIssueStatus\(/);
+          assert.match(html, /id="announcements"/);
+          assert.match(html, /handleAnnouncementSubmit\(event\)/);
+          assert.match(html, /toggleAnnouncementComposer\(\)/);
+          assert.match(html, /<form\b/i);
+          assert.match(html, /<textarea\b/i);
+          // Demo data must start empty; interactions are in-memory only.
+          assert.match(html, /const DEFAULT_ISSUES = \[\];/);
+          assert.match(html, /const DEFAULT_ANNOUNCEMENTS = \[\];/);
+          assert.match(html, /function persistState\(\) \{\s*return;\s*\}/);
+          assert.match(html, /function handleAnnouncementSubmit\(event\)/);
+          assert.match(html, /النموذج غير مفعّل في هذه النسخة التجريبية/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
+          assert.match(html, /لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
+          // CSV export must be a header-only empty template, never session data.
+          assert.match(html, /تنزيل قالب CSV فارغ \(تجريبي\)/);
+          assert.match(html, /function exportIssuesCsv\(\)[\s\S]*?header\.map\(escapeCsv\)/);
+          assert.doesNotMatch(html, /function exportIssuesCsv\(\)[\s\S]*?appState\.issues/);
+          assert.match(html, /abdelhamid-bounar-empty-demo-template\.csv/);
+          assert.match(html, /قالب CSV فارغ بعناوين أعمدة فقط/);
+          assert.match(html, /لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية/);
+          assert.match(html, /Google Fonts وأيقونات من unpkg/);
+          // Both forms must be inert: no issue or announcement records may be created.
+          assert.match(html, /function handleIssueSubmit\(event\)[\s\S]*?النموذج غير مفعّل/);
+          assert.doesNotMatch(html, /function handleIssueSubmit\(event\)[\s\S]*?appState\.issues\.unshift/);
+          assert.match(html, /function handleAnnouncementSubmit\(event\)[\s\S]*?نموذج الإعلانات غير مفعّل/);
+          assert.doesNotMatch(html, /function handleAnnouncementSubmit\(event\)[\s\S]*?appState\.announcements\.unshift/);
+
+          // All interactions are local to the current page session only.
+          assert.match(html, /لا تُرسل|لا يرسل|لن يُنشر|لم يُنشر/);
+          assert.match(html, /لن يُحفظ بعد مغادرة الصفحة|لا تُحفظ بعد مغادرة الصفحة|لا تُخزّن بعد مغادرة الصفحة/);
+          assert.doesNotMatch(html, /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|indexedDB|sendBeacon/i);
+
+          // Do not imply that sensitive reports have a secret channel.
+          assert.doesNotMatch(html, /issue-confidential|confidentialBadge|طلب ذو طابع حساس|قناة سرية|سري|سرية/);
+          assert.doesNotMatch(html, /خداش فاتح|خباش الساسي/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
+
+          // Prevent demo actions from implying real receipt, referral, or resolution.
+          assert.doesNotMatch(html, /تمت إحالة الانشغال رسمياً|اكتملت المعالجة والتنسيق مع/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
+
+          // Keep verified legal references distinct: Law 12-06 Article 30 concerns foreign funding.
+          assert.ok(html.includes("المادة 30:</strong> التمويل الأجنبي"));
+          assert.ok(html.includes("القانون <bdi dir=\"ltr\">12-06</bdi> باعتباره الإطار المطبق حالياً"));
+          assert.match(html, /المادة 53/);
+          assert.doesNotMatch(html, /المرجع المعتمد والمنشور رسمياً حتى ديسمبر 2026/);
+          assert.match(html, /المرسوم التنفيذي 18-03[\s\S]*?المادة 30/);
+
+          // Keep the core informational sections.
+          for (const id of ["about-association", "overview-kpis", "issues-platform", "announcements", "axes-mediation", "mandate-matrix", "legal-framework"]) {
+            assert.match(html, new RegExp('id="' + id + '"'), "missing section: " + id);
+          }
+
+          // Verify official legal references.
+          for (const ref of [
+            "A2008004.pdf", "A2012002.pdf", "A2016051.pdf", "A2018002.pdf", "A2022068.pdf", "a2011037.pdf", "A2010001.pdf"
+          ]) assert.ok(html.includes(ref), "official source link missing: " + ref);
+
+          // Check real form wiring and reject accidental browser navigation/submission.
+          const forms = [...html.matchAll(/<form\b([^>]*)>/gi)];
+          assert.equal(forms.length, 2, "expected exactly the complaint and announcement demo forms");
+          assert.match(forms[0][1], /onsubmit=["']handleIssueSubmit\(event\)["']/i);
+          assert.match(forms[1][1], /onsubmit=["']handleAnnouncementSubmit\(event\)["']/i);
+          for (const [, attrs] of forms) {
+            assert.doesNotMatch(attrs, /\baction\s*=/i, "demo forms must not submit to a remote endpoint");
+            assert.doesNotMatch(attrs, /\bmethod\s*=/i, "demo forms must not declare a network submission method");
+          }
+
+          // Compile every inline JavaScript block to catch syntax errors without executing browser code.
+          const vm = require("node:vm");
+          // Keep temporary dashboard values explicitly labeled as demo-only.
+          assert.match(html, /عناصر تجريبية/);
+          assert.match(html, /افتراضي في المحاكاة التجريبية/);
+          assert.match(html, /تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي/);
+          assert.doesNotMatch(html, /const todayStr = `2026-12-19`/);
+          assert.match(html, /normalizeArabic\(text\)/);
+          assert.match(html, /تنبيه بشأن التحقق/);
+          assert.match(html, /تمت مطابقة الإحالات الواردة أدناه/);
+          assert.ok(html.includes("قرار وزارة التربية رقم <bdi dir=\"ltr\">65</bdi>"));
+          assert.match(html, /منع التحصيل النقدي أو العيني داخل المؤسسة/);
+          assert.match(html, /تأشيرة المدير/);
+
+          const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+            .filter(([, attrs, source]) => !/\bsrc\s*=|\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs) && source.trim());
+          assert.ok(inlineScripts.length > 0, "expected at least one inline JavaScript block");
+          inlineScripts.forEach(([, attrs, source], index) => {
+            new vm.Script(source, { filename: `index.html:inline-script-${index + 1}` });
+          });
+
+          // Keep the current public notice clear that real cases require an approved channel.
+          assert.match(html, /ستظهر القضايا الحقيقية هنا فقط بعد إنشاء قناة رسمية وآمنة واعتماد إجراءات المراجعة والنشر/);
+          assert.match(html, /لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات/);
+          console.log("Restored demo workflows and privacy checks passed.");
+          NODE
