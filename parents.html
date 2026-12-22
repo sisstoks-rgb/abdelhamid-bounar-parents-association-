@@ -1084,7 +1084,7 @@
 </head>
 <body>
   <div role="status" aria-live="polite" style="margin:0;padding:12px 18px;background:#fff2cc;color:#4b3710;border-bottom:2px solid #b08d57;text-align:center;font-family:'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.8">
-    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات أو إعلانات معتمدة في هذه النسخة. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms، وتُحفظ الردود في سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
+    قنوات فضاء الأولياء مرتبطة مباشرة باستمارات Google Forms المعتمدة. تُرسل الردود إلى سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية أو الصحية.</strong>
     <div style="margin-top:6px;font-size:12px">ملاحظة الخصوصية: تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. لا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
   </div>
 
@@ -1133,141 +1133,7 @@
   </header>
 
   <main class="page-grid">
-<section id="issues-platform" aria-labelledby="issues-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">منصة طرح مشاكل المدرسة وإيصال شكاوى واحتياجات الأولياء</div>
-          <h2 id="issues-heading">سجل القضايا والاحتياجات المدرسية</h2>
-          <p class="section-desc">
-            هذا القسم نموذج واجهة تجريبي. يمكن تجربة النموذج والتصنيفات ومسار التوجيه. تظهر التغييرات مؤقتاً في الصفحة الحالية فقط؛ لا تُرسل إلى الجمعية ولا تُخزّن بعد مغادرة الصفحة.
-          </p>
-        </div>
-      </div>
 
-      <div class="workspace-split">
-        <!-- Left (Start in RTL): Filterable Issues Explorer & Distribution -->
-        <div class="panel-card">
-          <div class="chart-panel" role="group" aria-labelledby="axes-chart-title" aria-describedby="axes-chart-description">
-            <div class="chart-header">
-              <h3 class="chart-title" id="axes-chart-title">عرض توضيحي لتوزيع القضايا حسب محاور مهام الجمعية</h3>
-              <div class="chart-legend">
-                <span class="legend-item"><span class="legend-swatch swatch-resolved"></span> مُعالَجة</span>
-                <span class="legend-item"><span class="legend-swatch swatch-coord"></span> قيد التنسيق</span>
-                <span class="legend-item"><span class="legend-swatch swatch-total"></span> قيد الدراسة</span>
-              </div>
-            </div>
-            <p id="axes-chart-description" class="field-hint">رسم توضيحي لعدد القضايا الافتراضية في كل محور؛ لا يعرض بيانات حقيقية.</p>
-            <div class="bar-rows" id="axes-chart" aria-live="polite"></div>
-          </div>
-
-          <div class="filter-bar">
-            <div class="field-group">
-              <label class="field-label" for="filter-search">بحث في القضايا</label>
-              <input type="search" id="filter-search" class="field-input" placeholder="تدفئة، مطعم، ممهل، محفظة…" oninput="applyIssueFilters()">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="filter-axis">المحور</label>
-              <select id="filter-axis" class="field-select" onchange="applyIssueFilters()">
-                <option value="all">جميع المحاور</option>
-                <option value="pedagogical">التربوي والبيداغوجي</option>
-                <option value="social">الاجتماعي والتضامني</option>
-                <option value="material">المادي واللوجستي (البلدية)</option>
-                <option value="health_safety">التوعوي والصحي والأمني</option>
-                <option value="mediation">التمثيل والوساطة</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="filter-authority">جهة التنسيق</label>
-              <select id="filter-authority" class="field-select" onchange="applyIssueFilters()">
-                <option value="all">كل الجهات</option>
-                <option value="المجلس الشعبي البلدي">المجلس الشعبي البلدي</option>
-                <option value="إدارة المدرسة">إدارة المدرسة</option>
-                <option value="مديرية التربية والمفتشية">مديرية التربية والمفتشية</option>
-                <option value="الأمن والحماية المدنية">الأمن والحماية المدنية</option>
-                <option value="خلية التضامن بالجمعية">خلية التضامن بالجمعية</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="filter-status">الحالة</label>
-              <select id="filter-status" class="field-select" onchange="applyIssueFilters()">
-                <option value="all">كل الحالات</option>
-                <option value="قيد الدراسة">قيد الدراسة</option>
-                <option value="قيد التنسيق">قيد التنسيق والوساطة</option>
-                <option value="تم الحل">تم الحل</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="issues-list" id="issues-container"></div>
-        </div>
-
-        <!-- Right (End in RTL): Parent Complaint / Need Submission Form with Mandate Router -->
-        <aside class="panel-card" id="submit-issue" aria-labelledby="submit-heading">
-          <h3 class="panel-title" id="submit-heading">تقديم انشغال أو شكوى (نسخة تجريبية)</h3>
-          <p class="panel-subtitle">
-            تجربة توضيحية لفحص التصنيف والصلاحيات فقط. لا يُرسل أي طلب إلى الجمعية ولا يُنشأ سجل حقيقي.
-          </p>
-
-          <form class="form-grid" onsubmit="handleIssueSubmit(event)" novalidate>
-            <div class="field-group">
-              <label class="field-label" for="issue-category">تصنيف الطلب / المشكل</label>
-              <select id="issue-category" class="field-select" onchange="updateMandateRouter()">
-                <option value="material_heating">صيانة وتجهيز: التدفئة، الإنارة، الماء أو دورات المياه</option>
-                <option value="material_canteen">المطعم المدرسي والإطعام أو النقل المدرسي</option>
-                <option value="material_crowding">الاكتظاظ، نقص التأطير أو الكتب المدرسية</option>
-                <option value="social_aid">احتياج اجتماعي وتضامني (أدوات، مآزر، لباس، نظارات)</option>
-                <option value="health_security">أمن محيط المدرسة (ممهلات، ممرات الراجلين، إنارة) أو صحة</option>
-                <option value="pedagogical_support">مرافقة تربوية: غيابات، صعوبات تمدرس، إدماج، أنشطة</option>
-                <option value="mediation_conflict">طلب وساطة إيجابية بين ولي وأحد أفراد الطاقم التربوي</option>
-                <option value="out_pedagogy">طلب خارج الصلاحية: تغيير علامة تقويم / طريقة تدريس / منهج</option>
-                <option value="out_admin">طلب خارج الصلاحية: نقل تلميذ بين الأقسام / تعيين أو تحويل أستاذ</option>
-                <option value="out_political">نشاط خارج الطابع العام: نشاط سياسي أو حزبي أو تجاري داخل المؤسسة التعليمية</option>
-              </select>
-            </div>
-
-            <div class="router-box is-allowed" id="mandate-router-box" aria-live="polite">
-              <div class="router-head" id="router-verdict">
-                <i data-lucide="check-circle-2" aria-hidden="true"></i>
-                <span>ضمن صلاحيات الجمعية — قابل للمتابعة والتنسيق</span>
-              </div>
-              <div class="router-meta" id="router-authority">
-                الجهة المعنية بالتنسيق: المجلس الشعبي البلدي وإدارة المدرسة
-              </div>
-              <div class="router-meta" id="router-legal">
-                السند التنظيمي: القانون 11-10 المتعلق بالبلدية والمرسوم التنفيذي 16-226
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field-group">
-                <label class="field-label" for="issue-scope">نطاق المشكل</label>
-                <select id="issue-scope" class="field-select">
-                  <option value="المدرسة كلها">المدرسة كلها</option>
-                  <option value="محيط المدرسة">محيط المدرسة والمدخل</option>
-                  <option value="فوج أو قسم معين">فوج أو قسم معين</option>
-                  </select>
-              </div>
-              </div>
-
-            <div class="field-group">
-              <label class="field-label" for="issue-title">عنوان الشكوى أو الاحتياج</label>
-              <input type="text" id="issue-title" class="field-input" placeholder="مثال: تسرب مياه في دورات المياه الجناح الشرقي" oninput="updateMandateRouter()">
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="issue-details">تفاصيل المشكل أو الاحتياج المقترح</label>
-              <span class="field-hint">تجنّب ذكر أسماء التلاميذ أو التشهير بالأساتذة في الحالات العلنية.</span>
-              <textarea id="issue-details" class="field-textarea" placeholder="اشرح الوضعية بدقة وموقعها داخل المدرسة أو محيطها…" oninput="updateMandateRouter()"></textarea>
-            </div><div id="issue-form-feedback" class="form-feedback" role="status"></div>
-
-            <button type="submit" id="submit-issue-btn" class="btn btn-primary">
-              <i data-lucide="send" aria-hidden="true"></i>
-              <span>إضافة إلى العرض التجريبي فقط</span>
-            </button>
-          </form>
-        </aside>
-      </div>
-    </section>
 <section id="parents-space" aria-labelledby="parents-space-heading">
       <div class="section-head">
         <div>
@@ -1324,7 +1190,7 @@
       <div>
         <h2 class="footer-title">جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</h2>
         <p class="footer-text">
-          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية؛ أما استمارات فضاء الأولياء ومتابعة الانشغالات واقتراح النشاطات فتُرسل عبر Google Forms إلى سجلات الجمعية الخاصة، ولا تُعرض ردودها للزوار.
+          فضاء الأولياء يتيح للأولياء فتح الاستمارات الرسمية لتقديم الاحتياجات العامة، ومتابعة الانشغالات، واقتراح الأنشطة. تُدار الردود في سجلات الجمعية الخاصة عبر Google Forms ولا تُعرض للزوار. المراجع التنظيمية والقانونية موضحة في صفحة «الضوابط والإطار القانوني».
         </p>
       </div>
       <div class="footer-actions">
@@ -2003,7 +1869,7 @@
         <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
         <ul class="axis-detail-list">${listHtml}</ul>
         <div class="chip-group">
-          <a href="parents.html?axis=${encodeURIComponent(axisKey)}#issues-platform" class="btn btn-secondary">
+          <a href="parents.html#parents-space" class="btn btn-secondary">
             <i data-lucide="filter" aria-hidden="true"></i>
             <span>عرض القضايا المسجّلة في هذا المحور</span>
           </a>
