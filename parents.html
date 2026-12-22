@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <meta name="description" content="الموقع التعريفي لجمعية أولياء التلاميذ بمدرسة عبد الحميد بونار الابتدائية في جيجل. تعرّف على أهداف الجمعية وأنشطتها وقنوات التواصل ومتابعة الانشغالات.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#14213d">
+  <link rel="canonical" href="https://abdelhamid-bounar-parents-associati.vercel.app/parents.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:site_name" content="جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية">
+  <meta property="og:title" content="جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية">
+  <meta property="og:description" content="الموقع التعريفي لجمعية أولياء التلاميذ بمدرسة عبد الحميد بونار الابتدائية في جيجل.">
+  <meta property="og:url" content="https://abdelhamid-bounar-parents-associati.vercel.app/parents.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية">
+  <meta name="twitter:description" content="الموقع التعريفي لجمعية أولياء التلاميذ بمدرسة عبد الحميد بونار الابتدائية في جيجل.">
+  <title>جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية",
+    "description": "جمعية أولياء التلاميذ بمدرسة عبد الحميد بونار الابتدائية في جيجل.",
+    "url": "https://abdelhamid-bounar-parents-associati.vercel.app/",
+    "areaServed": {
+      "@type": "City",
+      "name": "جيجل، الجزائر"
+    },
+    "inLanguage": "ar-DZ"
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette & surface tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* 2. Fonts adapted for Arabic RTL with Charter voice */
+      --font-headline: 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'Noto Sans Arabic', 'Inter', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-band-border: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared semantic, focus, scale, spacing & motion tokens */
+      --positive: #2d5a4a;
+      --positive-container: #e1ece7;
+      --warning: #8a6a35;
+      --warning-container: #f3ead4;
+      --error-container: #f6e3e3;
+      --focus: #14213d;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--outline);
+      outline-offset: 2px;
+    }
+
+    /* Charter Navy Title Band (compact header strip for dashboard) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-band-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .band-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin-bottom: var(--space-xs);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-primary);
+    }
+    .title-band .lede {
+      margin: 0;
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+    .band-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .band-meta-row {
+      max-width: 1240px;
+      margin: var(--space-md) auto 0;
+      padding-top: var(--space-sm);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .nav-link {
+      color: var(--on-primary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-link:hover,
+    .nav-link.is-active {
+      border-bottom-color: var(--outline);
+    }
+    .band-status {
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 86%, var(--on-primary));
+    }
+    .btn-primary:active {
+      background-color: color-mix(in srgb, var(--primary) 75%, var(--on-surface));
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-on-dark {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-on-dark:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-on-dark-outline {
+      background-color: transparent;
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+    }
+    .btn-on-dark-outline:hover {
+      background-color: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+    .btn-subtle {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Section Headers (Charter Brass Section Rule) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.9375rem;
+    }
+
+    /* Figure Cards (KPIs and Modules) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive {
+      color: var(--secondary);
+    }
+
+    /* Asymmetric Dashboard Split: Main Issues Explorer + Submission / Mandate Router */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .panel-subtitle {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.625rem var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-inline-end: var(--space-xl);
+    }
+    .field-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--primary);
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Live Mandate Router Box */
+    .router-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--background);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .router-box.is-allowed {
+      background-color: var(--positive-container);
+      border-color: var(--secondary);
+    }
+    .router-box.is-blocked {
+      background-color: var(--error-container);
+      border-color: var(--error);
+    }
+    .router-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .router-box.is-allowed .router-head { color: var(--secondary); }
+    .router-box.is-blocked .router-head { color: var(--error); }
+    .router-meta {
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+
+    /* Inline Form Feedback */
+    .form-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .form-feedback.is-visible { display: block; }
+    .form-feedback.is-error {
+      background-color: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .form-feedback.is-success {
+      background-color: var(--positive-container);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    /* Distribution Chart (SVG/HTML crisp RTL bar chart) */
+    .chart-panel {
+      margin-bottom: var(--space-lg);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: var(--rounded);
+    }
+    .swatch-total { background-color: var(--data-1); }
+    .swatch-resolved { background-color: var(--data-3); }
+    .swatch-coord { background-color: var(--data-2); }
+
+    .bar-rows {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 175px) minmax(0, 1fr) 52px;
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .bar-label {
+      color: var(--on-surface);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-seg-resolved { background-color: var(--data-3); height: 100%; transition: width var(--dur-short) var(--ease-out); }
+    .bar-seg-coord { background-color: var(--data-2); height: 100%; transition: width var(--dur-short) var(--ease-out); }
+    .bar-seg-review { background-color: var(--data-1); height: 100%; transition: width var(--dur-short) var(--ease-out); }
+    .bar-count {
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: end;
+    }
+
+    /* Issue Cards List */
+    .issues-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .issue-wrapper {
+      container-type: inline-size;
+    }
+    .issue-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .issue-item.is-resolved { border-right-color: var(--secondary); }
+    .issue-item.is-coordinating { border-right-color: var(--tertiary); }
+    .issue-item:hover {
+      background-color: color-mix(in srgb, var(--surface-container-low) 92%, var(--surface-container));
+    }
+    .issue-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: transparent;
+    }
+    .stamp-tag.is-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .stamp-tag.is-green {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--positive-container);
+    }
+    .stamp-tag.is-warn {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--warning-container);
+    }
+    .issue-date {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .issue-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .issue-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .issue-mediation-note {
+      background-color: var(--background);
+      border-top: var(--hairline);
+      padding-top: var(--space-xs);
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .issue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .vote-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .vote-btn:hover { background-color: var(--surface-container); }
+    .vote-btn.is-voted {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    @container (max-width: 440px) {
+      .issue-mediation-note {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Announcements & Activities Section */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .announcement-photo {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border: var(--hairline);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+    }
+
+    .activity-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .activity-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .activity-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .activity-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .activity-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .activity-details {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .filter-chip:hover { background-color: var(--surface-container); }
+    .filter-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Collapsible Announcement Composer */
+    .composer-drawer {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+      display: none;
+    }
+    .composer-drawer.is-open { display: block; }
+
+    /* 5 Axes Interactive Grid + Mediation Chain */
+    .axes-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .axis-tabs {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .axis-btn {
+      width: 100%;
+      text-align: start;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 3px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+    }
+    .axis-btn:hover { background-color: var(--surface-container); }
+    .axis-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-right-color: var(--primary);
+      color: var(--primary);
+    }
+    .axis-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .axis-detail-list {
+      margin: var(--space-md) 0;
+      padding-inline-start: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Mediation Flowchart */
+    .mediation-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .step-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-right: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .step-index {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .step-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables (Charter style: no vertical lines, header band, tabular figures) */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--brass-rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.92rem;
+    }
+    thead tr {
+      background-color: var(--surface-container-high);
+      border-bottom: var(--brass-rule);
+    }
+    th {
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .td-domain { font-weight: 700; color: var(--primary); width: 16%; }
+    .td-allowed { color: var(--secondary); width: 42%; }
+    .td-excluded { color: var(--error); width: 42%; }
+    .td-num { font-variant-numeric: tabular-nums lining-nums; }
+
+    /* Scenario Mandate Tester */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .scenario-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-btn {
+      width: 100%;
+      text-align: start;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .scenario-btn:hover { background-color: var(--surface-container); }
+    .scenario-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .footer-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .footer-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    .page-grid > section[hidden] { display: none !important; }
+
+    @media (max-width: 920px) {
+      .title-band-inner,
+      .workspace-split,
+      .axes-layout,
+      .scenario-grid,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .band-actions,
+      .footer-actions {
+        justify-content: flex-start;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .title-band {
+        padding: var(--space-md);
+      }
+      .form-row-2,
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 120px minmax(0, 1fr) 42px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div role="status" aria-live="polite" style="margin:0;padding:12px 18px;background:#fff2cc;color:#4b3710;border-bottom:2px solid #b08d57;text-align:center;font-family:'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.8">
+    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات أو إعلانات معتمدة في هذه النسخة. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms، وتُحفظ الردود في سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
+    <div style="margin-top:6px;font-size:12px">ملاحظة الخصوصية: تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. لا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
+  </div>
+
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <div class="band-kicker">شريك مدني ومؤسساتي داخل الجماعة التربوية · الجزائر</div>
+        <h1>جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</h1>
+        <p class="lede">
+          بوابة تواصل ووساطة منظّمة لإيصال انشغالات واحتياجات أولياء التلاميذ، رصد مشاكل المدرسة ومتابعتها مع الإدارة والبلدية ومديرية التربية، ونشر إعلانات ونشاطات الجمعية ضمن ضوابط القانون التوجيهي للتربية الوطنية وقانون الجمعيات.
+        </p>
+      </div>
+      <div class="band-actions">
+        <a href="parents.html" class="btn btn-on-dark" aria-label="فتح فضاء الأولياء">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <span>فضاء الأولياء</span>
+        </a>
+        <a href="https://www.facebook.com/messages/t/699115823294741" class="btn btn-on-dark" target="_blank" rel="noopener noreferrer" aria-label="مراسلة الجمعية عبر Facebook Messenger">
+          <i data-lucide="message-circle" aria-hidden="true"></i>
+          <span>مراسلة الجمعية</span>
+        </a>
+        <a href="https://www.facebook.com/Associationdeprimaire" class="btn btn-on-dark-outline" target="_blank" rel="noopener noreferrer" aria-label="زيارة صفحة الجمعية على Facebook">
+          <i data-lucide="facebook" aria-hidden="true"></i>
+          <span>صفحة الجمعية</span>
+        </a>
+        <a href="legal.html#mandate-matrix" class="btn btn-on-dark-outline">
+          <i data-lucide="scale" aria-hidden="true"></i>
+          <span>حدود الصلاحيات</span>
+        </a>
+      </div>
+    </div>
+    <div class="band-meta-row">
+      <nav class="nav-strip" aria-label="أقسام البوابة">
+        <a href="index.html" class="nav-link" data-page-link="home">الرئيسية</a>
+        <a href="about.html" class="nav-link" data-page-link="about">عن الجمعية</a>
+        <a href="parents.html" class="nav-link" data-page-link="parents">فضاء الأولياء</a>
+        <a href="mediation.html" class="nav-link" data-page-link="mediation">المهام والوساطة</a>
+        <a href="legal.html" class="nav-link" data-page-link="legal">الضوابط والإطار القانوني</a>
+      </nav>
+      <div class="band-status" id="persistence-status">
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+        <span>الموسم الدراسي <bdi dir="ltr">2026–2027</bdi> · جمعية غير ربحية</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+<section id="issues-platform" aria-labelledby="issues-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">منصة طرح مشاكل المدرسة وإيصال شكاوى واحتياجات الأولياء</div>
+          <h2 id="issues-heading">سجل القضايا والاحتياجات المدرسية</h2>
+          <p class="section-desc">
+            هذا القسم نموذج واجهة تجريبي. يمكن تجربة النموذج والتصنيفات ومسار التوجيه. تظهر التغييرات مؤقتاً في الصفحة الحالية فقط؛ لا تُرسل إلى الجمعية ولا تُخزّن بعد مغادرة الصفحة.
+          </p>
+        </div>
+      </div>
+
+      <div class="workspace-split">
+        <!-- Left (Start in RTL): Filterable Issues Explorer & Distribution -->
+        <div class="panel-card">
+          <div class="chart-panel" role="group" aria-labelledby="axes-chart-title" aria-describedby="axes-chart-description">
+            <div class="chart-header">
+              <h3 class="chart-title" id="axes-chart-title">عرض توضيحي لتوزيع القضايا حسب محاور مهام الجمعية</h3>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-resolved"></span> مُعالَجة</span>
+                <span class="legend-item"><span class="legend-swatch swatch-coord"></span> قيد التنسيق</span>
+                <span class="legend-item"><span class="legend-swatch swatch-total"></span> قيد الدراسة</span>
+              </div>
+            </div>
+            <p id="axes-chart-description" class="field-hint">رسم توضيحي لعدد القضايا الافتراضية في كل محور؛ لا يعرض بيانات حقيقية.</p>
+            <div class="bar-rows" id="axes-chart" aria-live="polite"></div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="field-group">
+              <label class="field-label" for="filter-search">بحث في القضايا</label>
+              <input type="search" id="filter-search" class="field-input" placeholder="تدفئة، مطعم، ممهل، محفظة…" oninput="applyIssueFilters()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-axis">المحور</label>
+              <select id="filter-axis" class="field-select" onchange="applyIssueFilters()">
+                <option value="all">جميع المحاور</option>
+                <option value="pedagogical">التربوي والبيداغوجي</option>
+                <option value="social">الاجتماعي والتضامني</option>
+                <option value="material">المادي واللوجستي (البلدية)</option>
+                <option value="health_safety">التوعوي والصحي والأمني</option>
+                <option value="mediation">التمثيل والوساطة</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-authority">جهة التنسيق</label>
+              <select id="filter-authority" class="field-select" onchange="applyIssueFilters()">
+                <option value="all">كل الجهات</option>
+                <option value="المجلس الشعبي البلدي">المجلس الشعبي البلدي</option>
+                <option value="إدارة المدرسة">إدارة المدرسة</option>
+                <option value="مديرية التربية والمفتشية">مديرية التربية والمفتشية</option>
+                <option value="الأمن والحماية المدنية">الأمن والحماية المدنية</option>
+                <option value="خلية التضامن بالجمعية">خلية التضامن بالجمعية</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-status">الحالة</label>
+              <select id="filter-status" class="field-select" onchange="applyIssueFilters()">
+                <option value="all">كل الحالات</option>
+                <option value="قيد الدراسة">قيد الدراسة</option>
+                <option value="قيد التنسيق">قيد التنسيق والوساطة</option>
+                <option value="تم الحل">تم الحل</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="issues-list" id="issues-container"></div>
+        </div>
+
+        <!-- Right (End in RTL): Parent Complaint / Need Submission Form with Mandate Router -->
+        <aside class="panel-card" id="submit-issue" aria-labelledby="submit-heading">
+          <h3 class="panel-title" id="submit-heading">تقديم انشغال أو شكوى (نسخة تجريبية)</h3>
+          <p class="panel-subtitle">
+            تجربة توضيحية لفحص التصنيف والصلاحيات فقط. لا يُرسل أي طلب إلى الجمعية ولا يُنشأ سجل حقيقي.
+          </p>
+
+          <form class="form-grid" onsubmit="handleIssueSubmit(event)" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="issue-category">تصنيف الطلب / المشكل</label>
+              <select id="issue-category" class="field-select" onchange="updateMandateRouter()">
+                <option value="material_heating">صيانة وتجهيز: التدفئة، الإنارة، الماء أو دورات المياه</option>
+                <option value="material_canteen">المطعم المدرسي والإطعام أو النقل المدرسي</option>
+                <option value="material_crowding">الاكتظاظ، نقص التأطير أو الكتب المدرسية</option>
+                <option value="social_aid">احتياج اجتماعي وتضامني (أدوات، مآزر، لباس، نظارات)</option>
+                <option value="health_security">أمن محيط المدرسة (ممهلات، ممرات الراجلين، إنارة) أو صحة</option>
+                <option value="pedagogical_support">مرافقة تربوية: غيابات، صعوبات تمدرس، إدماج، أنشطة</option>
+                <option value="mediation_conflict">طلب وساطة إيجابية بين ولي وأحد أفراد الطاقم التربوي</option>
+                <option value="out_pedagogy">طلب خارج الصلاحية: تغيير علامة تقويم / طريقة تدريس / منهج</option>
+                <option value="out_admin">طلب خارج الصلاحية: نقل تلميذ بين الأقسام / تعيين أو تحويل أستاذ</option>
+                <option value="out_political">نشاط خارج الطابع العام: نشاط سياسي أو حزبي أو تجاري داخل المؤسسة التعليمية</option>
+              </select>
+            </div>
+
+            <div class="router-box is-allowed" id="mandate-router-box" aria-live="polite">
+              <div class="router-head" id="router-verdict">
+                <i data-lucide="check-circle-2" aria-hidden="true"></i>
+                <span>ضمن صلاحيات الجمعية — قابل للمتابعة والتنسيق</span>
+              </div>
+              <div class="router-meta" id="router-authority">
+                الجهة المعنية بالتنسيق: المجلس الشعبي البلدي وإدارة المدرسة
+              </div>
+              <div class="router-meta" id="router-legal">
+                السند التنظيمي: القانون 11-10 المتعلق بالبلدية والمرسوم التنفيذي 16-226
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="issue-scope">نطاق المشكل</label>
+                <select id="issue-scope" class="field-select">
+                  <option value="المدرسة كلها">المدرسة كلها</option>
+                  <option value="محيط المدرسة">محيط المدرسة والمدخل</option>
+                  <option value="فوج أو قسم معين">فوج أو قسم معين</option>
+                  </select>
+              </div>
+              </div>
+
+            <div class="field-group">
+              <label class="field-label" for="issue-title">عنوان الشكوى أو الاحتياج</label>
+              <input type="text" id="issue-title" class="field-input" placeholder="مثال: تسرب مياه في دورات المياه الجناح الشرقي" oninput="updateMandateRouter()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="issue-details">تفاصيل المشكل أو الاحتياج المقترح</label>
+              <span class="field-hint">تجنّب ذكر أسماء التلاميذ أو التشهير بالأساتذة في الحالات العلنية.</span>
+              <textarea id="issue-details" class="field-textarea" placeholder="اشرح الوضعية بدقة وموقعها داخل المدرسة أو محيطها…" oninput="updateMandateRouter()"></textarea>
+            </div><div id="issue-form-feedback" class="form-feedback" role="status"></div>
+
+            <button type="submit" id="submit-issue-btn" class="btn btn-primary">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>إضافة إلى العرض التجريبي فقط</span>
+            </button>
+          </form>
+        </aside>
+      </div>
+    </section>
+<section id="parents-space" aria-labelledby="parents-space-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">التواصل والمشاركة</div>
+          <h2 id="parents-space-heading">فضاء الأولياء</h2>
+          <p class="section-desc">
+            قنوات منفصلة لتقديم الاحتياجات العامة، ومتابعة الحالات المحددة، واقتراح المبادرات المدرسية. تُراجع الطلبات والاقتراحات من طرف الجمعية، ولا تُنشر الردود أو البيانات الشخصية على الموقع.
+          </p>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <article class="panel-card">
+          <h3 class="panel-title">استمارة فضاء الأولياء</h3>
+          <p class="panel-subtitle">للتعبير عن الاحتياجات والأولويات العامة لأولياء التلاميذ. هذه هي الاستمارة السابقة، ولم نغيّر رابطها.</p>
+          <p class="field-hint">يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://forms.gle/Q8YpoKqHc1Vi3LwbA" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة فضاء الأولياء">
+              <i data-lucide="clipboard-list" aria-hidden="true"></i>
+              <span>فتح استمارة فضاء الأولياء</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">متابعة انشغال أو طلب تدخل</h3>
+          <p class="panel-subtitle">للحالات المحددة التي تحتاج إلى متابعة أو طلب تدخل أو وساطة من الجمعية، دون تكرار الاستبيان العام.</p>
+          <p class="field-hint">لا تذكر أسماء التلاميذ أو معلوماتهم الشخصية أو الصحية. تفاصيل الطلبات لا تظهر للزوار.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScq2qMuUpshFN5aO7rHh34XTZPjgGHPUDtU5_aZFPqnbN_Zeg/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة متابعة انشغال أو طلب تدخل">
+              <i data-lucide="message-square-text" aria-hidden="true"></i>
+              <span>متابعة انشغال أو طلب تدخل</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">اقتراح نشاط أو مبادرة مدرسية</h3>
+          <p class="panel-subtitle">لاستقبال أفكار الأولياء للأنشطة التربوية والثقافية والرياضية والتضامنية، على أن تدرسها الجمعية بالتنسيق مع إدارة المدرسة.</p>
+          <p class="field-hint">تقديم الاقتراح لا يعني اعتماده أو ضمان تنفيذه، ولا يُنشر تلقائياً على الموقع.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd55zl8XMRClQwHnQptu_LfVtPyBSNwgDydsiF02jOLT9DDxw/viewform?usp=dialog" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة اقتراح نشاط أو مبادرة مدرسية">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>اقتراح نشاط أو مبادرة</span>
+            </a>
+          </div>
+        </article>
+      </div>
+      <p class="field-hint" style="margin-top: var(--space-md);">
+        تُفتح الاستمارات في صفحات جديدة عبر Google Forms. تحتفظ الجمعية بسجلات الردود في ملفات خاصة، ولا تُعرض تفاصيلها أو بيانات أصحابها للعموم.
+      </p>
+    </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h2 class="footer-title">جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</h2>
+        <p class="footer-text">
+          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية؛ أما استمارات فضاء الأولياء ومتابعة الانشغالات واقتراح النشاطات فتُرسل عبر Google Forms إلى سجلات الجمعية الخاصة، ولا تُعرض ردودها للزوار.
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-secondary" onclick="exportIssuesCsv()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>تنزيل قالب CSV فارغ (تجريبي)</span>
+        </button>
+        <p class="footer-text" id="export-demo-note" role="status" aria-live="polite">ينزّل هذا الزر قالب CSV فارغاً بعناوين أعمدة فقط؛ لا يتضمن سجلات أو بيانات تجريبية أو حقيقية.</p>
+        <button type="button" class="btn btn-subtle" id="reset-state-btn" onclick="resetPortalState(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>إعادة ضبط العرض التجريبي</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Grounded Default Data (Backtick literals for safety) ---
+    // No sample records: the public portal starts with empty demo lists.
+    const DEFAULT_ISSUES = [];
+    const DEFAULT_ANNOUNCEMENTS = [];
+
+    const AXES_DATA = {
+      pedagogical: {
+        title: `01 · المهام التربوية والبيداغوجية المرافقة`,
+        summary: `ترافق الجمعية المسار الدراسي للتلاميذ عبر تحفيزهم، وتعزيز التواصل البناء مع الأساتذة، دون أي تدخل في المناهج أو التقييم.`,
+        authority: `إدارة المدرسة، الأساتذة، ومفتشية التعليم الابتدائي`,
+        tasks: [
+          `تعزيز التواصل المنتظم بين الأولياء والأساتذة لمتابعة التحصيل الدراسي وسلوك التلاميذ ومعالجة الصعوبات مبكراً.`,
+          `المساهمة في الحد من الغيابات المتكررة والوقاية من التسرب المدرسي المبكر.`,
+          `تشجيع التلاميذ بتنظيم حفلات التكريم، المسابقات الثقافية والعلمية، ومعارض الرسم والمطالعة.`,
+          `دعم الأنشطة اللاصفية والنوادي المدرسية والرحلات التربوية وإحياء المناسبات الوطنية والدينية بالتنسيق مع الإدارة.`,
+          `مرافقة الأولياء في دعم أبنائهم منزلياً وتيسير الإدماج المدرسي للتلاميذ من ذوي الاحتياجات الخاصة.`
+        ]
+      },
+      social: {
+        title: `02 · المهام الاجتماعية والتضامنية`,
+        summary: `تُنسّق مبادرات التضامن مع إدارة المدرسة وفق الإجراءات المعتمدة، مع حفظ كرامة المستفيدين وعدم نشر بياناتهم الشخصية.`,
+        authority: `إدارة المدرسة، خلية التضامن، والبلدية (المطاعم المدرسية)`,
+        tasks: [
+          `التنسيق مع إدارة المدرسة لتحديد الاحتياجات الاجتماعية العامة، دون عرض أسماء التلاميذ أو بيانات أسرهم على المنصة.`,
+          `تقديم دعم عيني مثل الأدوات المدرسية، المآزر، الملابس الشتوية، والمساعدة في الفحوصات الطبية والنظارات.`,
+          `المساهمة في إنجاح حملات التضامن المدرسي الوطنية والمحلية وتوجيه الإعانات لمستحقيها الفعليين.`,
+          `متابعة ظروف الإطعام في المطعم المدرسي واقتراح تحسين جودة الوجبات وتنظيمها وفق المرسوم التنفيذي 18-03.`
+        ]
+      },
+      material: {
+        title: `03 · المهام المادية واللوجستية والتنسيق مع البلدية`,
+        summary: `بما أن الصيانة والخدمات المادية للمدرسة الابتدائية تقع في الغالب على عاتق البلدية، تنقل الجمعية النقائص بشكل موثق وتنظم تطوعاً خفيفاً بعد الموافقة.`,
+        authority: `المجلس الشعبي البلدي ومديرية التربية`,
+        tasks: [
+          `رفع انشغالات المدرسة حول التدفئة، الإنارة، التزويد بالماء، صيانة دورات المياه والأقسام، الاكتظاظ، والنقل المدرسي إلى البلدية.`,
+          `المرافعة عن المدرسة لدى مديرية التربية ومفتشية التعليم الابتدائي عند تسجيل نقص في التأطير أو الوسائل البيداغوجية والكتب.`,
+          `تنظيم مبادرات تطوعية للصيانة الخفيفة، حملات النظافة، التشجير، وتجميل الساحة والأقسام بعد موافقة الإدارة.`
+        ]
+      },
+      health_safety: {
+        title: `04 · المهام التوعوية والصحية والأمنية`,
+         summary: `تعزيز الوقاية والصحة والسلامة داخل المدرسة، ورفع الملاحظات المتعلقة بمحيطها إلى الجهات المختصة دون الحلول محلها.`,
+         authority: `إدارة المدرسة والبلدية والحماية المدنية والمصالح الصحية حسب الحالة`,
+        tasks: [
+          `إقامة أيام تحسيسية حول النظافة، التغذية السليمة، صحة الفم والأسنان، ومخاطر ثقل المحفظة المدرسية على العمود الفقري.`,
+          `التوعية بسبل الوقاية من العنف والتنمر المدرسي، ومخاطر الاستخدام المفرط وغير الآمن للهواتف والشاشات والإنترنت.`,
+           `رصد نقائص السلامة في محيط المدرسة ورفع اقتراحات إلى البلدية والمصالح المختصة بشأن الممهلات وممرات الراجلين والإنارة، مع احترام صلاحيات الجهات المكلفة بالتنفيذ.`
+        ]
+      },
+      mediation: {
+        title: `05 · المهام التمثيلية والوساطة الإيجابية`,
+         summary: `تساعد الجمعية على تنظيم التواصل والحوار الودي بين الأولياء والإدارة، دون أن تحل محل إدارة المدرسة أو المجالس الرسمية.`,
+        authority: `إدارة المدرسة ومجالسها التشاركية المتاحة`,
+        tasks: [
+           `التنسيق مع إدارة المدرسة والمشاركة في اللقاءات والأنشطة ضمن الأطر التنظيمية؛ ويمكن للمدير دعوة رئيس الجمعية أو ممثله إلى مجلس الأساتذة وفق المادة 28 من المرسوم 16-226.`,
+           `تيسير الحوار الودي غير الملزم بين الولي والإدارة أو الطاقم التربوي، دون إصدار قرارات أو الحلول محل الإجراءات الرسمية.`,
+          `إبلاغ مديرية التربية أو الوزارة بالاقتراحات التربوية المنظمة وفق المادة 26 من القانون التوجيهي 08-04.`
+        ]
+      }
+    };
+
+    const CATEGORY_META = {
+      material_heating: {
+        allowed: true,
+        axis: `material`,
+        axisLabel: `المادي واللوجستي (البلدية)`,
+        authority: `المجلس الشعبي البلدي`,
+         legal: `القانون 11-10، المادة 122؛ والمرسوم 16-226، المادتان 7 و20`
+      },
+      material_canteen: {
+        allowed: true,
+        axis: `material`,
+        axisLabel: `المادي واللوجستي (البلدية)`,
+        authority: `المجلس الشعبي البلدي`,
+         legal: `المرسوم 18-03، المادتان 29 و30؛ والقرار المشترك لسنة 2022، المادتان 2 و5`
+      },
+      material_crowding: {
+        allowed: true,
+        axis: `material`,
+        axisLabel: `المادي واللوجستي (البلدية)`,
+        authority: `مديرية التربية والمفتشية`,
+         legal: `القانون 08-04، المادة 26؛ والمرسوم 16-226، المادة 31`
+      },
+      social_aid: {
+        allowed: true,
+        axis: `social`,
+        axisLabel: `الاجتماعي والتضامني`,
+        authority: `خلية التضامن بالجمعية`,
+         legal: `قرار وزارة التربية رقم 65، المواد 93–95؛ والمرسوم 16-226، المادة 31`
+      },
+      health_security: {
+        allowed: true,
+        axis: `health_safety`,
+        axisLabel: `التوعوي والصحي والأمني`,
+         authority: `إدارة المدرسة والبلدية والحماية المدنية حسب الحالة`,
+         legal: `المرسوم 16-226، المواد 20 و25 و31؛ وقرار 65، المواد 23–25`
+      },
+      pedagogical_support: {
+        allowed: true,
+        axis: `pedagogical`,
+        axisLabel: `التربوي والبيداغوجي`,
+        authority: `إدارة المدرسة`,
+         legal: `القانون 08-04، المادة 25؛ وقرار وزارة التربية رقم 65، المواد 88–95`
+      },
+      mediation_conflict: {
+        allowed: true,
+        axis: `mediation`,
+        axisLabel: `التمثيل والوساطة`,
+        authority: `إدارة المدرسة`,
+         legal: `المرسوم 16-226، المادتان 25 و28؛ وقرار 65، المادة 94`
+      },
+      out_pedagogy: {
+        allowed: false,
+         reason: `لا تملك الجمعية سلطة تغيير المناهج أو العلامات أو التقييم أو إصدار تعليمات للأساتذة؛ فهذه مسائل تخضع للتنظيم والجهات التربوية المختصة.`,
+         channel: `يمكن للجمعية نقل الانشغال وتنظيم حوار مع الإدارة أو الأستاذ في الإطار الرسمي، دون الحلول محل مجلس الأساتذة أو التدخل في قراراته البيداغوجية.`
+      },
+      out_admin: {
+        allowed: false,
+         reason: `لا تصدر الجمعية قرارات إدارية بشأن توزيع التلاميذ على الأفواج أو تعيين الموظفين وتحويلهم؛ ويحدد التنظيم صلاحيات مدير المدرسة والجهات الإدارية المختصة.`,
+         channel: `تُرفع الطلبات الفردية إلى إدارة المدرسة أو مديرية التربية حسب طبيعتها، ويمكن للجمعية نقل الانشغالات العامة المتعلقة بالاكتظاظ والاحتياجات.`
+      },
+      out_political: {
+        allowed: false,
+         reason: `يحظر القانون 08-04، المادة 16، النشاط السياسي والحزبي داخل المؤسسات التعليمية؛ كما يمنع المرسوم التنفيذي 10-03، المادتان 2 و3، استعمال المؤسسة للنشاط التجاري أو السياسي.`,
+        channel: `يُرفض الطلب تلقائياً حفاظاً على حياد المدرسة وخدمة المصلحة التربوية والاجتماعية للتلميذ حصراً.`
+      }
+    };
+
+    const SCENARIOS = [
+      {
+        id: `sc-1`,
+        label: `مطالبة البلدية بإصلاح التدفئة ودورات المياه في المدرسة`,
+        allowed: true,
+        badge: `ضمن الصلاحيات القانونية`,
+         explanation: `تتولى البلدية إنجاز المدرسة الابتدائية وصيانتها وفق المادة 122 من القانون 11-10، وتفصل المادتان 7 و20 من المرسوم 16-226 بعض مسؤوليات الإنجاز والتجهيز والصيانة والنظافة والحراسة. دور الجمعية هو توثيق الخلل بالتنسيق مع المدير ورفع اقتراح أو مراسلة للبلدية، لا تنفيذ الأشغال بنفسها.`
+      },
+      {
+        id: `sc-2`,
+        label: `الاعتراض على علامات الاختبار أو إلزام أستاذ بتغيير طريقة الشرح`,
+        allowed: false,
+        badge: `خارج اختصاص الجمعية`,
+         explanation: `لا تملك الجمعية سلطة تغيير العلامات أو فرض طريقة تدريس أو تعديل المناهج؛ ويمكنها نقل انشغال الولي وطلب لقاء منظم مع الأستاذ أو الإدارة، مع احترام صلاحيات مجلس الأساتذة والجهات التربوية.`
+      },
+      {
+        id: `sc-3`,
+        label: `ربط تسجيل التلميذ في الدخول المدرسي بدفع اشتراك الجمعية`,
+        allowed: false,
+        badge: `مخالف للضوابط القانونية`,
+         explanation: `الانخراط في الجمعية واشتراكات أعضائها يخضعان لقانونها الأساسي ولا يشكلان رسماً مدرسياً. لا يجوز ربط تسجيل التلميذ أو حقه في التعليم بدفع اشتراك للجمعية، كما يجب أن تتم أي مساهمة أو عملية تحصيل وفق النصوص القانونية وموافقة الجهات المعنية عند الاقتضاء.`
+      },
+      {
+        id: `sc-4`,
+         label: `مساهمة مالية قانونية لدعم الوجبة المدرسية أو مبادرة تضامن`,
+        allowed: true,
+         badge: `مسموح بضوابط وموافقات`,
+         explanation: `تسمح المادة 30 من المرسوم 18-03 والقرار المشترك لسنة 2022، المادة 5، بمساهمة الأولياء والجمعيات مالياً لدعم كلفة الوجبة. أما التبرعات العامة فتخضع لقانون الجمعيات وشروط جمع التبرعات. ويمنع قرار 65 التحصيل النقدي أو العيني داخل المؤسسة إلا في الحالات المسموح بها قانوناً؛ كما يجب تنسيق مبادرات التضامن مع الإدارة وحماية خصوصية المستفيدين.`
+      },
+      {
+        id: `sc-5`,
+        label: `التدخل في قوائم توزيع التلاميذ على الأقسام أو طلب تحويل أستاذ`,
+        allowed: false,
+        badge: `خارج اختصاص الجمعية`,
+         explanation: `لا تتخذ الجمعية قرارات بشأن توزيع التلاميذ على الأفواج أو تعيين الموظفين وتحويلهم. يتولى مدير المدرسة السلطة على الموظفين وفق المادة 26 من المرسوم 16-226؛ ويقتصر دور الجمعية على نقل الانشغالات العامة وطلب معالجتها لدى الجهة المختصة.`
+      },
+      {
+        id: `sc-6`,
+         label: `مبادرة تطوعية داخل المدرسة وطلب تهيئة ممر آمن أمامها`,
+        allowed: true,
+         badge: `مبادرة بالتنسيق والموافقة`,
+         explanation: `تجيز المادة 95 من قرار 65 مساهمة الأولياء التطوعية، حسب الإمكانيات، في صيانة المؤسسة بالتعاون مع الإدارة والبلدية. وتخضع الإعلانات والملصقات داخل المدرسة لموافقة المدير وفق المادة 21. أما الممهلات وممرات الراجلين خارج المؤسسة فهي اقتراحات ترفع إلى البلدية والمصالح المختصة، ولا تنفذها الجمعية بنفسها.`
+      }
+    ];
+
+    // --- Mutable Application State ---
+    let appState = {
+      issues: JSON.parse(JSON.stringify(DEFAULT_ISSUES)),
+      announcements: JSON.parse(JSON.stringify(DEFAULT_ANNOUNCEMENTS)),
+      activeAxis: `pedagogical`,
+      activeAnnouncementFilter: `all`,
+      activeScenarioId: `sc-1`
+    };
+
+    // --- Helpers ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // Demo mode: changes remain in memory for this page session only.
+    async function persistState() {
+      return;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // --- KPI & Chart Rendering ---
+    function renderKpisAndChart() {
+      const total = appState.issues.length;
+      const coordinating = appState.issues.filter(function(i) { return i.status === `قيد التنسيق`; }).length;
+      const resolved = appState.issues.filter(function(i) { return i.status === `تم الحل`; }).length;
+      const totalVotes = appState.issues.reduce(function(acc, i) { return acc + (i.votes || 0); }, 0);
+      const totalVolunteers = appState.announcements.reduce(function(acc, a) { return acc + (a.volunteers || 0); }, 0);
+
+      const elTotal = document.getElementById(`kpi-total`);
+      const elCoord = document.getElementById(`kpi-coordinating`);
+      const elResolved = document.getElementById(`kpi-resolved`);
+      const elAct = document.getElementById(`kpi-activities`);
+      const elVotesSub = document.getElementById(`kpi-votes-sub`);
+      const elRateSub = document.getElementById(`kpi-rate-sub`);
+      const elVolSub = document.getElementById(`kpi-volunteers-sub`);
+
+      if (elTotal) elTotal.textContent = String(total);
+      if (elCoord) elCoord.textContent = String(coordinating);
+      if (elResolved) elResolved.textContent = String(resolved);
+      if (elAct) elAct.textContent = String(appState.announcements.length);
+      if (elVotesSub) elVotesSub.textContent = `${totalVotes} تأييد افتراضي في المحاكاة التجريبية`;
+      if (elRateSub) {
+        const pct = total > 0 ? Math.round((resolved / total) * 100) : 0;
+        elRateSub.textContent = `${pct}% معالجة افتراضية في المحاكاة التجريبية`;
+      }
+      if (elVolSub) elVolSub.textContent = `${totalVolunteers} مشاركة افتراضية في المحاكاة التجريبية`;
+
+      // Render Axis Distribution Chart
+      const chartEl = document.getElementById(`axes-chart`);
+      if (!chartEl) return;
+
+      const axisOrder = [
+        { key: `material`, label: `المادي واللوجستي` },
+        { key: `health_safety`, label: `الصحي والأمني` },
+        { key: `social`, label: `الاجتماعي والتضامني` },
+        { key: `pedagogical`, label: `التربوي المرافق` },
+        { key: `mediation`, label: `التمثيل والوساطة` }
+      ];
+
+      const maxCount = Math.max(
+        1,
+        ...axisOrder.map(function(ax) {
+          return appState.issues.filter(function(i) { return i.axis === ax.key; }).length;
+        })
+      );
+
+      chartEl.innerHTML = axisOrder.map(function(ax) {
+        const items = appState.issues.filter(function(i) { return i.axis === ax.key; });
+        const count = items.length;
+        const cResolved = items.filter(function(i) { return i.status === `تم الحل`; }).length;
+        const cCoord = items.filter(function(i) { return i.status === `قيد التنسيق`; }).length;
+        const cReview = items.filter(function(i) { return i.status === `قيد الدراسة`; }).length;
+
+        const wResolved = (cResolved / maxCount) * 100;
+        const wCoord = (cCoord / maxCount) * 100;
+        const wReview = (cReview / maxCount) * 100;
+
+        return `
+          <div class="bar-row">
+            <div class="bar-label" title="${escapeHtml(ax.label)}">${escapeHtml(ax.label)}</div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-seg-resolved" style="width: ${wResolved}%;"></div>
+              <div class="bar-seg-coord" style="width: ${wCoord}%;"></div>
+              <div class="bar-seg-review" style="width: ${wReview}%;"></div>
+            </div>
+            <div class="bar-count">${count}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // --- Issues List & Filtering ---
+    function applyIssueFilters() {
+      const container = document.getElementById(`issues-container`);
+      if (!container) return;
+
+      const searchEl = document.getElementById(`filter-search`);
+      const axisEl = document.getElementById(`filter-axis`);
+      const authEl = document.getElementById(`filter-authority`);
+      const statusEl = document.getElementById(`filter-status`);
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const axisVal = axisEl ? axisEl.value : `all`;
+      const authVal = authEl ? authEl.value : `all`;
+      const statusVal = statusEl ? statusEl.value : `all`;
+
+      const filtered = appState.issues.filter(function(item) {
+        if (axisVal !== `all` && item.axis !== axisVal) return false;
+        if (authVal !== `all` && item.authority !== authVal) return false;
+        if (statusVal !== `all` && item.status !== statusVal) return false;
+        if (query) {
+          const hay = `${item.title} ${item.details} ${item.authority} ${item.axisLabel} ${item.scope}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const hasActiveFilters = query || axisVal !== `all` || authVal !== `all` || statusVal !== `all`;
+        const emptyTitle = hasActiveFilters
+          ? `لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية.`
+          : `لا توجد قضايا مسجّلة حالياً.`;
+        container.innerHTML = `
+          <div class="empty-state">
+            <p><strong>${emptyTitle}</strong></p>
+            <p>ستظهر القضايا الحقيقية هنا فقط بعد إنشاء قناة رسمية وآمنة واعتماد إجراءات المراجعة والنشر.</p>
+            <button type="button" class="btn btn-secondary" onclick="clearIssueFilters()">عرض القسم</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(item) {
+        const statusClass = item.status === `تم الحل` ? `is-resolved` : (item.status === `قيد التنسيق` ? `is-coordinating` : ``);
+        const tagStatusClass = item.status === `تم الحل` ? `is-green` : (item.status === `قيد التنسيق` ? `is-warn` : `is-navy`);
+        const nextStatusLabel = item.status === `قيد الدراسة` ? `نقل إلى التنسيق` : (item.status === `قيد التنسيق` ? `تأكيد المعالجة` : `إعادة للمتابعة`);
+
+        return `
+          <div class="issue-wrapper">
+            <article class="issue-item ${statusClass}">
+              <div class="issue-top">
+                <div class="tag-row">
+                  <span class="stamp-tag">${escapeHtml(item.axisLabel)}</span>
+                  <span class="stamp-tag ${tagStatusClass}">${escapeHtml(item.status)}</span>
+                  <span class="stamp-tag is-navy">${escapeHtml(item.authority)}</span>
+                </div>
+                <span class="issue-date"><bdi dir="ltr">${escapeHtml(item.id)}</bdi> · <bdi dir="ltr">${escapeHtml(item.date)}</bdi></span>
+              </div>
+              <h4 class="issue-title">${escapeHtml(item.title)}</h4>
+              <p class="issue-body">${escapeHtml(item.details)}</p>
+              <div class="issue-mediation-note">
+                <div>
+                  <strong>مسار الوساطة والتنسيق (${escapeHtml(item.scope)}):</strong> ${escapeHtml(item.mediationNote)}
+                </div>
+                <div class="issue-actions">
+                  <button type="button" class="vote-btn ${item.votedByUser ? `is-voted` : ``}" data-issue-action="vote" data-issue-id="${escapeHtml(item.id)}">
+                    <i data-lucide="thumbs-up" aria-hidden="true" style="width:15px;height:15px;"></i>
+                    <span>تأييد الأولياء (${item.votes || 0})</span>
+                  </button>
+                  <button type="button" class="vote-btn" data-issue-action="status" data-issue-id="${escapeHtml(item.id)}">
+                    <i data-lucide="refresh-cw" aria-hidden="true" style="width:14px;height:14px;"></i>
+                    <span>${nextStatusLabel}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function clearIssueFilters() {
+      const s = document.getElementById(`filter-search`);
+      const a = document.getElementById(`filter-axis`);
+      const au = document.getElementById(`filter-authority`);
+      const st = document.getElementById(`filter-status`);
+      if (s) s.value = ``;
+      if (a) a.value = `all`;
+      if (au) au.value = `all`;
+      if (st) st.value = `all`;
+      applyIssueFilters();
+    }
+
+    async function toggleIssueVote(id) {
+      const item = appState.issues.find(function(i) { return i.id === id; });
+      if (!item) return;
+      if (item.votedByUser) {
+        item.votes = Math.max(0, (item.votes || 1) - 1);
+        item.votedByUser = false;
+      } else {
+        item.votes = (item.votes || 0) + 1;
+        item.votedByUser = true;
+      }
+      renderKpisAndChart();
+      applyIssueFilters();
+      await persistState();
+    }
+
+    async function cycleIssueStatus(id) {
+      const item = appState.issues.find(function(i) { return i.id === id; });
+      if (!item) return;
+      if (item.status === `قيد الدراسة`) {
+        item.status = `قيد التنسيق`;
+        item.mediationNote = `محاكاة انتقال الحالة إلى «قيد التنسيق»؛ لم تتم إحالة فعلية إلى ${item.authority}.`;
+      } else if (item.status === `قيد التنسيق`) {
+        item.status = `تم الحل`;
+        item.mediationNote = `محاكاة انتقال الحالة إلى «تم الحل»؛ لم تحدث معالجة أو مراسلة فعلية مع ${item.authority}.`;
+      } else {
+        item.status = `قيد الدراسة`;
+        item.mediationNote = `محاكاة إعادة الحالة إلى «قيد الدراسة»؛ لا يوجد ملف حقيقي لدى المكتب التنفيذي.`;
+      }
+      renderKpisAndChart();
+      applyIssueFilters();
+      await persistState();
+    }
+
+    // --- Live Mandate & Scope Router on Submission Form ---
+    function evaluateKeywordBoundary(text) {
+      const normalizeArabic = function(value) {
+        return String(value || ``).toLowerCase()
+          .replace(/[أإآ]/g, `ا`)
+          .replace(/ى/g, `ي`)
+          .replace(/ـ/g, ``)
+          .replace(/[\u064B-\u065F\u0670]/g, ``);
+      };
+      const t = normalizeArabic(text);
+      if (!t) return null;
+      const forbiddenGroups = [
+        {
+          keywords: [`التدخل في المناهج`, `تغيير المنهاج`, `فرض منهج`, `تغيير طريقة التدريس`, `تقييم التلاميذ`, `تحديد العلامات`],
+          reason: `يبدو أن النص يتضمن تدخلاً في الشأن البيداغوجي (المناهج أو التقييم أو طرق التدريس)، وهو أمر يخرج عن اختصاص الجمعية.`,
+          channel: `يُنصح بحصر الطلب في متابعة التحصيل والمرافقة التحفيزية أو طلب لقاء ودي مع الإدارة.`
+        },
+        {
+          keywords: [`تعيين أستاذ`, `تحويل أستاذ`, `تغيير أستاذ`, `توزيع التلاميذ`, `تغيير القسم`, `تغيير المدير`],
+          reason: `توزيع التلاميذ على الأقسام وتعيين الموظفين أو تحويلهم من الصلاحيات الحصرية لمدير المدرسة ومديرية التربية.`,
+          channel: `يرجى توجيه الطلبات الإدارية الفردية مباشرة إلى إدارة المدرسة، أو حصر المطلب في معالجة الاكتظاظ العام.`
+        },
+        {
+          keywords: [`نشاط حزبي`, `حملة حزبية`, `دعاية سياسية`, `حملة انتخابية`, `نشاط تجاري`, `بيع وشراء`],
+          reason: `تمنع المادة 16 من القانون 08-04 النشاط السياسي أو الحزبي داخل مؤسسات التعليم العمومية والخاصة.`,
+          channel: `يُشترط أن يخدم الطلب المصلحة التربوية والاجتماعية للتلميذ حصراً.`
+        }
+      ];
+      for (let i = 0; i < forbiddenGroups.length; i++) {
+        const g = forbiddenGroups[i];
+        if (g.keywords.some(function(k) { return t.includes(normalizeArabic(k)); })) {
+          return g;
+        }
+      }
+      return null;
+    }
+
+    function updateMandateRouter() {
+      const catEl = document.getElementById(`issue-category`);
+      const titleEl = document.getElementById(`issue-title`);
+      const detailsEl = document.getElementById(`issue-details`);
+      const box = document.getElementById(`mandate-router-box`);
+      const verdictEl = document.getElementById(`router-verdict`);
+      const authEl = document.getElementById(`router-authority`);
+      const legalEl = document.getElementById(`router-legal`);
+      const submitBtn = document.getElementById(`submit-issue-btn`);
+
+      if (!catEl || !box || !verdictEl || !authEl || !legalEl) return;
+
+      const meta = CATEGORY_META[catEl.value];
+      const textHit = evaluateKeywordBoundary(`${titleEl ? titleEl.value : ``} ${detailsEl ? detailsEl.value : ``}`);
+
+      if (meta && !meta.allowed) {
+        box.className = `router-box is-blocked`;
+        verdictEl.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>تنبيه: هذا الموضوع يخرج عن صلاحيات الجمعية</span>`;
+        authEl.textContent = meta.reason;
+        legalEl.textContent = `التوجيه البديل: ${meta.channel}`;
+        if (submitBtn) submitBtn.disabled = true;
+      } else if (textHit) {
+        box.className = `router-box`;
+        verdictEl.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><span>تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي</span>`;
+        authEl.textContent = textHit.reason;
+        legalEl.textContent = `ملاحظة: ${textHit.channel}`;
+        if (submitBtn) submitBtn.disabled = false;
+      } else if (meta) {
+        box.className = `router-box is-allowed`;
+        verdictEl.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>ضمن صلاحيات الجمعية — قابل للمتابعة والتنسيق</span>`;
+        authEl.textContent = `الجهة المعنية بالتنسيق: ${meta.authority}`;
+        legalEl.textContent = `السند التنظيمي: ${meta.legal}`;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+      refreshIcons();
+    }
+
+    async function handleIssueSubmit(event) {
+      event.preventDefault();
+      const feedbackEl = document.getElementById(`issue-form-feedback`);
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `النموذج غير مفعّل في هذه النسخة التجريبية؛ لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
+    }
+
+    // --- Announcements & Activities ---
+    function toggleAnnouncementComposer() {
+      const drawer = document.getElementById(`announcement-composer`);
+      const label = document.getElementById(`composer-toggle-label`);
+      if (!drawer) return;
+      const willOpen = !drawer.classList.contains(`is-open`);
+      drawer.classList.toggle(`is-open`, willOpen);
+      if (label) label.textContent = willOpen ? `إغلاق نموذج النشر` : `إضافة إعلان أو نشاط`;
+    }
+
+    function setAnnouncementFilter(filterVal) {
+      appState.activeAnnouncementFilter = filterVal;
+      const buttons = document.querySelectorAll(`[data-ann-filter]`);
+      buttons.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.annFilter === filterVal);
+      });
+      renderAnnouncements();
+    }
+
+    function renderAnnouncements() {
+      const grid = document.getElementById(`announcements-grid`);
+      const status = document.getElementById(`announcements-status`);
+      if (!grid) return;
+
+      const list = appState.announcements.filter(function(item) {
+        return item.status === `Publié` &&
+          (appState.activeAnnouncementFilter === `all` || item.type === appState.activeAnnouncementFilter);
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <p><strong>لا توجد إعلانات أو أنشطة منشورة ومعتمدة حالياً.</strong></p>
+          </div>
+        `;
+        if (status) status.textContent = `تُعرض هنا المنشورات التي اعتمدها مسؤولو الجمعية فقط.`;
+        return;
+      }
+
+      if (status) status.textContent = `${list.length} منشور(ات) معتمدة.`;
+      grid.innerHTML = list.map(function(item) {
+        const tagClass = item.type === `مبادرة` ? `is-green` : (item.type === `إعلان` ? `is-navy` : `is-warn`);
+        const image = item.photoUrl
+          ? `<img class="announcement-photo" src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">`
+          : ``;
+        const eventDate = item.eventDate
+          ? `<div><strong>موعد النشاط:</strong> ${escapeHtml(item.eventDate)}</div>`
+          : ``;
+        const publicationDate = item.publicationDate
+          ? `<div><strong>تاريخ النشر:</strong> ${escapeHtml(item.publicationDate)}</div>`
+          : ``;
+        const location = item.location
+          ? `<div><strong>المكان:</strong> ${escapeHtml(item.location)}</div>`
+          : ``;
+        return `
+          <article class="activity-card">
+            ${image}
+            <div>
+              <div class="activity-meta">
+                <span class="stamp-tag ${tagClass}">${escapeHtml(item.type)}</span>
+              </div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </div>
+            <div class="activity-footer">
+              <div class="activity-details">${eventDate}${location}${publicationDate}</div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    async function loadPublishedAnnouncements() {
+      const status = document.getElementById(`announcements-status`);
+      if (status) status.textContent = `جارٍ تحميل الإعلانات والأنشطة المعتمدة...`;
+
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(function() {
+        controller.abort();
+      }, 12000);
+
+      try {
+        const response = await fetch(`/api/announcements`, {
+          method: `GET`,
+          headers: { `Accept`: `application/json` },
+          cache: `no-store`,
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`Announcements API unavailable`);
+
+        const payload = await response.json();
+        const categoryLabels = {
+          `Annonce`: `إعلان`,
+          `Activité`: `نشاط`,
+          `Initiative`: `مبادرة`,
+          `Actualité`: `مستجد`
+        };
+        appState.announcements = (Array.isArray(payload.items) ? payload.items : [])
+          .filter(function(item) { return item.status === `Publié`; })
+          .map(function(item) {
+            return {
+              id: item.id,
+              status: item.status,
+              type: categoryLabels[item.category] || `مستجد`,
+              title: item.title || `منشور الجمعية`,
+              body: item.content || ``,
+              eventDate: item.eventDate || ``,
+              publicationDate: item.publicationDate || ``,
+              date: item.eventDate || item.publicationDate || ``,
+              location: item.location || ``,
+              photoUrl: item.photoUrl || ``,
+              volunteers: 0
+            };
+          });
+      } catch (error) {
+        appState.announcements = [];
+        renderAnnouncements();
+        if (status) {
+          status.textContent = error && error.name === `AbortError`
+            ? `تأخر تحميل المنشورات. لا توجد بيانات معروضة؛ يرجى إعادة المحاولة لاحقاً.`
+            : `تعذر تحميل المنشورات حالياً. يرجى المحاولة لاحقاً.`;
+        }
+        return;
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+
+      renderAnnouncements();
+    }
+
+    async function toggleActivityJoin(id) {
+      const item = appState.announcements.find(function(a) { return a.id === id; });
+      if (!item) return;
+      if (item.joinedByUser) {
+        item.volunteers = Math.max(0, (item.volunteers || 1) - 1);
+        item.joinedByUser = false;
+      } else {
+        item.volunteers = (item.volunteers || 0) + 1;
+        item.joinedByUser = true;
+      }
+      renderKpisAndChart();
+      renderAnnouncements();
+      await persistState();
+    }
+
+    function handleAnnouncementSubmit(event) {
+      event.preventDefault();
+      const feedbackEl = document.getElementById(`ann-feedback`);
+      if (!feedbackEl) return;
+      feedbackEl.className = `form-feedback is-visible is-error`;
+      feedbackEl.textContent = `نموذج الإعلانات غير مفعّل في هذه النسخة التجريبية؛ لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
+    }
+
+    // --- 5 Axes Explorer ---
+    function selectAxis(axisKey) {
+      appState.activeAxis = axisKey;
+      const buttons = document.querySelectorAll(`[data-axis-key]`);
+      buttons.forEach(function(btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.axisKey === axisKey);
+      });
+
+      const panel = document.getElementById(`axis-detail-panel`);
+      const data = AXES_DATA[axisKey];
+      if (!panel || !data) return;
+
+      const listHtml = data.tasks.map(function(t) {
+        return `<li>${escapeHtml(t)}</li>`;
+      }).join(``);
+
+      panel.innerHTML = `
+        <div class="section-kicker">جهة التنسيق الأساسية: ${escapeHtml(data.authority)}</div>
+        <h3 class="panel-title">${escapeHtml(data.title)}</h3>
+        <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
+        <ul class="axis-detail-list">${listHtml}</ul>
+        <div class="chip-group">
+          <a href="parents.html?axis=${encodeURIComponent(axisKey)}#issues-platform" class="btn btn-secondary">
+            <i data-lucide="filter" aria-hidden="true"></i>
+            <span>عرض القضايا المسجّلة في هذا المحور</span>
+          </a>
+        </div>
+      `;
+      refreshIcons();
+    }
+
+    // --- Scenario Mandate Tester ---
+    function selectScenario(scenarioId) {
+      appState.activeScenarioId = scenarioId;
+      const btnsEl = document.getElementById(`scenario-buttons`);
+      const resultEl = document.getElementById(`scenario-result-panel`);
+      if (!btnsEl || !resultEl) return;
+
+      btnsEl.innerHTML = SCENARIOS.map(function(sc) {
+        return `
+          <button type="button" class="scenario-btn ${sc.id === scenarioId ? `is-active` : ``}" data-scenario-id="${escapeHtml(sc.id)}">
+            ${escapeHtml(sc.label)}
+          </button>
+        `;
+      }).join(``);
+
+      const current = SCENARIOS.find(function(s) { return s.id === scenarioId; }) || SCENARIOS[0];
+      const badgeClass = current.allowed ? `is-green` : `is-warn`;
+
+      resultEl.innerHTML = `
+        <div class="tag-row" style="margin-bottom: var(--space-sm);">
+          <span class="stamp-tag ${badgeClass}">${escapeHtml(current.badge)}</span>
+        </div>
+        <h3 class="panel-title">${escapeHtml(current.label)}</h3>
+        <p style="margin: var(--space-sm) 0 0; color: var(--on-surface);">${escapeHtml(current.explanation)}</p>
+      `;
+    }
+
+    // --- Empty CSV Template Export & Safe Two-Step Reset ---
+    function exportIssuesCsv() {
+      // Export a header-only template: never include in-memory demo entries.
+      const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`, `عدد التأييدات`];
+      const escapeCsv = function(value) {
+        return `"${String(value ?? ``).replace(/"/g, `""`)}"`;
+      };
+      const csvContent = `\\uFEFF` + header.map(escapeCsv).join(`,`);
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement(`a`);
+      link.href = url;
+      link.download = `abdelhamid-bounar-empty-demo-template.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      const note = document.getElementById(`export-demo-note`);
+      if (note) note.textContent = `تم تنزيل قالب CSV فارغ بعناوين أعمدة فقط؛ لا يحتوي على أي سجلات أو بيانات.`;
+    }
+
+    async function resetPortalState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>اضغط مرة أخرى لتأكيد الاستعادة</span>`;
+        refreshIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>استعادة البيانات الافتراضية</span>`;
+            refreshIcons();
+          }
+        }, 4500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>استعادة البيانات الافتراضية</span>`;
+
+      appState = {
+        issues: JSON.parse(JSON.stringify(DEFAULT_ISSUES)),
+        announcements: JSON.parse(JSON.stringify(DEFAULT_ANNOUNCEMENTS)),
+        activeAxis: `pedagogical`,
+        activeAnnouncementFilter: `all`,
+        activeScenarioId: `sc-1`
+      };
+
+      renderAll();
+      await persistState();
+    }
+
+    function renderAll() {
+      updateMandateRouter();
+      renderKpisAndChart();
+      applyIssueFilters();
+      setAnnouncementFilter(appState.activeAnnouncementFilter || `all`);
+      selectAxis(appState.activeAxis || `pedagogical`);
+      selectScenario(appState.activeScenarioId || `sc-1`);
+      refreshIcons();
+    }
+
+    // --- Initialization & State Restoration ---
+    function applyPageRouting() {
+      const pageSections = {
+        home: ["overview-kpis", "announcements"],
+        about: ["about-association"],
+        mediation: ["axes-mediation"],
+        legal: ["mandate-matrix", "legal-framework"],
+        parents: ["parents-space"]
+      };
+      const pageTitles = {
+        home: "الرئيسية",
+        about: "عن الجمعية",
+        mediation: "المهام والوساطة",
+        legal: "الضوابط والإطار القانوني",
+        parents: "فضاء الأولياء"
+      };
+      const pathPageMap = { "/": "home", "/index.html": "home", "/about.html": "about", "/parents.html": "parents", "/mediation.html": "mediation", "/legal.html": "legal" };
+      const requestedPage = new URLSearchParams(window.location.search).get("page") || pathPageMap[window.location.pathname] || "home";
+      const legacyRedirects = { issues: "parents", announcements: "home" };
+      const routedPage = legacyRedirects[requestedPage] || requestedPage;
+      const activePage = Object.prototype.hasOwnProperty.call(pageSections, routedPage) ? routedPage : "home";
+      const visibleSections = new Set(pageSections[activePage]);
+      const requestedAxis = new URLSearchParams(window.location.search).get("axis");
+      const allowedAxes = new Set(["pedagogical", "social", "material", "health_safety", "mediation"]);
+      const axisFilter = document.getElementById("filter-axis");
+      if (activePage === "parents" && axisFilter && allowedAxes.has(requestedAxis)) {
+        axisFilter.value = requestedAxis;
+      }
+
+      document.querySelectorAll(".page-grid > section").forEach(function(section) {
+        section.hidden = !visibleSections.has(section.id);
+      });
+      document.querySelectorAll("[data-page-link]").forEach(function(link) {
+        const active = link.dataset.pageLink === activePage;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = pageTitles[activePage] + " | جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار";
+    }
+
+    function bindDynamicActionHandlers() {
+      document.addEventListener("click", function(event) {
+        const target = event.target instanceof Element ? event.target : null;
+        if (!target) return;
+        const issueButton = target.closest("[data-issue-action][data-issue-id]");
+        if (issueButton) {
+          const id = issueButton.dataset.issueId;
+          if (issueButton.dataset.issueAction === "vote") toggleIssueVote(id);
+          else if (issueButton.dataset.issueAction === "status") cycleIssueStatus(id);
+          return;
+        }
+        const activityButton = target.closest("[data-activity-action][data-activity-id]");
+        if (activityButton && activityButton.dataset.activityAction === "toggle") {
+          toggleActivityJoin(activityButton.dataset.activityId);
+          return;
+        }
+        const scenarioButton = target.closest("[data-scenario-id]");
+        if (scenarioButton) {
+          selectScenario(scenarioButton.dataset.scenarioId);
+        }
+      });
+    }
+
+    async function initPortal() {
+      // Public announcements are loaded from the read-only server endpoint.
+      bindDynamicActionHandlers();
+      applyPageRouting();
+      await loadPublishedAnnouncements();
+      renderAll();
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initPortal, { once: true });
+    } else {
+      initPortal();
+    }
+  </script>
+</body>
+</html>
