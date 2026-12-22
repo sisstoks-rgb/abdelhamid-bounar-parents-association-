@@ -746,6 +746,16 @@
       grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
       gap: var(--space-lg);
     }
+    .announcement-photo {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border: var(--hairline);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+    }
+
     .activity-card {
       background-color: var(--surface-container-low);
       border-top: var(--brass-rule);
@@ -1345,7 +1355,7 @@
           <p class="section-desc">
             تُنشر هنا الإعلانات الرسمية والمستجدات والأنشطة المعتمدة من جمعية أولياء التلاميذ، بعد التنسيق مع إدارة المدرسة عند الحاجة.
           </p>
-          <p class="field-hint">لا توجد إعلانات منشورة حالياً. ستظهر الإعلانات المعتمدة في هذا القسم عند إضافتها إلى تحديث الموقع.</p>
+          <p class="field-hint" id="announcements-status" role="status" aria-live="polite">جارٍ تحميل الإعلانات والأنشطة المعتمدة...</p>
         </div>
       </div>
       <div class="card-grid" id="announcements-grid"></div>
@@ -2139,49 +2149,98 @@
 
     function renderAnnouncements() {
       const grid = document.getElementById(`announcements-grid`);
+      const status = document.getElementById(`announcements-status`);
       if (!grid) return;
 
       const list = appState.announcements.filter(function(item) {
-        return appState.activeAnnouncementFilter === `all` || item.type === appState.activeAnnouncementFilter;
+        return item.status === `Publié` &&
+          (appState.activeAnnouncementFilter === `all` || item.type === appState.activeAnnouncementFilter);
       });
 
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <p><strong>لا توجد إعلانات أو نشاطات معتمدة منشورة حالياً.</strong></p>
-            <button type="button" class="btn btn-secondary" onclick="setAnnouncementFilter('all')">عرض قسم الإعلانات</button>
+            <p><strong>لا توجد إعلانات أو أنشطة منشورة ومعتمدة حالياً.</strong></p>
           </div>
         `;
+        if (status) status.textContent = `تُعرض هنا المنشورات التي اعتمدها مسؤولو الجمعية فقط.`;
         return;
       }
 
+      if (status) status.textContent = `${list.length} منشور(ات) معتمدة.`;
       grid.innerHTML = list.map(function(item) {
-        const tagClass = item.type === `مبادرة تضامنية وتطوعية` ? `is-green` : (item.type === `إعلان إداري ومالي` ? `is-navy` : `is-warn`);
+        const tagClass = item.type === `مبادرة` ? `is-green` : (item.type === `إعلان` ? `is-navy` : `is-warn`);
+        const image = item.photoUrl
+          ? `<img class="announcement-photo" src="${escapeHtml(item.photoUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async">`
+          : ``;
+        const eventDate = item.eventDate
+          ? `<div><strong>موعد النشاط:</strong> ${escapeHtml(item.eventDate)}</div>`
+          : ``;
+        const publicationDate = item.publicationDate
+          ? `<div><strong>تاريخ النشر:</strong> ${escapeHtml(item.publicationDate)}</div>`
+          : ``;
+        const location = item.location
+          ? `<div><strong>المكان:</strong> ${escapeHtml(item.location)}</div>`
+          : ``;
         return `
           <article class="activity-card">
+            ${image}
             <div>
               <div class="activity-meta">
                 <span class="stamp-tag ${tagClass}">${escapeHtml(item.type)}</span>
-                <span class="issue-date">${escapeHtml(item.id)}</span>
               </div>
               <h3>${escapeHtml(item.title)}</h3>
               <p>${escapeHtml(item.body)}</p>
             </div>
             <div class="activity-footer">
-              <div class="activity-details">
-                <div><strong>الموعد:</strong> ${escapeHtml(item.date)}</div>
-                <div><strong>المكان:</strong> ${escapeHtml(item.location)}</div>
-              </div>
-              <button type="button" class="vote-btn ${item.joinedByUser ? `is-voted` : ``}" data-activity-action="toggle" data-activity-id="${escapeHtml(item.id)}">
-                <i data-lucide="${item.joinedByUser ? `user-check` : `user-plus`}" aria-hidden="true" style="width:15px;height:15px;"></i>
-                <span>${item.joinedByUser ? `تم تأكيد المشاركة` : `تأكيد حضور / تطوع`} (${item.volunteers || 0})</span>
-              </button>
+              <div class="activity-details">${eventDate}${location}${publicationDate}</div>
             </div>
           </article>
         `;
       }).join(``);
 
       refreshIcons();
+    }
+
+    async function loadPublishedAnnouncements() {
+      const status = document.getElementById(`announcements-status`);
+      if (status) status.textContent = `جارٍ تحميل الإعلانات والأنشطة المعتمدة...`;
+      try {
+        const response = await fetch(`/api/announcements`, {
+          method: `GET`,
+          headers: { `Accept`: `application/json` },
+          cache: `no-store`
+        });
+        if (!response.ok) throw new Error(`Announcements API unavailable`);
+        const payload = await response.json();
+        const categoryLabels = {
+          `Annonce`: `إعلان`,
+          `Activité`: `نشاط`,
+          `Initiative`: `مبادرة`,
+          `Actualité`: `مستجد`
+        };
+        appState.announcements = (Array.isArray(payload.items) ? payload.items : [])
+          .filter(function(item) { return item.status === `Publié`; })
+          .map(function(item) {
+            return {
+              id: item.id,
+              status: item.status,
+              type: categoryLabels[item.category] || `مستجد`,
+              title: item.title || `منشور الجمعية`,
+              body: item.content || ``,
+              eventDate: item.eventDate || ``,
+              publicationDate: item.publicationDate || ``,
+              date: item.eventDate || item.publicationDate || ``,
+              location: item.location || ``,
+              photoUrl: item.photoUrl || ``,
+              volunteers: 0
+            };
+          });
+      } catch (error) {
+        appState.announcements = [];
+        if (status) status.textContent = `تعذر تحميل المنشورات حالياً. يرجى المحاولة لاحقاً.`;
+      }
+      renderAnnouncements();
     }
 
     async function toggleActivityJoin(id) {
@@ -2391,9 +2450,10 @@
     }
 
     async function initPortal() {
-      // Static demonstration only: select a separate page route, then render in-memory UI.
+      // Public announcements are loaded from the read-only server endpoint.
       bindDynamicActionHandlers();
       applyPageRouting();
+      await loadPublishedAnnouncements();
       renderAll();
     }
 
