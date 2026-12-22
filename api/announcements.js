@@ -1,6 +1,6 @@
 // Vercel serverless endpoint: public, read-only published announcements.
 const AIRTABLE_BASE_ID = "appUBM1g7AHZqzB2N";
-const AIRTABLE_TABLE_ID = "tblk9kESj6ozlgzrA";
+const AIRTABLE_TABLE_ID = "tblk9eKSj6ozlgzrA";
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
