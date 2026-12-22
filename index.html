@@ -1112,8 +1112,6 @@
         <a href="?page=home" class="nav-link" data-page-link="home">الرئيسية</a>
         <a href="?page=about" class="nav-link" data-page-link="about">عن الجمعية</a>
         <a href="?page=parents" class="nav-link" data-page-link="parents">فضاء الأولياء</a>
-        <a href="?page=issues" class="nav-link" data-page-link="issues">الشكاوى والاحتياجات</a>
-        <a href="?page=announcements" class="nav-link" data-page-link="announcements">الإعلانات والنشاطات</a>
         <a href="?page=mediation" class="nav-link" data-page-link="mediation">المهام والوساطة</a>
         <a href="?page=legal" class="nav-link" data-page-link="legal">الضوابط والإطار القانوني</a>
       </nav>
@@ -1339,74 +1337,21 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">التواصل المؤسساتي وبرامج المرافقة</div>
-          <h2 id="announcements-heading">إعلانات ونشاطات جمعية أولياء التلاميذ</h2>
+          <h<section id="announcements" aria-labelledby="announcements-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">التواصل المؤسساتي وبرامج المرافقة</div>
+          <h2 id="announcements-heading">إعلانات الجمعية</h2>
           <p class="section-desc">
-            إعلانات الجمعية العامة، حملات التضامن المدرسي، مبادرات تجميل المحيط المدرسي، والأيام التحسيسية المبرمجة بعد موافقة إدارة مدرسة عبد الحميد بونار.
+            تُنشر هنا الإعلانات الرسمية والمستجدات والأنشطة المعتمدة من جمعية أولياء التلاميذ، بعد التنسيق مع إدارة المدرسة عند الحاجة.
           </p>
-        </div>
-        <button type="button" class="btn btn-secondary" onclick="toggleAnnouncementComposer()">
-          <i data-lucide="megaphone" aria-hidden="true"></i>
-          <span id="composer-toggle-label">معاينة نموذج الإعلان (غير مفعّل)</span>
-        </button>
-      </div>
-
-      <!-- Collapsible Composer for Bureau Announcements -->
-      <div class="composer-drawer" id="announcement-composer">
-        <h3 class="panel-title">إضافة إعلان أو نشاط (نسخة تجريبية)</h3>
-        <p class="panel-subtitle">يُشترط التنسيق المسبق مع إدارة المدرسة والحصول على موافقتها قبل الإعلان عن أي نشاط؛ ويُراجع نص القرار الوزاري 65 الرسمي قبل نسبة هذا الإجراء إلى مادة محددة.</p>
-        <form class="form-grid" onsubmit="handleAnnouncementSubmit(event)" novalidate>
-          <div class="form-row-2">
-            <div class="field-group">
-              <label class="field-label" for="ann-type">نوع المنشور</label>
-              <select id="ann-type" class="field-select">
-                <option value="إعلان إداري ومالي">إعلان إداري ومالي</option>
-                <option value="مبادرة تضامنية وتطوعية">مبادرة تضامنية وتطوعية</option>
-                <option value="يوم تحسيسي وصحي">يوم تحسيسي وصحي</option>
-                <option value="نشاط تربوي وتكريمي">نشاط تربوي وتكريمي</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="ann-date">التاريخ والموعد</label>
-              <input type="text" id="ann-date" class="field-input" placeholder="مثال: السبت 26 ديسمبر 2026 — 09:30 صباحاً">
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="ann-title">عنوان الإعلان أو النشاط</label>
-            <input type="text" id="ann-title" class="field-input" placeholder="مثال: حملة تشجير وصيانة خفيفة لساحة المدرسة">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="ann-body">نص الإعلان أو تفاصيل المشاركة</label>
-            <textarea id="ann-body" class="field-textarea" placeholder="اذكر الأهداف، الفئة المستهدفة، وموافقة الإدارة…"></textarea>
-          </div>
-          <div id="ann-feedback" class="form-feedback" role="status"></div>
-          <div class="chip-group">
-            <button type="submit" class="btn btn-primary">
-              <i data-lucide="check" aria-hidden="true"></i>
-              <span>تجربة إضافة إعلان (دون نشر فعلي)</span>
-            </button>
-            <button type="button" class="btn btn-subtle" onclick="toggleAnnouncementComposer()">إلغاء</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="toolbar-row">
-        <div class="chip-group" role="group" aria-label="تصفية الإعلانات والنشاطات">
-          <button type="button" class="filter-chip is-active" data-ann-filter="all" onclick="setAnnouncementFilter('all')">الكل</button>
-          <button type="button" class="filter-chip" data-ann-filter="إعلان إداري ومالي" onclick="setAnnouncementFilter('إعلان إداري ومالي')">إعلانات إدارية ومالية</button>
-          <button type="button" class="filter-chip" data-ann-filter="مبادرة تضامنية وتطوعية" onclick="setAnnouncementFilter('مبادرة تضامنية وتطوعية')">تضامن وتطوع</button>
-          <button type="button" class="filter-chip" data-ann-filter="يوم تحسيسي وصحي" onclick="setAnnouncementFilter('يوم تحسيسي وصحي')">توعية وصحة</button>
-          <button type="button" class="filter-chip" data-ann-filter="نشاط تربوي وتكريمي" onclick="setAnnouncementFilter('نشاط تربوي وتكريمي')">تكريم وأنشطة</button>
+          <p class="field-hint">لا توجد إعلانات منشورة حالياً. ستظهر الإعلانات المعتمدة في هذا القسم عند إضافتها إلى تحديث الموقع.</p>
         </div>
       </div>
-
       <div class="card-grid" id="announcements-grid"></div>
     </section>
 
-    <!-- 4. Five Core Axes & Mediation Workflow -->
-    <section id="axes-mediation" aria-labelledby="axes-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">الهيكلة العملية لدور الجمعية في الطور الابتدائي</div>
+    العملية لدور الجمعية في الطور الابتدائي</div>
           <h2 id="axes-heading">المحاور الخمسة لمهام الجمعية وآلية الوساطة والتنسيق</h2>
           <p class="section-desc">
             تكتسب المدرسة الابتدائية خصوصية مزدوجة في التسيير: بيداغوجياً تحت وصاية وزارة التربية الوطنية، ومادياً وخدماتياً عبر البلدية؛ مما يجعل الجمعية حلقة وصل محورية.
@@ -2385,10 +2330,8 @@
     // --- Initialization & State Restoration ---
     function applyPageRouting() {
       const pageSections = {
-        home: ["overview-kpis"],
+        home: ["overview-kpis", "announcements"],
         about: ["about-association"],
-        issues: ["issues-platform"],
-        announcements: ["announcements"],
         mediation: ["axes-mediation"],
         legal: ["mandate-matrix", "legal-framework"],
         parents: ["parents-space"]
@@ -2396,14 +2339,14 @@
       const pageTitles = {
         home: "الرئيسية",
         about: "عن الجمعية",
-        issues: "الشكاوى والاحتياجات",
-        announcements: "الإعلانات والنشاطات",
         mediation: "المهام والوساطة",
         legal: "الضوابط والإطار القانوني",
         parents: "فضاء الأولياء"
       };
       const requestedPage = new URLSearchParams(window.location.search).get("page") || "home";
-      const activePage = Object.prototype.hasOwnProperty.call(pageSections, requestedPage) ? requestedPage : "home";
+      const legacyRedirects = { issues: "parents", announcements: "home" };
+      const routedPage = legacyRedirects[requestedPage] || requestedPage;
+      const activePage = Object.prototype.hasOwnProperty.call(pageSections, routedPage) ? routedPage : "home";
       const visibleSections = new Set(pageSections[activePage]);
       const requestedAxis = new URLSearchParams(window.location.search).get("axis");
       const allowedAxes = new Set(["pedagogical", "social", "material", "health_safety", "mediation"]);
