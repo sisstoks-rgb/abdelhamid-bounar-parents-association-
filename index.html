@@ -2205,13 +2205,21 @@
     async function loadPublishedAnnouncements() {
       const status = document.getElementById(`announcements-status`);
       if (status) status.textContent = `جارٍ تحميل الإعلانات والأنشطة المعتمدة...`;
+
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(function() {
+        controller.abort();
+      }, 12000);
+
       try {
         const response = await fetch(`/api/announcements`, {
           method: `GET`,
           headers: { `Accept`: `application/json` },
-          cache: `no-store`
+          cache: `no-store`,
+          signal: controller.signal
         });
         if (!response.ok) throw new Error(`Announcements API unavailable`);
+
         const payload = await response.json();
         const categoryLabels = {
           `Annonce`: `إعلان`,
@@ -2238,8 +2246,17 @@
           });
       } catch (error) {
         appState.announcements = [];
-        if (status) status.textContent = `تعذر تحميل المنشورات حالياً. يرجى المحاولة لاحقاً.`;
+        renderAnnouncements();
+        if (status) {
+          status.textContent = error && error.name === `AbortError`
+            ? `تأخر تحميل المنشورات. لا توجد بيانات معروضة؛ يرجى إعادة المحاولة لاحقاً.`
+            : `تعذر تحميل المنشورات حالياً. يرجى المحاولة لاحقاً.`;
+        }
+        return;
+      } finally {
+        window.clearTimeout(timeoutId);
       }
+
       renderAnnouncements();
     }
 
@@ -2457,7 +2474,11 @@
       renderAll();
     }
 
-    document.addEventListener(`DOMContentLoaded`, initPortal);
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initPortal, { once: true });
+    } else {
+      initPortal();
+    }
   </script>
 </body>
 </html>
