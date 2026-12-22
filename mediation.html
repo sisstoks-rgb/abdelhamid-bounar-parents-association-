@@ -886,6 +886,13 @@
       font-weight: 700;
       font-size: 0.85rem;
     }
+    .axis-accordion { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
+    .axis-detail { padding: var(--space-md) var(--space-lg); }
+    .axis-detail summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 44px; }
+    .axis-detail summary::-webkit-details-marker { display: none; }
+    .axis-detail summary::after { content: "+"; font-family: sans-serif; font-size: 1.35rem; color: var(--tertiary); }
+    .axis-detail[open] summary::after { content: "−"; }
+    .axis-detail summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
     .axis-detail-list {
       margin: var(--space-md) 0;
       padding-inline-start: var(--space-lg);
@@ -1136,9 +1143,56 @@
 <section id="axes-mediation" aria-labelledby="mediation-heading">
 <div class="section-head"><div><div class="section-kicker">مجالات العمل والتنسيق</div><h2 id="mediation-heading">المهام والوساطة</h2><p class="section-desc">تعمل الجمعية عبر خمسة محاور متكاملة، وتنسق مع الجهات المختصة دون الحلول محل إدارة المدرسة أو السلطات العمومية.</p></div></div>
 <div class="panel-card"><h3 class="panel-title">محاور مهام الجمعية</h3><p class="panel-subtitle">اختر محوراً لعرض المهام والجهة المعنية بالتنسيق.</p>
-<div class="chip-group" role="group" aria-label="محاور مهام الجمعية">
-<button type="button" class="btn btn-secondary" data-axis-key="pedagogical">التربوي</button><button type="button" class="btn btn-secondary" data-axis-key="social">الاجتماعي</button><button type="button" class="btn btn-secondary" data-axis-key="material">المادي واللوجستي</button><button type="button" class="btn btn-secondary" data-axis-key="health_safety">الصحي والسلامة</button><button type="button" class="btn btn-secondary" data-axis-key="mediation">التمثيل والوساطة</button></div>
-<div id="axis-detail-panel" class="router-box" style="margin-top:var(--space-lg)" aria-live="polite"></div></div>
+<div class="axis-accordion" aria-label="تفاصيل محاور مهام الجمعية">
+<details class="panel-card axis-detail" open>
+<summary class="panel-title">01 · المحور التربوي</summary>
+<p class="panel-subtitle">ترافق الجمعية المسار الدراسي للتلاميذ عبر التحفيز والتواصل البنّاء، دون التدخل في المناهج أو التقييم.</p>
+<p><strong>جهة التنسيق:</strong> إدارة المدرسة، الأساتذة، ومفتشية التعليم الابتدائي.</p>
+<ul class="axis-detail-list">
+<li>تعزيز التواصل بين الأولياء والأساتذة لمتابعة التحصيل الدراسي والسلوك ومعالجة الصعوبات مبكراً.</li>
+<li>المساهمة في الحد من الغيابات المتكررة والوقاية من التسرب المدرسي المبكر.</li>
+<li>تشجيع التلاميذ بحفلات التكريم والمسابقات الثقافية والعلمية ومعارض الرسم والمطالعة.</li>
+<li>دعم الأنشطة اللاصفية والنوادي والرحلات التربوية بالتنسيق مع الإدارة.</li>
+<li>مرافقة الأولياء في دعم أبنائهم منزلياً وتيسير الإدماج المدرسي.</li>
+</ul></details>
+<details class="panel-card axis-detail">
+<summary class="panel-title">02 · المحور الاجتماعي والتضامني</summary>
+<p class="panel-subtitle">تنسيق مبادرات التضامن مع إدارة المدرسة، مع حفظ كرامة المستفيدين وخصوصيتهم.</p>
+<p><strong>جهة التنسيق:</strong> إدارة المدرسة، خلية التضامن، والبلدية فيما يخص المطاعم المدرسية.</p>
+<ul class="axis-detail-list">
+<li>التنسيق لتحديد الاحتياجات الاجتماعية العامة دون نشر أسماء التلاميذ أو بيانات أسرهم.</li>
+<li>تقديم دعم عيني كالأدوات المدرسية والمآزر والملابس الشتوية وفق الإجراءات المعتمدة.</li>
+<li>المساهمة في حملات التضامن المدرسي وتوجيه الإعانات لمستحقيها.</li>
+<li>متابعة ظروف الإطعام المدرسي واقتراح تحسين جودة الوجبات وتنظيمها.</li>
+</ul></details>
+<details class="panel-card axis-detail">
+<summary class="panel-title">03 · المحور المادي واللوجستي</summary>
+<p class="panel-subtitle">رفع النقائص المادية إلى الجهات المسؤولة وتنظيم مبادرات تطوعية خفيفة بعد الموافقة.</p>
+<p><strong>جهة التنسيق:</strong> المجلس الشعبي البلدي ومديرية التربية.</p>
+<ul class="axis-detail-list">
+<li>رفع انشغالات التدفئة والإنارة والماء وصيانة دورات المياه والأقسام إلى البلدية.</li>
+<li>المرافعة لدى مديرية التربية عند نقص التأطير أو الوسائل البيداغوجية والكتب.</li>
+<li>تنظيم مبادرات النظافة والتشجير وتجميل الساحة بعد موافقة إدارة المدرسة.</li>
+</ul></details>
+<details class="panel-card axis-detail">
+<summary class="panel-title">04 · المحور الصحي والسلامة</summary>
+<p class="panel-subtitle">تعزيز الوقاية والصحة والسلامة ورفع الملاحظات إلى الجهات المختصة.</p>
+<p><strong>جهة التنسيق:</strong> إدارة المدرسة والبلدية والحماية المدنية والمصالح الصحية حسب الحالة.</p>
+<ul class="axis-detail-list">
+<li>تنظيم أيام تحسيسية حول النظافة والتغذية وصحة الفم والأسنان.</li>
+<li>التوعية بالوقاية من العنف والتنمر ومخاطر الاستخدام غير الآمن للإنترنت والشاشات.</li>
+<li>رصد نقائص السلامة بمحيط المدرسة واقتراح حلول للبلدية والمصالح المختصة.</li>
+</ul></details>
+<details class="panel-card axis-detail">
+<summary class="panel-title">05 · محور التمثيل والوساطة</summary>
+<p class="panel-subtitle">تنظيم التواصل والحوار الودي بين الأولياء والإدارة دون الحلول محلها أو محل المجالس الرسمية.</p>
+<p><strong>جهة التنسيق:</strong> إدارة المدرسة ومجالسها التشاركية المتاحة.</p>
+<ul class="axis-detail-list">
+<li>التنسيق مع إدارة المدرسة والمشاركة في اللقاءات والأنشطة ضمن الأطر التنظيمية.</li>
+<li>تيسير الحوار الودي بين الولي والإدارة أو الطاقم التربوي دون إصدار قرارات.</li>
+<li>إبلاغ مديرية التربية أو الوزارة بالاقتراحات التربوية المنظمة وفق الأطر القانونية.</li>
+</ul></details>
+</div></div>
 <div class="panel-card" style="margin-top:var(--space-lg)"><h3 class="panel-title">مبادئ الوساطة</h3><ul class="axis-detail-list"><li>الاستماع إلى انشغال الولي وصياغته بوضوح واحترام.</li><li>تشجيع الحوار الودي مع إدارة المدرسة في إطار الصلاحيات.</li><li>توجيه الطلب إلى الجهة المختصة عندما يكون خارج اختصاص الجمعية.</li><li>عدم نشر أسماء التلاميذ أو الأسر أو تفاصيلهم الشخصية.</li><li>عدم إصدار قرارات إدارية أو بيداغوجية باسم الجمعية.</li></ul></div>
 </section>
 </main>
