@@ -1827,9 +1827,9 @@
         <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
         <ul class="axis-detail-list">${listHtml}</ul>
         <div class="chip-group">
-          <a href="parents.html?axis=${encodeURIComponent(axisKey)}#issues-platform" class="btn btn-secondary">
-            <i data-lucide="filter" aria-hidden="true"></i>
-            <span>عرض القضايا المسجّلة في هذا المحور</span>
+          <a href="parents.html#parents-space" class="btn btn-secondary">
+            <i data-lucide="external-link" aria-hidden="true"></i>
+            <span>الانتقال إلى استمارة متابعة الانشغالات</span>
           </a>
         </div>
       `;
@@ -1980,6 +1980,11 @@
         const activityButton = target.closest("[data-activity-action][data-activity-id]");
         if (activityButton && activityButton.dataset.activityAction === "toggle") {
           toggleActivityJoin(activityButton.dataset.activityId);
+          return;
+        }
+        const axisButton = target.closest("[data-axis-key]");
+        if (axisButton) {
+          selectAxis(axisButton.dataset.axisKey);
           return;
         }
         const scenarioButton = target.closest("[data-scenario-id]");
