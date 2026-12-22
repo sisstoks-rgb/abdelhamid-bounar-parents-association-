@@ -1755,7 +1755,7 @@
       try {
         const response = await fetch(`/api/announcements`, {
           method: `GET`,
-          headers: { `Accept`: `application/json` },
+          headers: { "Accept": "application/json" },
           cache: `no-store`,
           signal: controller.signal
         });
@@ -1763,10 +1763,10 @@
 
         const payload = await response.json();
         const categoryLabels = {
-          `Annonce`: `إعلان`,
-          `Activité`: `نشاط`,
-          `Initiative`: `مبادرة`,
-          `Actualité`: `مستجد`
+          "Annonce": `إعلان`,
+          "Activité": `نشاط`,
+          "Initiative": `مبادرة`,
+          "Actualité": `مستجد`
         };
         appState.announcements = (Array.isArray(payload.items) ? payload.items : [])
           .filter(function(item) { return item.status === `Publié`; })
