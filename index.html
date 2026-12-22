@@ -1074,7 +1074,7 @@
 </head>
 <body>
   <div role="status" aria-live="polite" style="margin:0;padding:12px 18px;background:#fff2cc;color:#4b3710;border-bottom:2px solid #b08d57;text-align:center;font-family:'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.8">
-    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات حقيقية في هذه النسخة. الأرقام والسجلات الافتراضية أُزيلت. النماذج للتجربة داخل الصفحة فقط ولا ترسل أو تحفظ أي طلب. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية أو أي شكاوى حقيقية.</strong>
+    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات أو إعلانات معتمدة في هذه النسخة. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms، وتُحفظ الردود في سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
     <div style="margin-top:6px;font-size:12px">ملاحظة الخصوصية: تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. لا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
   </div>
 
@@ -1089,6 +1089,10 @@
         </p>
       </div>
       <div class="band-actions">
+        <a href="?page=parents" class="btn btn-on-dark" aria-label="فتح فضاء الأولياء">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <span>فضاء الأولياء</span>
+        </a>
         <a href="https://www.facebook.com/messages/t/699115823294741" class="btn btn-on-dark" target="_blank" rel="noopener noreferrer" aria-label="مراسلة الجمعية عبر Facebook Messenger">
           <i data-lucide="message-circle" aria-hidden="true"></i>
           <span>مراسلة الجمعية</span>
@@ -1107,6 +1111,7 @@
       <nav class="nav-strip" aria-label="أقسام البوابة">
         <a href="?page=home" class="nav-link" data-page-link="home">الرئيسية</a>
         <a href="?page=about" class="nav-link" data-page-link="about">عن الجمعية</a>
+        <a href="?page=parents" class="nav-link" data-page-link="parents">فضاء الأولياء</a>
         <a href="?page=issues" class="nav-link" data-page-link="issues">الشكاوى والاحتياجات</a>
         <a href="?page=announcements" class="nav-link" data-page-link="announcements">الإعلانات والنشاطات</a>
         <a href="?page=mediation" class="nav-link" data-page-link="mediation">المهام والوساطة</a>
@@ -1609,6 +1614,56 @@
       </div>
     </section>
 
+    <section id="parents-space" aria-labelledby="parents-space-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">التواصل والمشاركة</div>
+          <h2 id="parents-space-heading">فضاء الأولياء</h2>
+          <p class="section-desc">
+            قنوات منفصلة لتقديم الاحتياجات العامة، ومتابعة الحالات المحددة، واقتراح المبادرات المدرسية. تُراجع الطلبات والاقتراحات من طرف الجمعية، ولا تُنشر الردود أو البيانات الشخصية على الموقع.
+          </p>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <article class="panel-card">
+          <h3 class="panel-title">استمارة فضاء الأولياء</h3>
+          <p class="panel-subtitle">للتعبير عن الاحتياجات والأولويات العامة لأولياء التلاميذ. هذه هي الاستمارة السابقة، ولم نغيّر رابطها.</p>
+          <p class="field-hint">يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://forms.gle/Q8YpoKqHc1Vi3LwbA" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة فضاء الأولياء">
+              <i data-lucide="clipboard-list" aria-hidden="true"></i>
+              <span>فتح استمارة فضاء الأولياء</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">متابعة انشغال أو طلب تدخل</h3>
+          <p class="panel-subtitle">للحالات المحددة التي تحتاج إلى متابعة أو طلب تدخل أو وساطة من الجمعية، دون تكرار الاستبيان العام.</p>
+          <p class="field-hint">لا تذكر أسماء التلاميذ أو معلوماتهم الشخصية أو الصحية. تفاصيل الطلبات لا تظهر للزوار.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScq2qMuUpshFN5aO7rHh34XTZPjgGHPUDtU5_aZFPqnbN_Zeg/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة متابعة انشغال أو طلب تدخل">
+              <i data-lucide="message-square-text" aria-hidden="true"></i>
+              <span>متابعة انشغال أو طلب تدخل</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">اقتراح نشاط أو مبادرة مدرسية</h3>
+          <p class="panel-subtitle">لاستقبال أفكار الأولياء للأنشطة التربوية والثقافية والرياضية والتضامنية، على أن تدرسها الجمعية بالتنسيق مع إدارة المدرسة.</p>
+          <p class="field-hint">تقديم الاقتراح لا يعني اعتماده أو ضمان تنفيذه، ولا يُنشر تلقائياً على الموقع.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd55zl8XMRClQwHnQptu_LfVtPyBSNwgDydsiF02jOLT9DDxw/viewform?usp=dialog" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة اقتراح نشاط أو مبادرة مدرسية">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>اقتراح نشاط أو مبادرة</span>
+            </a>
+          </div>
+        </article>
+      </div>
+      <p class="field-hint" style="margin-top: var(--space-md);">
+        تُفتح الاستمارات في صفحات جديدة عبر Google Forms. تحتفظ الجمعية بسجلات الردود في ملفات خاصة، ولا تُعرض تفاصيلها أو بيانات أصحابها للعموم.
+      </p>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -1616,7 +1671,7 @@
       <div>
         <h2 class="footer-title">جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</h2>
         <p class="footer-text">
-          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع حالياً على سجلات أو إعلانات معتمدة. جميع أدوات التفاعل المعروضة تجريبية ولا ترسل بيانات إلى الجمعية.
+          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية؛ أما استمارات فضاء الأولياء ومتابعة الانشغالات واقتراح النشاطات فتُرسل عبر Google Forms إلى سجلات الجمعية الخاصة، ولا تُعرض ردودها للزوار.
         </p>
       </div>
       <div class="footer-actions">
@@ -2335,7 +2390,8 @@
         issues: ["issues-platform"],
         announcements: ["announcements"],
         mediation: ["axes-mediation"],
-        legal: ["mandate-matrix", "legal-framework"]
+        legal: ["mandate-matrix", "legal-framework"],
+        parents: ["parents-space"]
       };
       const pageTitles = {
         home: "الرئيسية",
@@ -2343,7 +2399,8 @@
         issues: "الشكاوى والاحتياجات",
         announcements: "الإعلانات والنشاطات",
         mediation: "المهام والوساطة",
-        legal: "الضوابط والإطار القانوني"
+        legal: "الضوابط والإطار القانوني",
+        parents: "فضاء الأولياء"
       };
       const requestedPage = new URLSearchParams(window.location.search).get("page") || "home";
       const activePage = Object.prototype.hasOwnProperty.call(pageSections, requestedPage) ? requestedPage : "home";
