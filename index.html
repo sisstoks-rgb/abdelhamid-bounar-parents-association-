@@ -1074,7 +1074,7 @@
 </head>
 <body>
   <div role="status" aria-live="polite" style="margin:0;padding:12px 18px;background:#fff2cc;color:#4b3710;border-bottom:2px solid #b08d57;text-align:center;font-family:'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.8">
-    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات حقيقية في هذه النسخة، والأرقام والسجلات الافتراضية أُزيلت. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارة «فضاء الأولياء» فتُفتح عبر Google Forms وتُرسل ردودها إلى سجل الجمعية. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
+    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات أو إعلانات معتمدة في هذه النسخة. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms، وتُحفظ الردود في سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
     <div style="margin-top:6px;font-size:12px">ملاحظة الخصوصية: تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. لا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
   </div>
 
@@ -1089,9 +1089,9 @@
         </p>
       </div>
       <div class="band-actions">
-        <a href="https://forms.gle/Q8YpoKqHc1Vi3LwbA" class="btn btn-on-dark" target="_blank" rel="noopener noreferrer" aria-label="إيداع انشغال أو اقتراح عبر استمارة الجمعية">
-          <i data-lucide="clipboard-list" aria-hidden="true"></i>
-          <span>إيداع انشغال أو اقتراح</span>
+        <a href="?page=parents" class="btn btn-on-dark" aria-label="فتح فضاء الأولياء">
+          <i data-lucide="users" aria-hidden="true"></i>
+          <span>فضاء الأولياء</span>
         </a>
         <a href="https://www.facebook.com/messages/t/699115823294741" class="btn btn-on-dark" target="_blank" rel="noopener noreferrer" aria-label="مراسلة الجمعية عبر Facebook Messenger">
           <i data-lucide="message-circle" aria-hidden="true"></i>
@@ -1620,30 +1620,48 @@
           <div class="section-kicker">التواصل والمشاركة</div>
           <h2 id="parents-space-heading">فضاء الأولياء</h2>
           <p class="section-desc">
-            فضاء مخصص لاستقبال انشغالات أولياء التلاميذ واحتياجاتهم واقتراحاتهم، ومساعدة الجمعية على ترتيب الأولويات ومتابعتها مع الجهات المعنية.
+            قنوات منفصلة لتقديم الاحتياجات العامة، ومتابعة الحالات المحددة، واقتراح المبادرات المدرسية. تُراجع الطلبات والاقتراحات من طرف الجمعية، ولا تُنشر الردود أو البيانات الشخصية على الموقع.
           </p>
         </div>
       </div>
-      <div class="panel-card">
-        <h3 class="panel-title">استمارة استقبال الانشغالات والاحتياجات</h3>
-        <p class="panel-subtitle">
-          يمكن لكل من يمتلك رابط الاستمارة المشاركة، سواء كان منخرطاً في الجمعية أم لا. لا يلزم تسجيل الدخول لإرسال الرد.
-        </p>
-        <ul class="axis-detail-list">
-          <li>يرجى عدم ذكر أسماء التلاميذ أو إدخال معلوماتهم الشخصية.</li>
-          <li>تُستخدم الإجابات لترتيب الأولويات ودراسة الانشغالات ومتابعتها.</li>
-          <li>تُحفظ الردود في سجل خاص لا يُعرض للزوار، ويقتصر الوصول إليه على الحسابات المخوّلة للجمعية.</li>
-        </ul>
-        <div style="margin-top: var(--space-lg); display:flex; flex-wrap:wrap; gap:var(--space-sm);">
-          <a href="https://forms.gle/Q8YpoKqHc1Vi3LwbA" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة استقبال انشغالات واحتياجات أولياء التلاميذ">
-            <i data-lucide="clipboard-list" aria-hidden="true"></i>
-            <span>فتح الاستمارة وإرسال الرد</span>
-          </a>
-        </div>
-        <p class="field-hint" style="margin-top: var(--space-md);">
-          ستُفتح الاستمارة في صفحة جديدة عبر Google Forms.
-        </p>
+      <div class="kpi-grid">
+        <article class="panel-card">
+          <h3 class="panel-title">استمارة فضاء الأولياء</h3>
+          <p class="panel-subtitle">للتعبير عن الاحتياجات والأولويات العامة لأولياء التلاميذ. هذه هي الاستمارة السابقة، ولم نغيّر رابطها.</p>
+          <p class="field-hint">يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://forms.gle/Q8YpoKqHc1Vi3LwbA" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة فضاء الأولياء">
+              <i data-lucide="clipboard-list" aria-hidden="true"></i>
+              <span>فتح استمارة فضاء الأولياء</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">متابعة انشغال أو طلب تدخل</h3>
+          <p class="panel-subtitle">للحالات المحددة التي تحتاج إلى متابعة أو طلب تدخل أو وساطة من الجمعية، دون تكرار الاستبيان العام.</p>
+          <p class="field-hint">لا تذكر أسماء التلاميذ أو معلوماتهم الشخصية أو الصحية. تفاصيل الطلبات لا تظهر للزوار.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScq2qMuUpshFN5aO7rHh34XTZPjgGHPUDtU5_aZFPqnbN_Zeg/viewform?usp=header" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة متابعة انشغال أو طلب تدخل">
+              <i data-lucide="message-square-text" aria-hidden="true"></i>
+              <span>متابعة انشغال أو طلب تدخل</span>
+            </a>
+          </div>
+        </article>
+        <article class="panel-card">
+          <h3 class="panel-title">اقتراح نشاط أو مبادرة مدرسية</h3>
+          <p class="panel-subtitle">لاستقبال أفكار الأولياء للأنشطة التربوية والثقافية والرياضية والتضامنية، على أن تدرسها الجمعية بالتنسيق مع إدارة المدرسة.</p>
+          <p class="field-hint">تقديم الاقتراح لا يعني اعتماده أو ضمان تنفيذه، ولا يُنشر تلقائياً على الموقع.</p>
+          <div style="margin-top: var(--space-lg);">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd55zl8XMRClQwHnQptu_LfVtPyBSNwgDydsiF02jOLT9DDxw/viewform?usp=dialog" class="btn btn-primary" target="_blank" rel="noopener noreferrer" aria-label="فتح استمارة اقتراح نشاط أو مبادرة مدرسية">
+              <i data-lucide="lightbulb" aria-hidden="true"></i>
+              <span>اقتراح نشاط أو مبادرة</span>
+            </a>
+          </div>
+        </article>
       </div>
+      <p class="field-hint" style="margin-top: var(--space-md);">
+        تُفتح الاستمارات في صفحات جديدة عبر Google Forms. تحتفظ الجمعية بسجلات الردود في ملفات خاصة، ولا تُعرض تفاصيلها أو بيانات أصحابها للعموم.
+      </p>
     </section>
 
   </main>
@@ -1653,7 +1671,7 @@
       <div>
         <h2 class="footer-title">جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</h2>
         <p class="footer-text">
-          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية، بينما تُرسل استمارة «فضاء الأولياء» عبر Google Forms إلى سجل الردود الخاص بالجمعية.
+          منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية؛ أما استمارات فضاء الأولياء ومتابعة الانشغالات واقتراح النشاطات فتُرسل عبر Google Forms إلى سجلات الجمعية الخاصة، ولا تُعرض ردودها للزوار.
         </p>
       </div>
       <div class="footer-actions">
