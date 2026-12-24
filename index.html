@@ -893,6 +893,24 @@
       gap: var(--space-sm);
     }
 
+    .axis-overview-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .axis-overview-list li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      font-weight: 600;
+    }
+    .axis-overview-note { margin-top: var(--space-md); }
+    .axis-overview-note a { color: var(--primary); font-weight: 700; }
+
     /* Mediation Flowchart */
     .mediation-steps {
       display: grid;
@@ -1170,10 +1188,6 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">التواصل المؤسساتي وبرامج المرافقة</div>
-          <h<section id="announcements" aria-labelledby="announcements-heading">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">التواصل المؤسساتي وبرامج المرافقة</div>
           <h2 id="announcements-heading">إعلانات وأنشطة الجمعية</h2>
           <p class="section-desc">
             تُنشر هنا الإعلانات الرسمية والمستجدات والأنشطة المعتمدة من جمعية أولياء التلاميذ، بعد التنسيق مع إدارة المدرسة عند الحاجة.
@@ -1184,7 +1198,10 @@
       <div class="card-grid" id="announcements-grid"></div>
     </section>
 
-    العملية لدور الجمعية في الطور الابتدائي</div>
+    <section id="axes" aria-labelledby="axes-heading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">الآلية العملية لدور الجمعية في الطور الابتدائي</div>
           <h2 id="axes-heading">المحاور الخمسة لمهام الجمعية وآلية الوساطة والتنسيق</h2>
           <p class="section-desc">
             تكتسب المدرسة الابتدائية خصوصية مزدوجة في التسيير: بيداغوجياً تحت وصاية وزارة التربية الوطنية، ومادياً وخدماتياً عبر البلدية؛ مما يجعل الجمعية حلقة وصل محورية.
@@ -1192,32 +1209,14 @@
         </div>
       </div>
 
-      <div class="axes-layout">
-        <div class="axis-tabs" role="tablist" aria-label="المحاور الخمسة لمهام الجمعية">
-          <button type="button" class="axis-btn is-active" data-axis-key="pedagogical" onclick="selectAxis('pedagogical')">
-            <span><span class="axis-num">01</span> المهام التربوية والبيداغوجية المرافقة</span>
-            <i data-lucide="chevron-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="axis-btn" data-axis-key="social" onclick="selectAxis('social')">
-            <span><span class="axis-num">02</span> المهام الاجتماعية والتضامنية</span>
-            <i data-lucide="chevron-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="axis-btn" data-axis-key="material" onclick="selectAxis('material')">
-            <span><span class="axis-num">03</span> المهام المادية واللوجستية والتنسيق مع البلدية</span>
-            <i data-lucide="chevron-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="axis-btn" data-axis-key="health_safety" onclick="selectAxis('health_safety')">
-            <span><span class="axis-num">04</span> المهام التوعوية والصحية والأمنية</span>
-            <i data-lucide="chevron-left" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="axis-btn" data-axis-key="mediation" onclick="selectAxis('mediation')">
-            <span><span class="axis-num">05</span> المهام التمثيلية والوساطة الإيجابية</span>
-            <i data-lucide="chevron-left" aria-hidden="true"></i>
-          </button>
-        </div>
-
-        <div class="panel-card" id="axis-detail-panel"></div>
-      </div>
+      <ol class="axis-overview-list" aria-label="المحاور الخمسة لمهام الجمعية">
+        <li><span class="axis-num">01</span><span>المهام التربوية والبيداغوجية المرافقة</span></li>
+        <li><span class="axis-num">02</span><span>المهام الاجتماعية والتضامنية</span></li>
+        <li><span class="axis-num">03</span><span>المهام المادية واللوجستية والتنسيق مع البلدية</span></li>
+        <li><span class="axis-num">04</span><span>المهام التوعوية والصحية والأمنية</span></li>
+        <li><span class="axis-num">05</span><span>المهام التمثيلية والوساطة الإيجابية</span></li>
+      </ol>
+      <p class="field-hint axis-overview-note">تجدون تعريف كل محور ومهامه بالتفصيل في <a href="mediation.html">صفحة المهام والوساطة</a>.</p>
 
       <div style="margin-top: var(--space-xl);">
         <h3 class="panel-title">مسار الوساطة والتنسيق المؤسساتي لحل مشاكل المدرسة</h3>

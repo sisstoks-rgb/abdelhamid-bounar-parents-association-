@@ -1,6 +1,6 @@
 // Vercel serverless endpoint: public, read-only published announcements.
 const AIRTABLE_BASE_ID = "appUBM1g7AHZqzB2N";
-const AIRTABLE_TABLE_ID = "tblk9kESj6ozlgzrA";
+const AIRTABLE_TABLE_ID = "tblk9eKSj6ozlgzrA";
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
@@ -10,6 +10,10 @@ module.exports = async function handler(req, res) {
 
   const token = process.env.AIRTABLE_API_TOKEN;
   if (!token) {
+    console.error("[announcements] configuration_error", JSON.stringify({
+      code: "AIRTABLE_API_TOKEN_MISSING",
+      deployment: process.env.VERCEL_URL || "unknown"
+    }));
     return res.status(503).json({ error: "Announcements service is not configured" });
   }
 
@@ -43,7 +47,22 @@ module.exports = async function handler(req, res) {
         headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
       });
       if (!upstream.ok) {
-        // Do not forward Airtable response bodies or credential-related details.
+        // Log only upstream status and Airtable's non-secret error classification.
+        // Never log the Authorization header, token, or full upstream response.
+        let upstreamErrorType = "unknown";
+        try {
+          const errorData = await upstream.clone().json();
+          if (errorData && errorData.error && typeof errorData.error.type === "string") {
+            upstreamErrorType = errorData.error.type.slice(0, 100);
+          }
+        } catch (_) {
+          upstreamErrorType = "unparseable_response";
+        }
+        console.error("[announcements] airtable_http_error", JSON.stringify({
+          status: upstream.status,
+          errorType: upstreamErrorType,
+          deployment: process.env.VERCEL_URL || "unknown"
+        }));
         return res.status(upstream.status === 429 ? 503 : 502).json({
           error: "Unable to load announcements"
         });
@@ -86,7 +105,11 @@ module.exports = async function handler(req, res) {
 
     res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     return res.status(200).json({ items });
-  } catch (_) {
+  } catch (error) {
+    console.error("[announcements] request_exception", JSON.stringify({
+      errorName: error && typeof error.name === "string" ? error.name.slice(0, 80) : "UnknownError",
+      deployment: process.env.VERCEL_URL || "unknown"
+    }));
     return res.status(502).json({ error: "Unable to load announcements" });
   }
 }
