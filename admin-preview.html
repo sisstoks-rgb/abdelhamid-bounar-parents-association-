@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#14213d">
+  <title>لوحة إدارة الجمعية — نسخة معاينة</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.6/dist/css/tabler.rtl.min.css">
+  <style>
+    :root{--navy:#14213d;--gold:#b08d57;--paper:#f5f2eb;--ink:#202938}
+    body{background:#f4f6fa;color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:18px 0}
+    .topbar .sub{color:#d9dfeb;font-size:.86rem}
+    .brand-mark{width:42px;height:42px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:#fff;font-weight:800}
+    .shell{max-width:1240px;margin:auto;padding:22px 18px 48px}
+    .preview-alert{border:1px solid #e5c982;background:#fff8e6;color:#604a1d;border-radius:12px;padding:14px 16px;line-height:1.8}
+    .section-title{font-weight:800;color:var(--navy)}
+    .stat-card{border:0;box-shadow:0 2px 12px #1d2b4410}
+    .stat-value{font-size:1.8rem;font-weight:800;color:var(--navy)}
+    .stat-label{color:#667085;font-size:.88rem}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .toolbar .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+    .btn-gold:hover{background:#997746;border-color:#997746;color:#fff}
+    .table thead th{background:#f8f7f3;color:#475467;white-space:nowrap}
+    .table td{vertical-align:middle}
+    .post-title{font-weight:700;color:var(--navy)}
+    .status-badge{display:inline-flex;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:700}
+    .status-published{background:#e6f5eb;color:#176b38}
+    .status-draft{background:#fff1d6;color:#8a5a00}
+    .status-archived{background:#edf0f4;color:#596579}
+    .category-badge{background:#edf1f8;color:#344563}
+    .actions{display:flex;gap:6px;flex-wrap:wrap}
+    .actions .btn{min-height:36px}
+    .editor-card{border:1px solid #e4e7ec;box-shadow:0 4px 20px #1d2b440c}
+    .form-label{font-weight:700}
+    .image-preview{width:100%;max-height:220px;object-fit:contain;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px}
+    .image-placeholder{min-height:90px;border:1px dashed #cbd5e1;border-radius:10px;display:grid;place-items:center;color:#667085;background:#f8fafc}
+    .hint{font-size:.82rem;color:#667085;line-height:1.7}
+    .footer-note{font-size:.82rem;color:#667085;line-height:1.8}
+    .mobile-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .mobile-nav a{color:var(--navy);text-decoration:none;background:#fff;border:1px solid #e4e7ec;border-radius:9px;padding:8px 12px;font-size:.86rem}
+    @media(max-width:700px){
+      .shell{padding:16px 12px 36px}
+      .topbar .container-xl{padding-inline:14px}
+      .table-wrap{overflow-x:auto}
+      .table{min-width:760px}
+      .toolbar{align-items:stretch}
+      .toolbar .filters{width:100%}
+      .toolbar .filters select{flex:1;min-width:135px}
+      .toolbar>.btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container-xl d-flex align-items-center gap-3">
+      <div class="brand-mark">APE</div>
+      <div>
+        <div class="fw-bold fs-2">لوحة إدارة الجمعية</div>
+        <div class="sub">جمعية أولياء التلاميذ — مدرسة عبد الحميد بونار الابتدائية</div>
+      </div>
+      <div class="ms-auto d-none d-md-block"><span class="badge bg-yellow-lt text-yellow">نسخة تجريبية</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="mobile-nav" aria-label="التنقل داخل لوحة المعاينة">
+      <a href="#dashboard">الرئيسية</a>
+      <a href="#posts">المنشورات</a>
+      <a href="#editor">محرر المنشورات</a>
+      <a href="./index.html">العودة إلى الموقع</a>
+    </nav>
+
+    <section class="preview-alert mb-4" role="status">
+      <strong>تنبيه مهم — معاينة فقط:</strong>
+      هذه لوحة تجريبية ببيانات اصطناعية. لا تتصل بـ Airtable، ولا تحفظ التعديلات، ولا ترفع الصور إلى أي خادم. جميع التغييرات تختفي عند تحديث الصفحة. لا تُدخل بيانات حقيقية أو معلومات تخص التلاميذ أو الأولياء.
+    </section>
+
+    <section id="dashboard" class="mb-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h1 class="section-title h2 mb-1">ملخص المنشورات</h1>
+          <div class="text-secondary">متابعة الإعلانات والأنشطة والمبادرات والأخبار</div>
+        </div>
+        <span class="badge bg-blue-lt text-blue">بيانات عرض تجريبية</span>
+      </div>
+      <div class="row row-cards">
+        <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="stat-label">كل المنشورات</div><div class="stat-value" id="stat-all">0</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="stat-label">منشورة</div><div class="stat-value" id="stat-published">0</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="stat-label">مسودات</div><div class="stat-value" id="stat-draft">0</div></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="stat-label">مؤرشفة</div><div class="stat-value" id="stat-archived">0</div></div></div></div>
+      </div>
+    </section>
+
+    <section id="posts" class="card mb-4">
+      <div class="card-header">
+        <div class="toolbar w-100">
+          <div>
+            <h2 class="card-title mb-0">إدارة المنشورات</h2>
+            <div class="text-secondary small">إنشاء وتعديل وتجربة حالات النشر والأرشفة</div>
+          </div>
+          <button class="btn btn-gold" id="new-post" type="button">＋ منشور جديد</button>
+          <div class="filters">
+            <select class="form-select" id="filter-status" aria-label="تصفية حسب الحالة">
+              <option value="all">كل الحالات</option><option value="Brouillon">مسودة</option><option value="Publié">منشور</option><option value="Archivé">مؤرشف</option>
+            </select>
+            <select class="form-select" id="filter-category" aria-label="تصفية حسب الفئة">
+              <option value="all">كل الفئات</option><option value="Annonce">إعلان</option><option value="Activité">نشاط</option><option value="Initiative">مبادرة</option><option value="Actualité">مستجد</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-vcenter card-table">
+          <thead><tr><th>العنوان</th><th>الفئة</th><th>الحالة</th><th>تاريخ النشر</th><th>الإجراءات</th></tr></thead>
+          <tbody id="posts-body"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty p-4" hidden>
+        <div class="empty-icon">▤</div><p class="empty-title">لا توجد منشورات مطابقة</p><p class="empty-subtitle text-secondary">غيّر خيارات التصفية أو أنشئ منشوراً تجريبياً.</p>
+      </div>
+    </section>
+
+    <section id="editor" class="card editor-card mb-4" hidden>
+      <div class="card-header"><h2 class="card-title mb-0" id="editor-heading">إنشاء منشور تجريبي</h2></div>
+      <div class="card-body">
+        <form id="post-form">
+          <div class="row g-3">
+            <div class="col-12 col-lg-8">
+              <label class="form-label" for="post-title">عنوان المنشور</label>
+              <input class="form-control" id="post-title" maxlength="120" required placeholder="مثال: إعلان عن نشاط ثقافي">
+            </div>
+            <div class="col-12 col-lg-4">
+              <label class="form-label" for="post-category">الفئة</label>
+              <select class="form-select" id="post-category" required>
+                <option value="Annonce">إعلان</option><option value="Activité">نشاط</option><option value="Initiative">مبادرة</option><option value="Actualité">مستجد</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="post-content">محتوى المنشور</label>
+              <textarea class="form-control" id="post-content" rows="4" maxlength="3000" required placeholder="اكتب نصاً عاماً لا يتضمن بيانات شخصية..."></textarea>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="post-status">حالة المنشور</label>
+              <select class="form-select" id="post-status"><option value="Brouillon">مسودة</option><option value="Publié">منشور</option><option value="Archivé">مؤرشف</option></select>
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="post-publication-date">تاريخ النشر</label>
+              <input class="form-control" id="post-publication-date" type="date">
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="post-event-date">تاريخ النشاط</label>
+              <input class="form-control" id="post-event-date" type="date">
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="post-location">المكان</label>
+              <input class="form-control" id="post-location" maxlength="120" placeholder="مثال: مدرسة عبد الحميد بونار">
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="post-photo">صورة توضيحية (معاينة محلية فقط)</label>
+              <input class="form-control" id="post-photo" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="hint mt-1">PNG أو JPG أو WebP، بحد أقصى 2 ميغابايت. لا يتم إرسال الصورة أو تخزينها.</div>
+            </div>
+            <div class="col-12"><div id="photo-box" class="image-placeholder">لم يتم اختيار صورة</div></div>
+          </div>
+          <div class="d-flex gap-2 flex-wrap mt-4">
+            <button class="btn btn-primary" type="submit">حفظ التغيير في المعاينة</button>
+            <button class="btn btn-outline-secondary" type="button" id="cancel-editor">إلغاء</button>
+          </div>
+          <p class="hint mt-3 mb-0">الحفظ هنا يغيّر حالة العرض داخل الصفحة فقط. الربط الحقيقي مع حقول Airtable ورفع المرفقات يحتاج إلى خدمة خلفية محمية ومصادقة إدارية معتمدة.</p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      هذه الصفحة منفصلة عن واجهة الزوار وموسومة لمحركات البحث بأنها غير مفهرسة. لا توجد بها جلسة دخول حقيقية ولا أي اتصال بقاعدة البيانات. لا تعتمدها لإدارة منشورات فعلية.
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      "use strict";
+      var categories={Annonce:"إعلان",Activité:"نشاط",Initiative:"مبادرة",Actualité:"مستجد"};
+      var statuses={Brouillon:"مسودة",Publié:"منشور",Archivé:"مؤرشف"};
+      var posts=[
+        {id:1,title:"إعلان تجريبي لاختبار لوحة الإدارة",category:"Annonce",status:"Publié",content:"هذا محتوى اصطناعي لاختبار عرض المنشورات وحالات النشر فقط.",publicationDate:"2026-12-27",eventDate:"",location:"أولاد بونار",photo:""},
+        {id:2,title:"اقتراح نشاط ثقافي تجريبي",category:"Activité",status:"Brouillon",content:"مسودة توضيحية لتجربة التعديل قبل النشر.",publicationDate:"",eventDate:"2027-01-15",location:"المدرسة",photo:""},
+        {id:3,title:"مبادرة تجريبية مؤرشفة",category:"Initiative",status:"Archivé",content:"عنصر اصطناعي لتجربة الأرشفة والتصفية.",publicationDate:"2026-11-10",eventDate:"",location:"",photo:""}
+      ];
+      var editingId=null;
+      var selectedPhoto="";
+      var body=document.getElementById("posts-body");
+      var formPanel=document.getElementById("editor");
+      var form=document.getElementById("post-form");
+      var photoBox=document.getElementById("photo-box");
+      var photoInput=document.getElementById("post-photo");
+      var toastTimer=null;
+
+      function el(tag,cls,txt){
+        var node=document.createElement(tag);
+        if(cls) node.className=cls;
+        if(txt!==undefined) node.textContent=txt;
+        return node;
+      }
+      function badgeStatus(status){
+        var cls=status==="Publié"?"status-published":status==="Brouillon"?"status-draft":"status-archived";
+        return el("span","status-badge "+cls,statuses[status]||status);
+      }
+      function showMessage(message){
+        var old=document.getElementById("preview-message");
+        if(old) old.remove();
+        var box=el("div","alert alert-success mt-3",message);
+        box.id="preview-message";
+        formPanel.parentNode.insertBefore(box,formPanel.nextSibling);
+        if(toastTimer) window.clearTimeout(toastTimer);
+        toastTimer=window.setTimeout(function(){box.remove();},3500);
+      }
+      function render(){
+        var statusFilter=document.getElementById("filter-status").value;
+        var categoryFilter=document.getElementById("filter-category").value;
+        var visible=posts.filter(function(p){
+          return (statusFilter==="all"||p.status===statusFilter)&&(categoryFilter==="all"||p.category===categoryFilter);
+        });
+        body.textContent="";
+        visible.forEach(function(p){
+          var tr=document.createElement("tr");
+          var titleCell=el("td");
+          titleCell.appendChild(el("div","post-title",p.title));
+          titleCell.appendChild(el("div","text-secondary small",p.location||"—"));
+          var catCell=el("td");catCell.appendChild(el("span","badge category-badge",categories[p.category]||p.category));
+          var statusCell=el("td");statusCell.appendChild(badgeStatus(p.status));
+          var dateCell=el("td", "text-secondary",p.publicationDate||"—");
+          var actionCell=el("td");var actions=el("div","actions");
+          var edit=el("button","btn btn-sm btn-outline-primary","تعديل");
+          edit.type="button";edit.addEventListener("click",function(){openEditor(p.id);});
+          var toggle=el("button","btn btn-sm btn-outline-success",p.status==="Publié"?"إلغاء النشر": "نشر");
+          toggle.type="button";toggle.disabled=p.status==="Archivé";
+          toggle.addEventListener("click",function(){p.status=p.status==="Publié"?"Brouillon":"Publié";render();showMessage("تم تغيير الحالة داخل المعاينة فقط؛ لم يُرسل أي طلب إلى Airtable.");});
+          var archive=el("button","btn btn-sm btn-outline-secondary","أرشفة");
+          archive.type="button";archive.disabled=p.status==="Archivé";
+          archive.addEventListener("click",function(){p.status="Archivé";render();showMessage("تمت الأرشفة داخل المعاينة فقط؛ لم يُحفظ أي تغيير خارجي.");});
+          actions.append(edit,toggle,archive);actionCell.appendChild(actions);
+          tr.append(titleCell,catCell,statusCell,dateCell,actionCell);body.appendChild(tr);
+        });
+        document.getElementById("empty-state").hidden=visible.length!==0;
+        document.getElementById("stat-all").textContent=String(posts.length);
+        document.getElementById("stat-published").textContent=String(posts.filter(function(p){return p.status==="Publié";}).length);
+        document.getElementById("stat-draft").textContent=String(posts.filter(function(p){return p.status==="Brouillon";}).length);
+        document.getElementById("stat-archived").textContent=String(posts.filter(function(p){return p.status==="Archivé";}).length);
+      }
+      function openEditor(id){
+        var p=posts.find(function(item){return item.id===id;});
+        editingId=p?p.id:null;
+        document.getElementById("editor-heading").textContent=p?"تعديل منشور تجريبي":"إنشاء منشور تجريبي";
+        document.getElementById("post-title").value=p?p.title:"";
+        document.getElementById("post-category").value=p?p.category:"Annonce";
+        document.getElementById("post-status").value=p?p.status:"Brouillon";
+        document.getElementById("post-content").value=p?p.content:"";
+        document.getElementById("post-publication-date").value=p?p.publicationDate:"";
+        document.getElementById("post-event-date").value=p?p.eventDate:"";
+        document.getElementById("post-location").value=p?p.location:"";
+        photoInput.value="";
+        selectedPhoto=p?p.photo:"";
+        renderPhoto();
+        formPanel.hidden=false;
+        formPanel.scrollIntoView({behavior:"smooth",block:"start"});
+      }
+      function renderPhoto(){
+        photoBox.textContent="";
+        if(selectedPhoto){
+          var img=document.createElement("img");img.src=selectedPhoto;img.alt="معاينة الصورة المختارة";img.className="image-preview";photoBox.className="";
+          photoBox.appendChild(img);
+        }else{
+          photoBox.className="image-placeholder";photoBox.textContent="لم يتم اختيار صورة";
+        }
+      }
+      document.getElementById("new-post").addEventListener("click",function(){openEditor(null);});
+      document.getElementById("cancel-editor").addEventListener("click",function(){formPanel.hidden=true;});
+      document.getElementById("filter-status").addEventListener("change",render);
+      document.getElementById("filter-category").addEventListener("change",render);
+      photoInput.addEventListener("change",function(){
+        var file=photoInput.files&&photoInput.files[0];
+        if(!file){selectedPhoto="";renderPhoto();return;}
+        if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>2*1024*1024){
+          photoInput.value="";selectedPhoto="";renderPhoto();
+          showMessage("الصورة غير مقبولة في هذه المعاينة: اختر PNG أو JPG أو WebP بحجم لا يتجاوز 2 ميغابايت.");
+          return;
+        }
+        var reader=new FileReader();
+        reader.onload=function(){selectedPhoto=String(reader.result||"");renderPhoto();};
+        reader.onerror=function(){showMessage("تعذر عرض الصورة المختارة محلياً.");};
+        reader.readAsDataURL(file);
+      });
+      form.addEventListener("submit",function(event){
+        event.preventDefault();
+        var title=document.getElementById("post-title").value.trim();
+        var content=document.getElementById("post-content").value.trim();
+        if(!title||!content){showMessage("يرجى إدخال العنوان والمحتوى.");return;}
+        var values={
+          title:title,category:document.getElementById("post-category").value,
+          status:document.getElementById("post-status").value,content:content,
+          publicationDate:document.getElementById("post-publication-date").value,
+          eventDate:document.getElementById("post-event-date").value,
+          location:document.getElementById("post-location").value.trim(),photo:selectedPhoto
+        };
+        if(editingId!==null){
+          var target=posts.find(function(p){return p.id===editingId;});
+          if(target) Object.assign(target,values);
+        }else{
+          values.id=Date.now();posts.unshift(values);
+        }
+        render();formPanel.hidden=true;
+        showMessage("تم تحديث العرض التجريبي بنجاح. تذكير: لم تُحفظ البيانات ولم تُرفع الصورة.");
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
