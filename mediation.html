@@ -1084,8 +1084,8 @@
 </head>
 <body data-page="mediation">
   <div role="status" aria-live="polite" style="margin:0;padding:12px 18px;background:#fff2cc;color:#4b3710;border-bottom:2px solid #b08d57;text-align:center;font-family:'Noto Sans Arabic',sans-serif;font-size:14px;line-height:1.8">
-    <strong>نسخة تجريبية للعرض فقط:</strong> لا توجد سجلات أو إعلانات معتمدة في هذه النسخة. أدوات التفاعل الداخلية تجريبية ولا تحفظ الطلبات. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms، وتُحفظ الردود في سجلات الجمعية الخاصة ولا تُعرض للزوار. <strong>يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية.</strong>
-    <div style="margin-top:6px;font-size:12px">ملاحظة الخصوصية: تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. لا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
+    <strong>نسخة تجريبية للعرض فقط:</strong> لا تُستخدم هذه النسخة لاستقبال بيانات حقيقية أو معالجة شكاوى فعلية. تُعرض للزوار الإعلانات والأنشطة التي تعتمدها الجمعية وتنشرها عبر نظام النشر المخصص. أما استمارات «فضاء الأولياء» و«متابعة الانشغالات» و«اقتراح النشاطات» فتُفتح عبر Google Forms. لا تُعرض ردود هذه الاستمارات ضمن صفحات الموقع. يرجى عدم إدخال أسماء التلاميذ أو معلوماتهم الشخصية أو أي بيانات حساسة.
+    <div style="margin-top:6px;font-size:12px"><strong>ملاحظة الخصوصية:</strong> تُحمّل الصفحة خطوطاً من Google Fonts وأيقونات من unpkg؛ وقد يتلقى مزودو هذه الموارد بيانات اتصال تقنية مثل عنوان IP عند تحميلها. ولا تُرسل نماذج الموقع محتواها إلى هذين المزودين.</div>
   </div>
 
 
@@ -1208,17 +1208,7 @@
           منصة تفاعلية مصمّمة لتيسير التواصل والتنسيق التشاركي ضمن الجماعة التربوية. المراجع المستعملة: الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية (JORADP — الأعداد 04/2008، 02/2012، 51/2016، 02/2018، 68/2022)، النشرة الرسمية للتربية الوطنية (القرار 65 لسنة 2018)، وبوابة وزارة الداخلية والجماعات المحلية. لا يحتوي الموقع على سجلات أو إعلانات معتمدة. أدوات التفاعل الداخلية تجريبية؛ أما استمارات فضاء الأولياء ومتابعة الانشغالات واقتراح النشاطات فتُرسل عبر Google Forms إلى سجلات الجمعية الخاصة، ولا تُعرض ردودها للزوار.
         </p>
       </div>
-      <div class="footer-actions">
-        <button type="button" class="btn btn-secondary" onclick="exportIssuesCsv()">
-          <i data-lucide="download" aria-hidden="true"></i>
-          <span>تنزيل قالب CSV فارغ (تجريبي)</span>
-        </button>
-        <p class="footer-text" id="export-demo-note" role="status" aria-live="polite">ينزّل هذا الزر قالب CSV فارغاً بعناوين أعمدة فقط؛ لا يتضمن سجلات أو بيانات تجريبية أو حقيقية.</p>
-        <button type="button" class="btn btn-subtle" id="reset-state-btn" onclick="resetPortalState(this)">
-          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
-          <span>إعادة ضبط العرض التجريبي</span>
-        </button>
-      </div>
+
     </div>
   </footer>
 
@@ -1226,7 +1216,6 @@
   <script>
     // --- Grounded Default Data (Backtick literals for safety) ---
     // No sample records: the public portal starts with empty demo lists.
-    const DEFAULT_ISSUES = [];
     const DEFAULT_ANNOUNCEMENTS = [];
 
     const AXES_DATA = {
@@ -1399,7 +1388,6 @@
 
     // --- Mutable Application State ---
     let appState = {
-      issues: JSON.parse(JSON.stringify(DEFAULT_ISSUES)),
       announcements: JSON.parse(JSON.stringify(DEFAULT_ANNOUNCEMENTS)),
       activeAxis: `pedagogical`,
       activeAnnouncementFilter: `all`,
@@ -1416,307 +1404,13 @@
         .replace(/'/g, `&#39;`);
     }
 
-    // Demo mode: changes remain in memory for this page session only.
-    async function persistState() {
-      return;
-    }
-
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === `function`) {
         window.lucide.createIcons();
       }
     }
 
-    // --- KPI & Chart Rendering ---
-    function renderKpisAndChart() {
-      const total = appState.issues.length;
-      const coordinating = appState.issues.filter(function(i) { return i.status === `قيد التنسيق`; }).length;
-      const resolved = appState.issues.filter(function(i) { return i.status === `تم الحل`; }).length;
-      const totalVotes = appState.issues.reduce(function(acc, i) { return acc + (i.votes || 0); }, 0);
-      const totalVolunteers = appState.announcements.reduce(function(acc, a) { return acc + (a.volunteers || 0); }, 0);
-
-      const elTotal = document.getElementById(`kpi-total`);
-      const elCoord = document.getElementById(`kpi-coordinating`);
-      const elResolved = document.getElementById(`kpi-resolved`);
-      const elAct = document.getElementById(`kpi-activities`);
-      const elVotesSub = document.getElementById(`kpi-votes-sub`);
-      const elRateSub = document.getElementById(`kpi-rate-sub`);
-      const elVolSub = document.getElementById(`kpi-volunteers-sub`);
-
-      if (elTotal) elTotal.textContent = String(total);
-      if (elCoord) elCoord.textContent = String(coordinating);
-      if (elResolved) elResolved.textContent = String(resolved);
-      if (elAct) elAct.textContent = String(appState.announcements.length);
-      if (elVotesSub) elVotesSub.textContent = `${totalVotes} تأييد افتراضي في المحاكاة التجريبية`;
-      if (elRateSub) {
-        const pct = total > 0 ? Math.round((resolved / total) * 100) : 0;
-        elRateSub.textContent = `${pct}% معالجة افتراضية في المحاكاة التجريبية`;
-      }
-      if (elVolSub) elVolSub.textContent = `${totalVolunteers} مشاركة افتراضية في المحاكاة التجريبية`;
-
-      // Render Axis Distribution Chart
-      const chartEl = document.getElementById(`axes-chart`);
-      if (!chartEl) return;
-
-      const axisOrder = [
-        { key: `material`, label: `المادي واللوجستي` },
-        { key: `health_safety`, label: `الصحي والأمني` },
-        { key: `social`, label: `الاجتماعي والتضامني` },
-        { key: `pedagogical`, label: `التربوي المرافق` },
-        { key: `mediation`, label: `التمثيل والوساطة` }
-      ];
-
-      const maxCount = Math.max(
-        1,
-        ...axisOrder.map(function(ax) {
-          return appState.issues.filter(function(i) { return i.axis === ax.key; }).length;
-        })
-      );
-
-      chartEl.innerHTML = axisOrder.map(function(ax) {
-        const items = appState.issues.filter(function(i) { return i.axis === ax.key; });
-        const count = items.length;
-        const cResolved = items.filter(function(i) { return i.status === `تم الحل`; }).length;
-        const cCoord = items.filter(function(i) { return i.status === `قيد التنسيق`; }).length;
-        const cReview = items.filter(function(i) { return i.status === `قيد الدراسة`; }).length;
-
-        const wResolved = (cResolved / maxCount) * 100;
-        const wCoord = (cCoord / maxCount) * 100;
-        const wReview = (cReview / maxCount) * 100;
-
-        return `
-          <div class="bar-row">
-            <div class="bar-label" title="${escapeHtml(ax.label)}">${escapeHtml(ax.label)}</div>
-            <div class="bar-track" aria-hidden="true">
-              <div class="bar-seg-resolved" style="width: ${wResolved}%;"></div>
-              <div class="bar-seg-coord" style="width: ${wCoord}%;"></div>
-              <div class="bar-seg-review" style="width: ${wReview}%;"></div>
-            </div>
-            <div class="bar-count">${count}</div>
-          </div>
-        `;
-      }).join(``);
-    }
-
-    // --- Issues List & Filtering ---
-    function applyIssueFilters() {
-      const container = document.getElementById(`issues-container`);
-      if (!container) return;
-
-      const searchEl = document.getElementById(`filter-search`);
-      const axisEl = document.getElementById(`filter-axis`);
-      const authEl = document.getElementById(`filter-authority`);
-      const statusEl = document.getElementById(`filter-status`);
-
-      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
-      const axisVal = axisEl ? axisEl.value : `all`;
-      const authVal = authEl ? authEl.value : `all`;
-      const statusVal = statusEl ? statusEl.value : `all`;
-
-      const filtered = appState.issues.filter(function(item) {
-        if (axisVal !== `all` && item.axis !== axisVal) return false;
-        if (authVal !== `all` && item.authority !== authVal) return false;
-        if (statusVal !== `all` && item.status !== statusVal) return false;
-        if (query) {
-          const hay = `${item.title} ${item.details} ${item.authority} ${item.axisLabel} ${item.scope}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      if (filtered.length === 0) {
-        const hasActiveFilters = query || axisVal !== `all` || authVal !== `all` || statusVal !== `all`;
-        const emptyTitle = hasActiveFilters
-          ? `لا توجد نتائج مطابقة لمعايير البحث والتصفية الحالية.`
-          : `لا توجد قضايا مسجّلة حالياً.`;
-        container.innerHTML = `
-          <div class="empty-state">
-            <p><strong>${emptyTitle}</strong></p>
-            <p>ستظهر القضايا الحقيقية هنا فقط بعد إنشاء قناة رسمية وآمنة واعتماد إجراءات المراجعة والنشر.</p>
-            <button type="button" class="btn btn-secondary" onclick="clearIssueFilters()">عرض القسم</button>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(function(item) {
-        const statusClass = item.status === `تم الحل` ? `is-resolved` : (item.status === `قيد التنسيق` ? `is-coordinating` : ``);
-        const tagStatusClass = item.status === `تم الحل` ? `is-green` : (item.status === `قيد التنسيق` ? `is-warn` : `is-navy`);
-        const nextStatusLabel = item.status === `قيد الدراسة` ? `نقل إلى التنسيق` : (item.status === `قيد التنسيق` ? `تأكيد المعالجة` : `إعادة للمتابعة`);
-
-        return `
-          <div class="issue-wrapper">
-            <article class="issue-item ${statusClass}">
-              <div class="issue-top">
-                <div class="tag-row">
-                  <span class="stamp-tag">${escapeHtml(item.axisLabel)}</span>
-                  <span class="stamp-tag ${tagStatusClass}">${escapeHtml(item.status)}</span>
-                  <span class="stamp-tag is-navy">${escapeHtml(item.authority)}</span>
-                </div>
-                <span class="issue-date"><bdi dir="ltr">${escapeHtml(item.id)}</bdi> · <bdi dir="ltr">${escapeHtml(item.date)}</bdi></span>
-              </div>
-              <h4 class="issue-title">${escapeHtml(item.title)}</h4>
-              <p class="issue-body">${escapeHtml(item.details)}</p>
-              <div class="issue-mediation-note">
-                <div>
-                  <strong>مسار الوساطة والتنسيق (${escapeHtml(item.scope)}):</strong> ${escapeHtml(item.mediationNote)}
-                </div>
-                <div class="issue-actions">
-                  <button type="button" class="vote-btn ${item.votedByUser ? `is-voted` : ``}" data-issue-action="vote" data-issue-id="${escapeHtml(item.id)}">
-                    <i data-lucide="thumbs-up" aria-hidden="true" style="width:15px;height:15px;"></i>
-                    <span>تأييد الأولياء (${item.votes || 0})</span>
-                  </button>
-                  <button type="button" class="vote-btn" data-issue-action="status" data-issue-id="${escapeHtml(item.id)}">
-                    <i data-lucide="refresh-cw" aria-hidden="true" style="width:14px;height:14px;"></i>
-                    <span>${nextStatusLabel}</span>
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-        `;
-      }).join(``);
-
-      refreshIcons();
-    }
-
-    function clearIssueFilters() {
-      const s = document.getElementById(`filter-search`);
-      const a = document.getElementById(`filter-axis`);
-      const au = document.getElementById(`filter-authority`);
-      const st = document.getElementById(`filter-status`);
-      if (s) s.value = ``;
-      if (a) a.value = `all`;
-      if (au) au.value = `all`;
-      if (st) st.value = `all`;
-      applyIssueFilters();
-    }
-
-    async function toggleIssueVote(id) {
-      const item = appState.issues.find(function(i) { return i.id === id; });
-      if (!item) return;
-      if (item.votedByUser) {
-        item.votes = Math.max(0, (item.votes || 1) - 1);
-        item.votedByUser = false;
-      } else {
-        item.votes = (item.votes || 0) + 1;
-        item.votedByUser = true;
-      }
-      renderKpisAndChart();
-      applyIssueFilters();
-      await persistState();
-    }
-
-    async function cycleIssueStatus(id) {
-      const item = appState.issues.find(function(i) { return i.id === id; });
-      if (!item) return;
-      if (item.status === `قيد الدراسة`) {
-        item.status = `قيد التنسيق`;
-        item.mediationNote = `محاكاة انتقال الحالة إلى «قيد التنسيق»؛ لم تتم إحالة فعلية إلى ${item.authority}.`;
-      } else if (item.status === `قيد التنسيق`) {
-        item.status = `تم الحل`;
-        item.mediationNote = `محاكاة انتقال الحالة إلى «تم الحل»؛ لم تحدث معالجة أو مراسلة فعلية مع ${item.authority}.`;
-      } else {
-        item.status = `قيد الدراسة`;
-        item.mediationNote = `محاكاة إعادة الحالة إلى «قيد الدراسة»؛ لا يوجد ملف حقيقي لدى المكتب التنفيذي.`;
-      }
-      renderKpisAndChart();
-      applyIssueFilters();
-      await persistState();
-    }
-
-    // --- Live Mandate & Scope Router on Submission Form ---
-    function evaluateKeywordBoundary(text) {
-      const normalizeArabic = function(value) {
-        return String(value || ``).toLowerCase()
-          .replace(/[أإآ]/g, `ا`)
-          .replace(/ى/g, `ي`)
-          .replace(/ـ/g, ``)
-          .replace(/[\u064B-\u065F\u0670]/g, ``);
-      };
-      const t = normalizeArabic(text);
-      if (!t) return null;
-      const forbiddenGroups = [
-        {
-          keywords: [`التدخل في المناهج`, `تغيير المنهاج`, `فرض منهج`, `تغيير طريقة التدريس`, `تقييم التلاميذ`, `تحديد العلامات`],
-          reason: `يبدو أن النص يتضمن تدخلاً في الشأن البيداغوجي (المناهج أو التقييم أو طرق التدريس)، وهو أمر يخرج عن اختصاص الجمعية.`,
-          channel: `يُنصح بحصر الطلب في متابعة التحصيل والمرافقة التحفيزية أو طلب لقاء ودي مع الإدارة.`
-        },
-        {
-          keywords: [`تعيين أستاذ`, `تحويل أستاذ`, `تغيير أستاذ`, `توزيع التلاميذ`, `تغيير القسم`, `تغيير المدير`],
-          reason: `توزيع التلاميذ على الأقسام وتعيين الموظفين أو تحويلهم من الصلاحيات الحصرية لمدير المدرسة ومديرية التربية.`,
-          channel: `يرجى توجيه الطلبات الإدارية الفردية مباشرة إلى إدارة المدرسة، أو حصر المطلب في معالجة الاكتظاظ العام.`
-        },
-        {
-          keywords: [`نشاط حزبي`, `حملة حزبية`, `دعاية سياسية`, `حملة انتخابية`, `نشاط تجاري`, `بيع وشراء`],
-          reason: `تمنع المادة 16 من القانون 08-04 النشاط السياسي أو الحزبي داخل مؤسسات التعليم العمومية والخاصة.`,
-          channel: `يُشترط أن يخدم الطلب المصلحة التربوية والاجتماعية للتلميذ حصراً.`
-        }
-      ];
-      for (let i = 0; i < forbiddenGroups.length; i++) {
-        const g = forbiddenGroups[i];
-        if (g.keywords.some(function(k) { return t.includes(normalizeArabic(k)); })) {
-          return g;
-        }
-      }
-      return null;
-    }
-
-    function updateMandateRouter() {
-      const catEl = document.getElementById(`issue-category`);
-      const titleEl = document.getElementById(`issue-title`);
-      const detailsEl = document.getElementById(`issue-details`);
-      const box = document.getElementById(`mandate-router-box`);
-      const verdictEl = document.getElementById(`router-verdict`);
-      const authEl = document.getElementById(`router-authority`);
-      const legalEl = document.getElementById(`router-legal`);
-      const submitBtn = document.getElementById(`submit-issue-btn`);
-
-      if (!catEl || !box || !verdictEl || !authEl || !legalEl) return;
-
-      const meta = CATEGORY_META[catEl.value];
-      const textHit = evaluateKeywordBoundary(`${titleEl ? titleEl.value : ``} ${detailsEl ? detailsEl.value : ``}`);
-
-      if (meta && !meta.allowed) {
-        box.className = `router-box is-blocked`;
-        verdictEl.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>تنبيه: هذا الموضوع يخرج عن صلاحيات الجمعية</span>`;
-        authEl.textContent = meta.reason;
-        legalEl.textContent = `التوجيه البديل: ${meta.channel}`;
-        if (submitBtn) submitBtn.disabled = true;
-      } else if (textHit) {
-        box.className = `router-box`;
-        verdictEl.innerHTML = `<i data-lucide="info" aria-hidden="true"></i><span>تنبيه إرشادي فقط — لا يمنع الإرسال التجريبي</span>`;
-        authEl.textContent = textHit.reason;
-        legalEl.textContent = `ملاحظة: ${textHit.channel}`;
-        if (submitBtn) submitBtn.disabled = false;
-      } else if (meta) {
-        box.className = `router-box is-allowed`;
-        verdictEl.innerHTML = `<i data-lucide="check-circle-2" aria-hidden="true"></i><span>ضمن صلاحيات الجمعية — قابل للمتابعة والتنسيق</span>`;
-        authEl.textContent = `الجهة المعنية بالتنسيق: ${meta.authority}`;
-        legalEl.textContent = `السند التنظيمي: ${meta.legal}`;
-        if (submitBtn) submitBtn.disabled = false;
-      }
-      refreshIcons();
-    }
-
-    async function handleIssueSubmit(event) {
-      event.preventDefault();
-      const feedbackEl = document.getElementById(`issue-form-feedback`);
-      if (!feedbackEl) return;
-      feedbackEl.className = `form-feedback is-visible is-error`;
-      feedbackEl.textContent = `النموذج غير مفعّل في هذه النسخة التجريبية؛ لم تُنشأ شكوى أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
-    }
-
     // --- Announcements & Activities ---
-    function toggleAnnouncementComposer() {
-      const drawer = document.getElementById(`announcement-composer`);
-      const label = document.getElementById(`composer-toggle-label`);
-      if (!drawer) return;
-      const willOpen = !drawer.classList.contains(`is-open`);
-      drawer.classList.toggle(`is-open`, willOpen);
-      if (label) label.textContent = willOpen ? `إغلاق نموذج النشر` : `إضافة إعلان أو نشاط`;
-    }
-
     function setAnnouncementFilter(filterVal) {
       appState.activeAnnouncementFilter = filterVal;
       const buttons = document.querySelectorAll(`[data-ann-filter]`);
@@ -1793,7 +1487,7 @@
       try {
         const response = await fetch(`/api/announcements`, {
           method: `GET`,
-          headers: { `Accept`: `application/json` },
+          headers: { Accept: "application/json" },
           cache: `no-store`,
           signal: controller.signal
         });
@@ -1801,10 +1495,10 @@
 
         const payload = await response.json();
         const categoryLabels = {
-          `Annonce`: `إعلان`,
-          `Activité`: `نشاط`,
-          `Initiative`: `مبادرة`,
-          `Actualité`: `مستجد`
+          Annonce: `إعلان`,
+          Activité: `نشاط`,
+          Initiative: `مبادرة`,
+          Actualité: `مستجد`
         };
         appState.announcements = (Array.isArray(payload.items) ? payload.items : [])
           .filter(function(item) { return item.status === `Publié`; })
@@ -1839,29 +1533,6 @@
       renderAnnouncements();
     }
 
-    async function toggleActivityJoin(id) {
-      const item = appState.announcements.find(function(a) { return a.id === id; });
-      if (!item) return;
-      if (item.joinedByUser) {
-        item.volunteers = Math.max(0, (item.volunteers || 1) - 1);
-        item.joinedByUser = false;
-      } else {
-        item.volunteers = (item.volunteers || 0) + 1;
-        item.joinedByUser = true;
-      }
-      renderKpisAndChart();
-      renderAnnouncements();
-      await persistState();
-    }
-
-    function handleAnnouncementSubmit(event) {
-      event.preventDefault();
-      const feedbackEl = document.getElementById(`ann-feedback`);
-      if (!feedbackEl) return;
-      feedbackEl.className = `form-feedback is-visible is-error`;
-      feedbackEl.textContent = `نموذج الإعلانات غير مفعّل في هذه النسخة التجريبية؛ لم يُنشأ إعلان أو سجل ولم تُرسل أو تُحفظ أي بيانات.`;
-    }
-
     // --- 5 Axes Explorer ---
     function selectAxis(axisKey) {
       appState.activeAxis = axisKey;
@@ -1883,12 +1554,7 @@
         <h3 class="panel-title">${escapeHtml(data.title)}</h3>
         <p class="panel-subtitle">${escapeHtml(data.summary)}</p>
         <ul class="axis-detail-list">${listHtml}</ul>
-        <div class="chip-group">
-          <a href="parents.html?axis=${encodeURIComponent(axisKey)}#issues-platform" class="btn btn-secondary">
-            <i data-lucide="filter" aria-hidden="true"></i>
-            <span>عرض القضايا المسجّلة في هذا المحور</span>
-          </a>
-        </div>
+
       `;
       refreshIcons();
     }
@@ -1920,62 +1586,7 @@
       `;
     }
 
-    // --- Empty CSV Template Export & Safe Two-Step Reset ---
-    function exportIssuesCsv() {
-      // Export a header-only template: never include in-memory demo entries.
-      const header = [`الرقم`, `المحور`, `العنوان`, `النطاق`, `جهة التنسيق`, `الحالة`, `التاريخ`, `عدد التأييدات`];
-      const escapeCsv = function(value) {
-        return `"${String(value ?? ``).replace(/"/g, `""`)}"`;
-      };
-      const csvContent = `\\uFEFF` + header.map(escapeCsv).join(`,`);
-      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement(`a`);
-      link.href = url;
-      link.download = `abdelhamid-bounar-empty-demo-template.csv`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      const note = document.getElementById(`export-demo-note`);
-      if (note) note.textContent = `تم تنزيل قالب CSV فارغ بعناوين أعمدة فقط؛ لا يحتوي على أي سجلات أو بيانات.`;
-    }
-
-    async function resetPortalState(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>اضغط مرة أخرى لتأكيد الاستعادة</span>`;
-        refreshIcons();
-        setTimeout(function() {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>استعادة البيانات الافتراضية</span>`;
-            refreshIcons();
-          }
-        }, 4500);
-        return;
-      }
-
-      btn.dataset.armed = `false`;
-      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>استعادة البيانات الافتراضية</span>`;
-
-      appState = {
-        issues: JSON.parse(JSON.stringify(DEFAULT_ISSUES)),
-        announcements: JSON.parse(JSON.stringify(DEFAULT_ANNOUNCEMENTS)),
-        activeAxis: `pedagogical`,
-        activeAnnouncementFilter: `all`,
-        activeScenarioId: `sc-1`
-      };
-
-      renderAll();
-      await persistState();
-    }
-
     function renderAll() {
-      updateMandateRouter();
-      renderKpisAndChart();
-      applyIssueFilters();
       setAnnouncementFilter(appState.activeAnnouncementFilter || `all`);
       selectAxis(appState.activeAxis || `pedagogical`);
       selectScenario(appState.activeScenarioId || `sc-1`);
@@ -2005,18 +1616,6 @@
       document.addEventListener("click", function(event) {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
-        const issueButton = target.closest("[data-issue-action][data-issue-id]");
-        if (issueButton) {
-          const id = issueButton.dataset.issueId;
-          if (issueButton.dataset.issueAction === "vote") toggleIssueVote(id);
-          else if (issueButton.dataset.issueAction === "status") cycleIssueStatus(id);
-          return;
-        }
-        const activityButton = target.closest("[data-activity-action][data-activity-id]");
-        if (activityButton && activityButton.dataset.activityAction === "toggle") {
-          toggleActivityJoin(activityButton.dataset.activityId);
-          return;
-        }
         const scenarioButton = target.closest("[data-scenario-id]");
         if (scenarioButton) {
           selectScenario(scenarioButton.dataset.scenarioId);
