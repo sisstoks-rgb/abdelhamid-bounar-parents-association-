@@ -97,8 +97,8 @@
     </nav>
 
     <section class="preview-alert mb-4" role="status">
-      <strong>تنبيه مهم — معاينة فقط:</strong>
-      هذه لوحة تجريبية ببيانات اصطناعية. لا تتصل بـ Airtable، ولا تحفظ التعديلات، ولا ترفع الصور إلى أي خادم. جميع التغييرات تختفي عند تحديث الصفحة. لا تُدخل بيانات حقيقية أو معلومات تخص التلاميذ أو الأولياء.
+      <strong>تنبيه أمني:</strong>
+      هذه لوحة إدارة خاصة تتطلب جلسة دخول صالحة. تتصل بواجهة خلفية محمية لإدارة المنشورات في Airtable. لا تُدخل بيانات شخصية تخص التلاميذ أو الأولياء، ولا تنشر صورهم أو معلوماتهم الخاصة.
     </section>
 
     <section id="dashboard" class="mb-4">
@@ -122,7 +122,7 @@
         <div class="toolbar w-100">
           <div>
             <h2 class="card-title mb-0">إدارة المنشورات</h2>
-            <div class="text-secondary small">إنشاء وتعديل وتجربة حالات النشر والأرشفة</div>
+            <div class="text-secondary small">إدارة المنشورات المحفوظة في Airtable</div>
           </div>
           <button class="btn btn-gold" id="new-post" type="button">＋ منشور جديد</button>
           <div class="filters">
@@ -181,18 +181,13 @@
               <label class="form-label" for="post-location">المكان</label>
               <input class="form-control" id="post-location" maxlength="120" placeholder="مثال: مدرسة عبد الحميد بونار">
             </div>
-            <div class="col-12 col-md-6">
-              <label class="form-label" for="post-photo">صورة توضيحية (معاينة محلية فقط)</label>
-              <input class="form-control" id="post-photo" type="file" accept="image/png,image/jpeg,image/webp">
-              <div class="hint mt-1">PNG أو JPG أو WebP، بحد أقصى 2 ميغابايت. لا يتم إرسال الصورة أو تخزينها.</div>
-            </div>
-            <div class="col-12"><div id="photo-box" class="image-placeholder">لم يتم اختيار صورة</div></div>
+            <div class="col-12"><p class="hint mb-0">لا يدعم هذا الإصدار رفع الصور؛ استخدم نصوصاً ومعلومات عامة فقط.</p></div>
           </div>
           <div class="d-flex gap-2 flex-wrap mt-4">
             <button class="btn btn-primary" type="submit">حفظ التغيير في المعاينة</button>
             <button class="btn btn-outline-secondary" type="button" id="cancel-editor">إلغاء</button>
           </div>
-          <p class="hint mt-3 mb-0">الحفظ هنا يغيّر حالة العرض داخل الصفحة فقط. الربط الحقيقي مع حقول Airtable ورفع المرفقات يحتاج إلى خدمة خلفية محمية ومصادقة إدارية معتمدة.</p>
+          <p class="hint mt-3 mb-0">سيتم إرسال المنشور إلى خدمة الإدارة المحمية وحفظه في Airtable بعد التحقق من الجلسة والحقول.</p>
         </form>
       </div>
     </section>
@@ -208,18 +203,11 @@
       "use strict";
       var categories={Annonce:"إعلان",Activité:"نشاط",Initiative:"مبادرة",Actualité:"مستجد"};
       var statuses={Brouillon:"مسودة",Publié:"منشور",Archivé:"مؤرشف"};
-      var posts=[
-        {id:1,title:"إعلان تجريبي لاختبار لوحة الإدارة",category:"Annonce",status:"Publié",content:"هذا محتوى اصطناعي لاختبار عرض المنشورات وحالات النشر فقط.",publicationDate:"2026-12-27",eventDate:"",location:"أولاد بونار",photo:""},
-        {id:2,title:"اقتراح نشاط ثقافي تجريبي",category:"Activité",status:"Brouillon",content:"مسودة توضيحية لتجربة التعديل قبل النشر.",publicationDate:"",eventDate:"2027-01-15",location:"المدرسة",photo:""},
-        {id:3,title:"مبادرة تجريبية مؤرشفة",category:"Initiative",status:"Archivé",content:"عنصر اصطناعي لتجربة الأرشفة والتصفية.",publicationDate:"2026-11-10",eventDate:"",location:"",photo:""}
-      ];
+      var posts=[];
       var editingId=null;
-      var selectedPhoto="";
       var body=document.getElementById("posts-body");
       var formPanel=document.getElementById("editor");
       var form=document.getElementById("post-form");
-      var photoBox=document.getElementById("photo-box");
-      var photoInput=document.getElementById("post-photo");
       var toastTimer=null;
 
       var loginPanel=document.getElementById("login-panel");
@@ -247,6 +235,7 @@
         adminApp.hidden=false;
         loginMessage.textContent="";
         passwordInput.value="";
+        loadPosts();
       }
 
       function checkSession(){
@@ -457,10 +446,10 @@
           edit.type="button";edit.addEventListener("click",function(){openEditor(p.id);});
           var toggle=el("button","btn btn-sm btn-outline-success",p.status==="Publié"?"إلغاء النشر": "نشر");
           toggle.type="button";toggle.disabled=p.status==="Archivé";
-          toggle.addEventListener("click",function(){p.status=p.status==="Publié"?"Brouillon":"Publié";render();showMessage("تم تغيير الحالة داخل المعاينة فقط؛ لم يُرسل أي طلب إلى Airtable.");});
+          toggle.addEventListener("click",function(){saveStatus(p,p.status==="Publié"?"Brouillon":"Publié");});
           var archive=el("button","btn btn-sm btn-outline-secondary","أرشفة");
           archive.type="button";archive.disabled=p.status==="Archivé";
-          archive.addEventListener("click",function(){p.status="Archivé";render();showMessage("تمت الأرشفة داخل المعاينة فقط؛ لم يُحفظ أي تغيير خارجي.");});
+          archive.addEventListener("click",function(){saveStatus(p,"Archivé");});
           actions.append(edit,toggle,archive);actionCell.appendChild(actions);
           tr.append(titleCell,catCell,statusCell,dateCell,actionCell);body.appendChild(tr);
         });
@@ -481,58 +470,116 @@
         document.getElementById("post-publication-date").value=p?p.publicationDate:"";
         document.getElementById("post-event-date").value=p?p.eventDate:"";
         document.getElementById("post-location").value=p?p.location:"";
-        photoInput.value="";
-        selectedPhoto=p?p.photo:"";
-        renderPhoto();
         formPanel.hidden=false;
         formPanel.scrollIntoView({behavior:"smooth",block:"start"});
-      }
-      function renderPhoto(){
-        photoBox.textContent="";
-        if(selectedPhoto){
-          var img=document.createElement("img");img.src=selectedPhoto;img.alt="معاينة الصورة المختارة";img.className="image-preview";photoBox.className="";
-          photoBox.appendChild(img);
-        }else{
-          photoBox.className="image-placeholder";photoBox.textContent="لم يتم اختيار صورة";
-        }
       }
       document.getElementById("new-post").addEventListener("click",function(){openEditor(null);});
       document.getElementById("cancel-editor").addEventListener("click",function(){formPanel.hidden=true;});
       document.getElementById("filter-status").addEventListener("change",render);
       document.getElementById("filter-category").addEventListener("change",render);
-      photoInput.addEventListener("change",function(){
-        var file=photoInput.files&&photoInput.files[0];
-        if(!file){selectedPhoto="";renderPhoto();return;}
-        if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>2*1024*1024){
-          photoInput.value="";selectedPhoto="";renderPhoto();
-          showMessage("الصورة غير مقبولة في هذه المعاينة: اختر PNG أو JPG أو WebP بحجم لا يتجاوز 2 ميغابايت.");
-          return;
-        }
-        var reader=new FileReader();
-        reader.onload=function(){selectedPhoto=String(reader.result||"");renderPhoto();};
-        reader.onerror=function(){showMessage("تعذر عرض الصورة المختارة محلياً.");};
-        reader.readAsDataURL(file);
-      });
+      function requestPayload(p){
+        return {
+          title:p.title,category:p.category,status:p.status,content:p.content,
+          publicationDate:p.publicationDate,eventDate:p.eventDate,location:p.location
+        };
+      }
+
+      function loadPosts(){
+        body.textContent="";
+        var loading=document.createElement("tr");
+        var cell=el("td","text-secondary","جارٍ تحميل المنشورات...");
+        cell.colSpan=5;loading.appendChild(cell);body.appendChild(loading);
+        fetch("/api/admin-publications",{
+          method:"GET",credentials:"same-origin",
+          headers:{"Accept":"application/json"}
+        })
+        .then(function(response){
+          return response.json().catch(function(){return {};}).then(function(data){
+            if(!response.ok) throw new Error(data.error||"load");
+            return data;
+          });
+        })
+        .then(function(data){
+          if(!Array.isArray(data.items)) throw new Error("invalid");
+          posts=data.items;
+          render();
+        })
+        .catch(function(){
+          body.textContent="";
+          render();
+          showMessage("تعذر تحميل المنشورات. تحقق من الاتصال وصلاحية الجلسة وإعداد Airtable.","error");
+        });
+      }
+
+      function saveStatus(post,status){
+        var updated=Object.assign({},post,{status:status});
+        fetch("/api/admin-publications",{
+          method:"PATCH",credentials:"same-origin",
+          headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify(Object.assign({id:post.id},requestPayload(updated)))
+        })
+        .then(function(response){
+          return response.json().catch(function(){return {};}).then(function(data){
+            if(!response.ok) throw new Error(data.error||"save");
+            return data;
+          });
+        })
+        .then(function(data){
+          if(!data.item) throw new Error("invalid");
+          posts=posts.map(function(item){return item.id===post.id?data.item:item;});
+          render();
+          showMessage("تم حفظ حالة المنشور في Airtable.");
+        })
+        .catch(function(){
+          showMessage("تعذر حفظ الحالة. لم تتغير البيانات المعروضة.","error");
+        });
+      }
+
       form.addEventListener("submit",function(event){
         event.preventDefault();
-        var title=document.getElementById("post-title").value.trim();
-        var content=document.getElementById("post-content").value.trim();
-        if(!title||!content){showMessage("يرجى إدخال العنوان والمحتوى.");return;}
         var values={
-          title:title,category:document.getElementById("post-category").value,
-          status:document.getElementById("post-status").value,content:content,
+          title:document.getElementById("post-title").value.trim(),
+          category:document.getElementById("post-category").value,
+          status:document.getElementById("post-status").value,
+          content:document.getElementById("post-content").value.trim(),
           publicationDate:document.getElementById("post-publication-date").value,
           eventDate:document.getElementById("post-event-date").value,
-          location:document.getElementById("post-location").value.trim(),photo:selectedPhoto
+          location:document.getElementById("post-location").value.trim()
         };
-        if(editingId!==null){
-          var target=posts.find(function(p){return p.id===editingId;});
-          if(target) Object.assign(target,values);
-        }else{
-          values.id=Date.now();posts.unshift(values);
+        if(!values.title||!values.content){
+          showMessage("يرجى إدخال العنوان والمحتوى.","error");
+          return;
         }
-        render();formPanel.hidden=true;
-        showMessage("تم تحديث العرض التجريبي بنجاح. تذكير: لم تُحفظ البيانات ولم تُرفع الصورة.");
+        var submit=form.querySelector('button[type="submit"]');
+        submit.disabled=true;
+        var method=editingId!==null?"PATCH":"POST";
+        var payload=requestPayload(values);
+        if(editingId!==null) payload.id=editingId;
+        fetch("/api/admin-publications",{
+          method:method,credentials:"same-origin",
+          headers:{"Content-Type":"application/json","Accept":"application/json"},
+          body:JSON.stringify(payload)
+        })
+        .then(function(response){
+          return response.json().catch(function(){return {};}).then(function(data){
+            if(!response.ok) throw new Error(data.error||"save");
+            return data;
+          });
+        })
+        .then(function(data){
+          if(!data.item) throw new Error("invalid");
+          if(editingId!==null){
+            posts=posts.map(function(item){return item.id===editingId?data.item:item;});
+          }else{
+            posts.unshift(data.item);
+          }
+          render();formPanel.hidden=true;
+          showMessage("تم حفظ المنشور في Airtable.");
+        })
+        .catch(function(){
+          showMessage("تعذر حفظ المنشور. تحقق من الحقول والاتصال وصلاحية الجلسة.","error");
+        })
+        .finally(function(){submit.disabled=false;});
       });
       render();
       checkSession();
