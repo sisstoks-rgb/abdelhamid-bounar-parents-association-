@@ -66,11 +66,29 @@
   </header>
 
   <main class="shell">
+    <section id="login-panel" class="card login-card" style="max-width:460px;margin:42px auto" hidden>
+      <div class="card-body">
+        <h1 class="section-title h2">دخول الإدارة</h1>
+        <p class="text-secondary">هذه المنطقة مخصصة للمسؤول المخوّل فقط.</p>
+        <form id="login-form">
+          <label class="form-label" for="admin-password">كلمة مرور الإدارة</label>
+          <input class="form-control" id="admin-password" type="password"
+            autocomplete="current-password" maxlength="1024" required>
+          <button class="btn btn-primary w-100 mt-3" id="login-button" type="submit">
+            تسجيل الدخول
+          </button>
+          <p id="login-message" class="text-danger mt-3" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <div id="admin-app" hidden>
     <nav class="mobile-nav" aria-label="التنقل داخل لوحة المعاينة">
       <a href="#dashboard">الرئيسية</a>
       <a href="#posts">المنشورات</a>
       <a href="#editor">محرر المنشورات</a>
       <a href="./index.html">العودة إلى الموقع</a>
+      <button class="btn btn-outline-danger btn-sm" id="logout-button" type="button">تسجيل الخروج</button>
     </nav>
 
     <section class="preview-alert mb-4" role="status">
@@ -175,8 +193,9 @@
     </section>
 
     <footer class="footer-note">
-      هذه الصفحة منفصلة عن واجهة الزوار وموسومة لمحركات البحث بأنها غير مفهرسة. لا توجد بها جلسة دخول حقيقية ولا أي اتصال بقاعدة البيانات. لا تعتمدها لإدارة منشورات فعلية.
+      هذه الصفحة منفصلة عن واجهة الزوار وغير مفهرسة. تستخدم جلسة دخول إدارية حقيقية للتحقق من صلاحية الوصول، وتُدار الجلسات عبر قاعدة Airtable أمنية منفصلة. أما المنشورات والتعديلات المعروضة فهي بيانات تجريبية لا تُحفظ ولا تتصل بنظام النشر الفعلي.
     </footer>
+    </div>
   </main>
 
   <script>
@@ -198,6 +217,115 @@
       var photoInput=document.getElementById("post-photo");
       var toastTimer=null;
 
+      var loginPanel=document.getElementById("login-panel");
+      var adminApp=document.getElementById("admin-app");
+      var loginForm=document.getElementById("login-form");
+      var loginButton=document.getElementById("login-button");
+      var loginMessage=document.getElementById("login-message");
+      var passwordInput=document.getElementById("admin-password");
+      var logoutButton=document.getElementById("logout-button");
+
+      function showLogin(message){
+        adminApp.hidden=true;
+        loginPanel.hidden=false;
+        loginMessage.textContent=message||"";
+      }
+
+      function showAdmin(){
+        loginPanel.hidden=true;
+        adminApp.hidden=false;
+        loginMessage.textContent="";
+        passwordInput.value="";
+      }
+
+      function checkSession(){
+        fetch("/api/admin-session",{
+          method:"GET",
+          credentials:"same-origin",
+          headers:{"Accept":"application/json"}
+        })
+        .then(function(response){
+          if(!response.ok) throw new Error("session");
+          return response.json();
+        })
+        .then(function(data){
+          if(data.authenticated){
+            showAdmin();
+          }else{
+            showLogin("");
+          }
+        })
+        .catch(function(){
+          showLogin("تعذر التحقق من الجلسة. تحقق من الاتصال ثم أعد المحاولة.");
+        });
+      }
+
+      loginForm.addEventListener("submit",function(event){
+        event.preventDefault();
+        loginButton.disabled=true;
+        loginMessage.textContent="جارٍ التحقق من بيانات الدخول...";
+
+        fetch("/api/admin-login",{
+          method:"POST",
+          credentials:"same-origin",
+          headers:{
+            "Content-Type":"application/json",
+            "Accept":"application/json"
+          },
+          body:JSON.stringify({password:passwordInput.value})
+        })
+        .then(function(response){
+          return response.json().then(function(data){
+            return {ok:response.ok,data:data};
+          });
+        })
+        .then(function(result){
+          if(result.ok && result.data.authenticated){
+            showAdmin();
+          }else if(result.data.error==="Too many attempts"){
+            loginMessage.textContent="محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.";
+          }else{
+            loginMessage.textContent="كلمة المرور غير صحيحة أو تعذر تسجيل الدخول.";
+          }
+        })
+        .catch(function(){
+          loginMessage.textContent="تعذر الاتصال بخدمة تسجيل الدخول.";
+        })
+        .finally(function(){
+          loginButton.disabled=false;
+        });
+      });
+
+      logoutButton.addEventListener("click",function(){
+        logoutButton.disabled=true;
+        showLogin("جارٍ تسجيل الخروج والتحقق من إبطال الجلسة...");
+
+        fetch("/api/admin-logout",{
+          method:"POST",
+          credentials:"same-origin",
+          headers:{"Accept":"application/json"}
+        })
+        .then(function(response){
+          return response.json().catch(function(){return {};}).then(function(data){
+            if(!response.ok) throw new Error("logout");
+            return data;
+          });
+        })
+        .then(function(data){
+          if(data.authenticated===false){
+            showLogin("تم تسجيل الخروج.");
+          }else{
+            showLogin("لم نتأكد من إبطال الجلسة. أعد المحاولة، وقد تبقى الجلسة صالحة حتى انتهاء صلاحيتها.");
+          }
+        })
+        .catch(function(){
+          showLogin("تعذر تأكيد إبطال الجلسة. أعد المحاولة، وقد تبقى الجلسة صالحة حتى انتهاء صلاحيتها.");
+        })
+        .finally(function(){
+          logoutButton.disabled=false;
+        });
+      });
+
       function el(tag,cls,txt){
         var node=document.createElement(tag);
         if(cls) node.className=cls;
@@ -208,12 +336,18 @@
         var cls=status==="Publié"?"status-published":status==="Brouillon"?"status-draft":"status-archived";
         return el("span","status-badge "+cls,statuses[status]||status);
       }
-      function showMessage(message){
+      function showMessage(message,type){
         var old=document.getElementById("preview-message");
         if(old) old.remove();
-        var box=el("div","alert alert-success mt-3",message);
+
+        var alertType=type==="error"?"alert-danger":
+                      type==="warning"?"alert-warning":
+                      "alert-success";
+
+        var box=el("div","alert "+alertType+" mt-3",message);
         box.id="preview-message";
         formPanel.parentNode.insertBefore(box,formPanel.nextSibling);
+
         if(toastTimer) window.clearTimeout(toastTimer);
         toastTimer=window.setTimeout(function(){box.remove();},3500);
       }
@@ -315,6 +449,7 @@
         showMessage("تم تحديث العرض التجريبي بنجاح. تذكير: لم تُحفظ البيانات ولم تُرفع الصورة.");
       });
       render();
+      checkSession();
     })();
   </script>
 </body>
