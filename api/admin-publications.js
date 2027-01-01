@@ -79,10 +79,11 @@ function toItem(record) {
   };
 }
 
-function toFields(value) {
+function toFields(value, clearEmpty = false) {
   const fields = {};
   for (const [key, field] of Object.entries(FIELD_MAP)) {
     if (value[key] !== "") fields[field] = value[key];
+    else if (clearEmpty) fields[field] = null;
   }
   return fields;
 }
@@ -223,7 +224,7 @@ module.exports = async function handler(req, res) {
   try {
     const data = await airtable("/" + encodeURIComponent(id), {
       method: "PATCH",
-      body: JSON.stringify({ fields: toFields(value) })
+      body: JSON.stringify({ fields: toFields(value, true) })
     });
     const item = toItem(data);
     if (!item || item.id !== id) throw new Error("Invalid Airtable update response");
