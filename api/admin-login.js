@@ -30,14 +30,32 @@ module.exports = async function handler(req, res) {
   let body = req.body;
 
   if (typeof body === "string") {
+    if (Buffer.byteLength(body, "utf8") > 4096) {
+      return auth.sendJson(res, 413, { error: "Request too large" });
+    }
     try {
       body = JSON.parse(body);
     } catch (_) {
       body = null;
     }
+  } else if (body && typeof body === "object") {
+    let serialized;
+    try {
+      serialized = JSON.stringify(body);
+    } catch (_) {
+      serialized = "";
+    }
+    if (!serialized || Buffer.byteLength(serialized, "utf8") > 4096) {
+      return auth.sendJson(res, 413, { error: "Request too large" });
+    }
   }
 
-  const password = body && body.password;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    auth.recordFailedAttempt(req);
+    return auth.sendJson(res, 400, { error: "Invalid request" });
+  }
+
+  const password = body.password;
 
   if (
     typeof password !== "string" ||
