@@ -16,21 +16,21 @@ module.exports = async function handler(req, res) {
 
   try {
     await auth.revokeAdminSession(req);
-
     auth.clearAdminCookie(res);
 
     return auth.sendJson(res, 200, {
-      authenticated: false
+      authenticated: false,
+      revoked: true
     });
   } catch (error) {
     console.error("Admin session revocation failed:", error.message);
 
-    // حذف ملف الارتباط محلياً حتى عند تعذر إبطال الجلسة في Airtable.
-    auth.clearAdminCookie(res);
-
+    // Keep the cookie when Airtable cannot confirm revocation.
+    // Clearing it here would hide a still-valid server-side session.
     return auth.sendJson(res, 503, {
       error: "Session revocation unavailable",
-      authenticated: false
+      authenticated: true,
+      sessionMayRemainValid: true
     });
   }
 };
