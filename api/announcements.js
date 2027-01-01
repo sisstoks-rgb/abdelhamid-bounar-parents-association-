@@ -40,7 +40,8 @@ module.exports = async function handler(req, res) {
       if (offset) url.searchParams.set("offset", offset);
       const upstream = await fetch(url, {
         method: "GET",
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        signal: AbortSignal.timeout(10000)
       });
       if (!upstream.ok) {
         // Do not forward Airtable response bodies or credential-related details.
@@ -49,8 +50,14 @@ module.exports = async function handler(req, res) {
         });
       }
       const data = await upstream.json();
-      records.push(...(Array.isArray(data.records) ? data.records : []));
-      offset = data.offset;
+      if (!data || !Array.isArray(data.records)) {
+        return res.status(502).json({ error: "Invalid announcements response" });
+      }
+      records.push(...data.records);
+      if (records.length > 1000) {
+        return res.status(502).json({ error: "Too many announcements" });
+      }
+      offset = typeof data.offset === "string" ? data.offset : undefined;
     } while (offset && records.length < 1000);
 
     const items = records.map((record) => {
@@ -84,7 +91,7 @@ module.exports = async function handler(req, res) {
       };
     }).filter((item) => item.status === "Publié");
 
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
     return res.status(200).json({ items });
   } catch (_) {
     return res.status(502).json({ error: "Unable to load announcements" });
