@@ -91,7 +91,7 @@
     <nav class="mobile-nav" aria-label="التنقل داخل لوحة المعاينة">
       <a href="#dashboard">الرئيسية</a>
       <a href="#posts">المنشورات</a>
-      <a href="#editor">محرر المنشورات</a>
+      <a href="#editor" id="editor-nav-link">محرر المنشورات</a>
       <a href="./index.html">العودة إلى الموقع</a>
       <button class="btn btn-outline-danger btn-sm" id="logout-button" type="button">تسجيل الخروج</button>
     </nav>
@@ -474,6 +474,10 @@
         formPanel.scrollIntoView({behavior:"smooth",block:"start"});
       }
       document.getElementById("new-post").addEventListener("click",function(){openEditor(null);});
+      document.getElementById("editor-nav-link").addEventListener("click",function(event){
+        event.preventDefault();
+        openEditor(null);
+      });
       document.getElementById("cancel-editor").addEventListener("click",function(){formPanel.hidden=true;});
       document.getElementById("filter-status").addEventListener("change",render);
       document.getElementById("filter-category").addEventListener("change",render);
