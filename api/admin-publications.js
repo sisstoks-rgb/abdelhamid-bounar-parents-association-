@@ -2,7 +2,7 @@
 
 const auth = require("../lib/admin-auth");
 
-const BASE_ID = "appOILuaRBc0iQQfk";
+const BASE_ID = "appOILuaRBc0iQ0fk";
 const TABLE_ID = "tblmDL7xbenMSpZGw";
 const TOKEN_ENV = "AIRTABLE_ANNOUNCEMENTS_TOKEN";
 const MAX_BODY_BYTES = 16 * 1024;
