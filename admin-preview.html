@@ -78,6 +78,9 @@
             تسجيل الدخول
           </button>
           <p id="login-message" class="text-danger mt-3" role="alert" aria-live="polite"></p>
+          <button class="btn btn-outline-danger w-100 mt-2" id="retry-logout-button" type="button" hidden>
+            إعادة محاولة تسجيل الخروج
+          </button>
         </form>
       </div>
     </section>
@@ -224,6 +227,7 @@
       var loginMessage=document.getElementById("login-message");
       var passwordInput=document.getElementById("admin-password");
       var logoutButton=document.getElementById("logout-button");
+      var retryLogoutButton=document.getElementById("retry-logout-button");
 
       function showLogin(message){
         adminApp.hidden=true;
@@ -296,8 +300,10 @@
         });
       });
 
-      logoutButton.addEventListener("click",function(){
+      function attemptLogout(){
         logoutButton.disabled=true;
+        retryLogoutButton.disabled=true;
+        retryLogoutButton.hidden=true;
         showLogin("جارٍ تسجيل الخروج والتحقق من إبطال الجلسة...");
 
         fetch("/api/admin-logout",{
@@ -307,24 +313,30 @@
         })
         .then(function(response){
           return response.json().catch(function(){return {};}).then(function(data){
-            if(!response.ok) throw new Error("logout");
-            return data;
+            return {ok:response.ok,data:data};
           });
         })
-        .then(function(data){
-          if(data.authenticated===false){
-            showLogin("تم تسجيل الخروج.");
+        .then(function(result){
+          if(result.ok && result.data.authenticated===false && result.data.revoked===true){
+            retryLogoutButton.hidden=true;
+            showLogin("تم تسجيل الخروج وإبطال الجلسة.");
           }else{
-            showLogin("لم نتأكد من إبطال الجلسة. أعد المحاولة، وقد تبقى الجلسة صالحة حتى انتهاء صلاحيتها.");
+            showLogin("تعذر تأكيد إبطال الجلسة. قد تبقى الجلسة صالحة؛ أعد المحاولة.");
+            retryLogoutButton.hidden=false;
           }
         })
         .catch(function(){
-          showLogin("تعذر تأكيد إبطال الجلسة. أعد المحاولة، وقد تبقى الجلسة صالحة حتى انتهاء صلاحيتها.");
+          showLogin("تعذر الاتصال بخدمة تسجيل الخروج. قد تبقى الجلسة صالحة؛ أعد المحاولة.");
+          retryLogoutButton.hidden=false;
         })
         .finally(function(){
           logoutButton.disabled=false;
+          retryLogoutButton.disabled=false;
         });
-      });
+      }
+
+      logoutButton.addEventListener("click",attemptLogout);
+      retryLogoutButton.addEventListener("click",attemptLogout);
 
       function el(tag,cls,txt){
         var node=document.createElement(tag);
