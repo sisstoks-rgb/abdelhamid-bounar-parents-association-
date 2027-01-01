@@ -18,7 +18,6 @@ module.exports = async function handler(req, res) {
     "Catégorie",
     "Statut",
     "Contenu",
-    "Photo",
     "Date de publication",
     "Date de l'activité",
     "Lieu"
@@ -62,22 +61,6 @@ module.exports = async function handler(req, res) {
 
     const items = records.map((record) => {
       const f = record.fields || {};
-      const attachment = Array.isArray(f["Photo"]) ? f["Photo"][0] : null;
-      let photoUrl = "";
-      if (attachment && typeof attachment.url === "string") {
-        try {
-          const parsed = new URL(attachment.url);
-          if (
-            parsed.protocol === "https:" &&
-            (parsed.hostname === "airtableusercontent.com" ||
-              parsed.hostname.endsWith(".airtableusercontent.com"))
-          ) {
-            photoUrl = parsed.toString();
-          }
-        } catch (_) {
-          photoUrl = "";
-        }
-      }
       return {
         id: record.id,
         title: typeof f["Titre"] === "string" ? f["Titre"] : "",
@@ -86,8 +69,7 @@ module.exports = async function handler(req, res) {
         content: typeof f["Contenu"] === "string" ? f["Contenu"] : "",
         publicationDate: f["Date de publication"] || "",
         eventDate: f["Date de l'activité"] || "",
-        location: typeof f["Lieu"] === "string" ? f["Lieu"] : "",
-        photoUrl
+        location: typeof f["Lieu"] === "string" ? f["Lieu"] : ""
       };
     }).filter((item) => item.status === "Publié");
 
